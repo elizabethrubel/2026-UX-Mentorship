@@ -340,12 +340,24 @@
     const cons26 = pct(r26.badges.Constructive || 0, r26.n);
     const cons25 = pct(r25.badges.Constructive || 0, r25.n);
 
+    const fullMonthNames = { 10: "October", 11: "November", 12: "December" };
+    const postPauseMonths = snap.awards
+      .filter((a) => a.month >= 10)
+      .map((a) => fullMonthNames[a.month] || a.month_label.split(" ")[0]);
+    const postPauseLabel =
+      postPauseMonths.length <= 1
+        ? (postPauseMonths[0] || "October")
+        : postPauseMonths.length === 2
+          ? `${postPauseMonths[0]} and ${postPauseMonths[1]}`
+          : `${postPauseMonths.slice(0, -1).join(", ")}, and ${postPauseMonths[postPauseMonths.length - 1]}`;
+
     const vals = {
       sessions: t.sessions,
       mentees: t.mentees,
       transcripts: t.transcripts,
       latest_date: snap.latest_session_label,
       awards_count: t.awards_count,
+      post_pause_awards: postPauseLabel,
       senior_pct: `${s26["Senior & Lead"].pct}%`,
       mid_pct: `${s26["Mid-level"].pct}%`,
       junior_pct: `${s26["Junior & Student"].pct}%`,

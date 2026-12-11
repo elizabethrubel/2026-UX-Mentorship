@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T12:11:51Z",
+  "generated_at": "2026-12-11T13:58:56Z",
   "anonymized": true,
   "meta": {
     "title": "2026 UX Mentorship Insights",
@@ -35,8 +35,8 @@
         "h1_transcripts": 46,
         "h2_transcripts": 22,
         "countries_confirmed": 12,
-        "awards_count": 5,
-        "top1_awards_count": 3,
+        "awards_count": 6,
+        "top1_awards_count": 4,
         "h1_sessions": 59,
         "h2_sessions": 26,
         "non_ux_origin_pct": 44,
@@ -134,35 +134,48 @@
           "month_label": "Mar 2026",
           "badge": "50",
           "title": "Top 50 Mentor",
-          "tier": "top50"
+          "tier": "top50",
+          "announced_date": "2026-04-01"
         },
         {
           "month": 4,
           "month_label": "Apr 2026",
           "badge": "1%",
           "title": "Top 1% Mentor",
-          "tier": "top1"
+          "tier": "top1",
+          "announced_date": "2026-05-01"
         },
         {
           "month": 5,
           "month_label": "May 2026",
           "badge": "1%",
           "title": "Top 1% Mentor",
-          "tier": "top1"
+          "tier": "top1",
+          "announced_date": "2026-06-01"
         },
         {
           "month": 6,
           "month_label": "Jun 2026",
           "badge": "10",
           "title": "Top 10 Mentor",
-          "tier": "top10"
+          "tier": "top10",
+          "announced_date": "2026-07-01"
         },
         {
           "month": 10,
           "month_label": "Oct 2026",
           "badge": "1%",
           "title": "Top 1% Mentor",
-          "tier": "top1"
+          "tier": "top1",
+          "announced_date": "2026-11-01"
+        },
+        {
+          "month": 11,
+          "month_label": "Nov 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1",
+          "announced_date": "2026-12-11"
         }
       ],
       "seniority": {
@@ -875,35 +888,40 @@
           "month_label": "Mar 2026",
           "badge": "50",
           "title": "Top 50 Mentor",
-          "tier": "top50"
+          "tier": "top50",
+          "announced_date": "2026-04-01"
         },
         {
           "month": 4,
           "month_label": "Apr 2026",
           "badge": "1%",
           "title": "Top 1% Mentor",
-          "tier": "top1"
+          "tier": "top1",
+          "announced_date": "2026-05-01"
         },
         {
           "month": 5,
           "month_label": "May 2026",
           "badge": "1%",
           "title": "Top 1% Mentor",
-          "tier": "top1"
+          "tier": "top1",
+          "announced_date": "2026-06-01"
         },
         {
           "month": 6,
           "month_label": "Jun 2026",
           "badge": "10",
           "title": "Top 10 Mentor",
-          "tier": "top10"
+          "tier": "top10",
+          "announced_date": "2026-07-01"
         },
         {
           "month": 10,
           "month_label": "Oct 2026",
           "badge": "1%",
           "title": "Top 1% Mentor",
-          "tier": "top1"
+          "tier": "top1",
+          "announced_date": "2026-11-01"
         }
       ],
       "seniority": {
@@ -2319,35 +2337,48 @@
         "month_label": "Mar 2026",
         "badge": "50",
         "title": "Top 50 Mentor",
-        "tier": "top50"
+        "tier": "top50",
+        "announced_date": "2026-04-01"
       },
       {
         "month": 4,
         "month_label": "Apr 2026",
         "badge": "1%",
         "title": "Top 1% Mentor",
-        "tier": "top1"
+        "tier": "top1",
+        "announced_date": "2026-05-01"
       },
       {
         "month": 5,
         "month_label": "May 2026",
         "badge": "1%",
         "title": "Top 1% Mentor",
-        "tier": "top1"
+        "tier": "top1",
+        "announced_date": "2026-06-01"
       },
       {
         "month": 6,
         "month_label": "Jun 2026",
         "badge": "10",
         "title": "Top 10 Mentor",
-        "tier": "top10"
+        "tier": "top10",
+        "announced_date": "2026-07-01"
       },
       {
         "month": 10,
         "month_label": "Oct 2026",
         "badge": "1%",
         "title": "Top 1% Mentor",
-        "tier": "top1"
+        "tier": "top1",
+        "announced_date": "2026-11-01"
+      },
+      {
+        "month": 11,
+        "month_label": "Nov 2026",
+        "badge": "1%",
+        "title": "Top 1% Mentor",
+        "tier": "top1",
+        "announced_date": "2026-12-11"
       }
     ],
     "transcripts_summary": {

@@ -145,10 +145,11 @@
       sx += sw + 3;
     });
 
-    // Col 4: Mini Awards timeline
+    // Col 4: Mini Awards timeline (dynamically sized so 5, 6, or 7 awards never collide)
     const awards = snap.awards;
-    const awStart = 906;
-    const awSpan = 192;
+    const compact = awards.length >= 6;
+    const awStart = compact ? 900 : 906;
+    const awSpan = compact ? 222 : 192;
     const awStep = awards.length > 1 ? awSpan / (awards.length - 1) : 0;
     let awSvg = `<line x1="${awStart}" y1="510" x2="${awStart + awSpan}" y2="510" stroke="${PALETTE.rule}" stroke-width="1.2"/>`;
     awards.forEach((a, i) => {
@@ -158,13 +159,13 @@
       const fill = isTop1 ? PALETTE.terracotta : isTop10 ? PALETTE.gold : PALETTE.surface;
       const stroke = isTop1 || isTop10 ? "none" : PALETTE.sand;
       const txtCol = isTop1 || isTop10 ? PALETTE.darkInk : PALETTE.ivory;
-      const r = isTop1 ? 19.5 : 16;
+      const r = isTop1 ? (compact ? 15.5 : 19.5) : (compact ? 13 : 16);
       if (isTop1) {
-        awSvg += `<circle cx="${ax.toFixed(1)}" cy="510" r="24" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.1" stroke-dasharray="2.5 3" opacity="0.8"/>`;
+        awSvg += `<circle cx="${ax.toFixed(1)}" cy="510" r="${compact ? 19.5 : 24}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.1" stroke-dasharray="2.5 3" opacity="0.8"/>`;
       }
-      awSvg += `<circle cx="${ax.toFixed(1)}" cy="510" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
-      awSvg += `<text x="${ax.toFixed(1)}" y="514.5" text-anchor="middle" fill="${txtCol}" font-size="11.5" font-weight="800">${esc(a.badge)}</text>`;
-      awSvg += `<text x="${ax.toFixed(1)}" y="546" text-anchor="middle" fill="${PALETTE.muted}" font-size="10.5">${esc(a.month_label.split(" ")[0])}</text>`;
+      awSvg += `<circle class="svg-interactive" data-tt-title="${esc(a.title)}" data-tt-sub="ADPList Community Recognition · ${esc(a.month_label)}" cx="${ax.toFixed(1)}" cy="510" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+      awSvg += `<text x="${ax.toFixed(1)}" y="${compact ? 514 : 514.5}" text-anchor="middle" fill="${txtCol}" font-size="${compact ? 10.5 : 11.5}" font-weight="800" pointer-events="none">${esc(a.badge)}</text>`;
+      awSvg += `<text x="${ax.toFixed(1)}" y="546" text-anchor="middle" fill="${PALETTE.muted}" font-size="${compact ? 10 : 10.5}">${esc(a.month_label.split(" ")[0])}</text>`;
     });
 
     const senPct = snap.seniority["2026"]["Senior & Lead"].pct;
@@ -427,7 +428,9 @@
 
     // Build ordered visual slots (pre-pause badges + summer pause card + post-pause badges)
     const slots = [...prePause.map((a) => ({ type: "award", data: a })), { type: "pause" }, ...postPause.map((a) => ({ type: "award", data: a }))];
-    const startX = 195, endX = 1305;
+    const dense = slots.length >= 7;
+    const startX = dense ? 162 : 195;
+    const endX = dense ? 1338 : 1305;
     const step = slots.length > 1 ? (endX - startX) / (slots.length - 1) : 0;
     const cy = 330;
 
@@ -436,7 +439,7 @@
     slots.forEach((slot, idx) => {
       const cx = startX + idx * step;
       if (slot.type === "pause") {
-        const pw = 186, ph = 270;
+        const pw = dense ? 162 : 186, ph = 270;
         itemsSvg += `
           <rect x="${(cx - pw / 2).toFixed(1)}" y="${cy - ph / 2}" width="${pw}" height="${ph}" rx="18" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.2"/>
           <text x="${cx.toFixed(1)}" y="${cy - 10}" text-anchor="middle" fill="${PALETTE.sand}" font-size="18" font-weight="600">Summer</text>
@@ -448,7 +451,9 @@
       const a = slot.data;
       const isTop1 = a.tier === "top1";
       const isTop10 = a.tier === "top10";
-      const r = isTop1 ? 70 : isTop10 ? 62 : 58;
+      const r = dense
+        ? (isTop1 ? 62 : isTop10 ? 56 : 52)
+        : (isTop1 ? 70 : isTop10 ? 62 : 58);
       const fill = isTop1 ? PALETTE.terracotta : isTop10 ? PALETTE.gold : PALETTE.slateFill;
       const stroke = isTop1 ? "none" : isTop10 ? "none" : PALETTE.slate;
       const innerRing = isTop1 ? "#b8684b" : isTop10 ? "#c09342" : PALETTE.slate;
@@ -456,12 +461,12 @@
 
       itemsSvg += `<g class="svg-interactive" data-tt-title="${esc(a.title)}" data-tt-sub="ADPList Community Recognition · ${esc(a.month_label)}">`;
       if (isTop1) {
-        itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r + 22}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8"/>`;
+        itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r + (dense ? 18 : 22)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8"/>`;
       }
       itemsSvg += `<path d="${scallopPath(cx, cy, r, 14, 4.5)}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
       itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r - 14}" fill="none" stroke="${innerRing}" stroke-width="1.2" opacity="0.75"/>`;
-      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 12}" text-anchor="middle" fill="${txtCol}" font-size="${isTop1 ? 38 : 32}" font-weight="800">${esc(a.badge)}</text>`;
-      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 122}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="21" font-weight="700">${esc(a.title)}</text>`;
+      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 11}" text-anchor="middle" fill="${txtCol}" font-size="${isTop1 ? (dense ? 34 : 38) : (dense ? 29 : 32)}" font-weight="800">${esc(a.badge)}</text>`;
+      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 122}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${dense ? 19.5 : 21}" font-weight="700">${esc(a.title)}</text>`;
       itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 150}" text-anchor="middle" fill="${PALETTE.muted}" font-size="18">${esc(a.month_label)}</text>`;
       itemsSvg += `</g>`;
     });

@@ -206,10 +206,10 @@ def compute_snapshot(mentees: list[dict], config: dict, cutoff_date: str | None 
             "pct_2026": p26,
         })
 
-    # Awards (filter by cutoff month if baseline)
+    # Awards (filter by announced_date against cutoff if baseline)
     awards = [
         a for a in config["awards_2026"]
-        if not cutoff_date or a["month"] <= int(cutoff_date.split("-")[1])
+        if not cutoff_date or a.get("announced_date", f"2026-{a['month']:02d}-01") <= cutoff_date
     ]
 
     # Demographics extras
