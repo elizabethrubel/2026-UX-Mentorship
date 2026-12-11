@@ -1,0 +1,2561 @@
+{
+  "generated_at": "2026-12-11T12:11:51Z",
+  "anonymized": true,
+  "meta": {
+    "title": "2026 UX Mentorship Insights",
+    "author": "Elizabeth Rubel",
+    "subtitle_label": "ANNUAL RETROSPECTIVE \u00b7 ELIZABETH RUBEL",
+    "summer_pause_months": [
+      7,
+      8,
+      9
+    ],
+    "summer_pause_label": "Stepped back to focus on family & mental health",
+    "summer_pause_range": "Mid-June \u2013 Early October"
+  },
+  "post_2025_impact": {
+    "unique_readers": 55,
+    "avg_time_seconds": 307,
+    "avg_time_label": "05:07",
+    "typical_skim_seconds": 90,
+    "typical_skim_label": "~1:30",
+    "caption": "Readers didn\u2019t skim \u2014 they studied it ahead of calls"
+  },
+  "snapshots": {
+    "live": {
+      "cutoff_date": null,
+      "latest_session_date": "2026-12-11",
+      "latest_session_label": "Dec 11, 2026",
+      "totals": {
+        "sessions": 85,
+        "sessions_2025": 66,
+        "sessions_yoy_pct": 29,
+        "mentees": 41,
+        "transcripts": 68,
+        "h1_transcripts": 46,
+        "h2_transcripts": 22,
+        "countries_confirmed": 12,
+        "awards_count": 5,
+        "top1_awards_count": 3,
+        "h1_sessions": 59,
+        "h2_sessions": 26,
+        "non_ux_origin_pct": 44,
+        "between_roles_pct": 20
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "label": "Jan",
+          "count": 9,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 2,
+          "label": "Feb",
+          "count": 12,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 3,
+          "label": "Mar",
+          "count": 9,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 4,
+          "label": "Apr",
+          "count": 10,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 5,
+          "label": "May",
+          "count": 15,
+          "is_pause": false,
+          "is_peak": true
+        },
+        {
+          "month": 6,
+          "label": "Jun",
+          "count": 4,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 7,
+          "label": "Jul",
+          "count": 0,
+          "is_pause": true,
+          "is_peak": false
+        },
+        {
+          "month": 8,
+          "label": "Aug",
+          "count": 0,
+          "is_pause": true,
+          "is_peak": false
+        },
+        {
+          "month": 9,
+          "label": "Sep",
+          "count": 0,
+          "is_pause": true,
+          "is_peak": false
+        },
+        {
+          "month": 10,
+          "label": "Oct",
+          "count": 15,
+          "is_pause": false,
+          "is_peak": true
+        },
+        {
+          "month": 11,
+          "label": "Nov",
+          "count": 8,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 12,
+          "label": "Dec",
+          "count": 3,
+          "is_pause": false,
+          "is_peak": false
+        }
+      ],
+      "awards": [
+        {
+          "month": 3,
+          "month_label": "Mar 2026",
+          "badge": "50",
+          "title": "Top 50 Mentor",
+          "tier": "top50"
+        },
+        {
+          "month": 4,
+          "month_label": "Apr 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1"
+        },
+        {
+          "month": 5,
+          "month_label": "May 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1"
+        },
+        {
+          "month": 6,
+          "month_label": "Jun 2026",
+          "badge": "10",
+          "title": "Top 10 Mentor",
+          "tier": "top10"
+        },
+        {
+          "month": 10,
+          "month_label": "Oct 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1"
+        }
+      ],
+      "seniority": {
+        "2025": {
+          "Junior & Student": 46,
+          "Mid-level": 27,
+          "Senior & Lead": 27
+        },
+        "2026": {
+          "known_n": 38,
+          "unknown_n": 3,
+          "Junior & Student": {
+            "count": 9,
+            "pct": 24
+          },
+          "Mid-level": {
+            "count": 12,
+            "pct": 32
+          },
+          "Senior & Lead": {
+            "count": 17,
+            "pct": 45
+          }
+        }
+      },
+      "industries": {
+        "known_n": 40,
+        "unknown_n": 1,
+        "items": [
+          {
+            "name": "FinTech & Banking",
+            "count": 10,
+            "pct": 25
+          },
+          {
+            "name": "Enterprise & B2B SaaS",
+            "count": 9,
+            "pct": 22
+          },
+          {
+            "name": "Agency & Consultancy",
+            "count": 4,
+            "pct": 10
+          },
+          {
+            "name": "Freelance & Early Startup",
+            "count": 4,
+            "pct": 10
+          },
+          {
+            "name": "Student & Job Seeker",
+            "count": 4,
+            "pct": 10
+          },
+          {
+            "name": "Consumer & Travel Tech",
+            "count": 3,
+            "pct": 8
+          },
+          {
+            "name": "Public Sector & Nonprofit",
+            "count": 2,
+            "pct": 5
+          },
+          {
+            "name": "Tech & Hardware",
+            "count": 2,
+            "pct": 5
+          },
+          {
+            "name": "Academia",
+            "count": 1,
+            "pct": 2
+          },
+          {
+            "name": "Healthcare",
+            "count": 1,
+            "pct": 2
+          }
+        ]
+      },
+      "global_reach": {
+        "known_mentees": 35,
+        "unstated_mentees": 6,
+        "unstated_sessions": 9,
+        "uk_europe_pct": 49,
+        "uk_europe_2025_pct": 27,
+        "regions": [
+          {
+            "name": "United Kingdom",
+            "subtitle": "London & UK-wide",
+            "mentees": 11,
+            "mentees_pct": 31,
+            "sessions": 16,
+            "sessions_pct": 19
+          },
+          {
+            "name": "India",
+            "subtitle": "Deep multi-session coaching",
+            "mentees": 9,
+            "mentees_pct": 26,
+            "sessions": 44,
+            "sessions_pct": 52
+          },
+          {
+            "name": "Europe (ex-UK)",
+            "subtitle": "DK \u00b7 DE \u00b7 NL \u00b7 PL \u00b7 CH \u00b7 AZ",
+            "mentees": 6,
+            "mentees_pct": 17,
+            "sessions": 7,
+            "sessions_pct": 8
+          },
+          {
+            "name": "United States",
+            "subtitle": "East & West Coast",
+            "mentees": 6,
+            "mentees_pct": 17,
+            "sessions": 6,
+            "sessions_pct": 7
+          },
+          {
+            "name": "Middle East & Africa",
+            "subtitle": "Egypt \u00b7 Tanzania",
+            "mentees": 2,
+            "mentees_pct": 6,
+            "sessions": 2,
+            "sessions_pct": 2
+          },
+          {
+            "name": "Asia-Pacific",
+            "subtitle": "Australia",
+            "mentees": 1,
+            "mentees_pct": 3,
+            "sessions": 1,
+            "sessions_pct": 1
+          }
+        ]
+      },
+      "pareto": {
+        "multi_mentees": 14,
+        "multi_mentees_pct": 34,
+        "multi_sessions": 58,
+        "multi_sessions_pct": 68,
+        "repeat_2026_count": 10,
+        "returned_2025_count": 4,
+        "returned_2025_sessions": 23,
+        "returned_2025_sessions_pct": 27,
+        "single_count": 27,
+        "single_pct": 66,
+        "bubbles": [
+          {
+            "id": "m_24",
+            "sessions": 13,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "Consumer & Travel Tech",
+            "region": "India"
+          },
+          {
+            "id": "m_02",
+            "sessions": 12,
+            "kind": "returned",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "India"
+          },
+          {
+            "id": "m_41",
+            "sessions": 8,
+            "kind": "returned",
+            "seniority": "Senior & Lead",
+            "industry": "Tech & Hardware",
+            "region": "India"
+          },
+          {
+            "id": "m_12",
+            "sessions": 4,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "India"
+          },
+          {
+            "id": "m_33",
+            "sessions": 4,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Freelance & Early Startup",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_21",
+            "sessions": 2,
+            "kind": "returned",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "India"
+          },
+          {
+            "id": "m_06",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Junior & Student",
+            "industry": "FinTech & Banking",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_20",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Junior & Student",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_26",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Consumer & Travel Tech",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_34",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_35",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "India"
+          },
+          {
+            "id": "m_39",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Freelance & Early Startup",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_40",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Agency & Consultancy",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_11",
+            "sessions": 1,
+            "kind": "returned",
+            "seniority": "Junior & Student",
+            "industry": "Freelance & Early Startup",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_01",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Unknown",
+            "industry": "FinTech & Banking",
+            "region": "India"
+          },
+          {
+            "id": "m_03",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Consumer & Travel Tech",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_04",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Agency & Consultancy",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_05",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Agency & Consultancy",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_07",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "Middle East & Africa"
+          },
+          {
+            "id": "m_08",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_09",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Academia",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_10",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United States"
+          },
+          {
+            "id": "m_13",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_14",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_15",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Unknown",
+            "industry": "Unknown",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_16",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United States"
+          },
+          {
+            "id": "m_17",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "FinTech & Banking",
+            "region": "Asia-Pacific"
+          },
+          {
+            "id": "m_18",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_19",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "United States"
+          },
+          {
+            "id": "m_22",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "United States"
+          },
+          {
+            "id": "m_23",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_25",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Freelance & Early Startup",
+            "region": "Middle East & Africa"
+          },
+          {
+            "id": "m_27",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "India"
+          },
+          {
+            "id": "m_28",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Healthcare",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_29",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Tech & Hardware",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_30",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Agency & Consultancy",
+            "region": "United States"
+          },
+          {
+            "id": "m_31",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_32",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Public Sector & Nonprofit",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_36",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "United States"
+          },
+          {
+            "id": "m_37",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Public Sector & Nonprofit",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_38",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Unknown",
+            "industry": "FinTech & Banking",
+            "region": "India"
+          }
+        ]
+      },
+      "ai_surge": {
+        "pct_2025": 25,
+        "h1_pct": 70,
+        "h2_ai_count": 21,
+        "h2_total": 22,
+        "h2_pct": 95,
+        "h2_anxiety_count": 14,
+        "h2_anxiety_pct": 64,
+        "h2_agents_count": 10,
+        "h2_agents_pct": 45,
+        "notes_ai_pct": 71
+      },
+      "themes": {
+        "n_2025": 39,
+        "n_2026": 41,
+        "rows": [
+          {
+            "key": "ai",
+            "label": "Any AI discussion",
+            "base_label": "Any AI discussion",
+            "color": "terracotta",
+            "count_2025": 18,
+            "pct_2025": 46,
+            "count_2026": 29,
+            "pct_2026": 71
+          },
+          {
+            "key": "side_projects",
+            "label": "Side projects & indie builds",
+            "base_label": "Side projects & indie builds",
+            "color": "gold",
+            "count_2025": 7,
+            "pct_2025": 18,
+            "count_2026": 17,
+            "pct_2026": 41
+          },
+          {
+            "key": "senior_leveling",
+            "label": "Senior leveling & scope",
+            "base_label": "Senior leveling & scope",
+            "color": "slate",
+            "count_2025": 10,
+            "pct_2025": 26,
+            "count_2026": 17,
+            "pct_2026": 41
+          },
+          {
+            "key": "vibe_coding",
+            "label": "Vibe coding & prototyping",
+            "base_label": "Vibe coding & prototyping",
+            "color": "sage",
+            "count_2025": 4,
+            "pct_2025": 10,
+            "count_2026": 13,
+            "pct_2026": 32
+          },
+          {
+            "key": "career_anxiety",
+            "label": "Career anxiety & burnout*",
+            "base_label": "Career anxiety & burnout*",
+            "color": "muted",
+            "count_2025": 7,
+            "pct_2025": 18,
+            "count_2026": 12,
+            "pct_2026": 29
+          },
+          {
+            "key": "agents",
+            "label": "Designing for agents (10\u00d7)",
+            "base_label": "Designing for agents",
+            "color": "terracotta",
+            "count_2025": 1,
+            "pct_2025": 3,
+            "count_2026": 11,
+            "pct_2026": 27
+          }
+        ]
+      },
+      "reviews": {
+        "2025": {
+          "n": 18,
+          "badges": {
+            "Amazing problem solver": 18,
+            "Technically competent": 18,
+            "Constructive": 6,
+            "Insightful": 12,
+            "Positive attitude": 8,
+            "Approachable": 7,
+            "Professional": 4
+          },
+          "honest_candor_pct": 22,
+          "senior_lead_reviewers_pct": 22
+        },
+        "2026": {
+          "n": 12,
+          "badges": {
+            "Amazing problem solver": 12,
+            "Technically competent": 12,
+            "Constructive": 8,
+            "Insightful": 7,
+            "Positive attitude": 7,
+            "Approachable": 5,
+            "Professional": 5
+          },
+          "honest_candor_pct": 50,
+          "senior_lead_reviewers_pct": 50
+        },
+        "featured_quotes": [
+          {
+            "quote": "One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX.",
+            "attribution": "Product Designer, B2B SaaS"
+          },
+          {
+            "quote": "It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer\u2019s portfolio right now, and which skills are worth focusing on.",
+            "attribution": "Product Design Leader, FinTech"
+          },
+          {
+            "quote": "Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later.",
+            "attribution": "Senior Experience Designer, Global Financial Services"
+          },
+          {
+            "quote": "In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies.",
+            "attribution": "Product Designer, Consumer Travel Tech"
+          }
+        ]
+      }
+    },
+    "nov_baseline": {
+      "cutoff_date": "2026-11-13",
+      "latest_session_date": "2026-11-13",
+      "latest_session_label": "Nov 13, 2026",
+      "totals": {
+        "sessions": 82,
+        "sessions_2025": 66,
+        "sessions_yoy_pct": 24,
+        "mentees": 39,
+        "transcripts": 67,
+        "h1_transcripts": 46,
+        "h2_transcripts": 21,
+        "countries_confirmed": 12,
+        "awards_count": 5,
+        "top1_awards_count": 3,
+        "h1_sessions": 59,
+        "h2_sessions": 23,
+        "non_ux_origin_pct": 46,
+        "between_roles_pct": 21
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "label": "Jan",
+          "count": 9,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 2,
+          "label": "Feb",
+          "count": 12,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 3,
+          "label": "Mar",
+          "count": 9,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 4,
+          "label": "Apr",
+          "count": 10,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 5,
+          "label": "May",
+          "count": 15,
+          "is_pause": false,
+          "is_peak": true
+        },
+        {
+          "month": 6,
+          "label": "Jun",
+          "count": 4,
+          "is_pause": false,
+          "is_peak": false
+        },
+        {
+          "month": 7,
+          "label": "Jul",
+          "count": 0,
+          "is_pause": true,
+          "is_peak": false
+        },
+        {
+          "month": 8,
+          "label": "Aug",
+          "count": 0,
+          "is_pause": true,
+          "is_peak": false
+        },
+        {
+          "month": 9,
+          "label": "Sep",
+          "count": 0,
+          "is_pause": true,
+          "is_peak": false
+        },
+        {
+          "month": 10,
+          "label": "Oct",
+          "count": 15,
+          "is_pause": false,
+          "is_peak": true
+        },
+        {
+          "month": 11,
+          "label": "Nov",
+          "count": 8,
+          "is_pause": false,
+          "is_peak": false
+        }
+      ],
+      "awards": [
+        {
+          "month": 3,
+          "month_label": "Mar 2026",
+          "badge": "50",
+          "title": "Top 50 Mentor",
+          "tier": "top50"
+        },
+        {
+          "month": 4,
+          "month_label": "Apr 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1"
+        },
+        {
+          "month": 5,
+          "month_label": "May 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1"
+        },
+        {
+          "month": 6,
+          "month_label": "Jun 2026",
+          "badge": "10",
+          "title": "Top 10 Mentor",
+          "tier": "top10"
+        },
+        {
+          "month": 10,
+          "month_label": "Oct 2026",
+          "badge": "1%",
+          "title": "Top 1% Mentor",
+          "tier": "top1"
+        }
+      ],
+      "seniority": {
+        "2025": {
+          "Junior & Student": 46,
+          "Mid-level": 27,
+          "Senior & Lead": 27
+        },
+        "2026": {
+          "known_n": 36,
+          "unknown_n": 3,
+          "Junior & Student": {
+            "count": 9,
+            "pct": 25
+          },
+          "Mid-level": {
+            "count": 11,
+            "pct": 31
+          },
+          "Senior & Lead": {
+            "count": 16,
+            "pct": 44
+          }
+        }
+      },
+      "industries": {
+        "known_n": 38,
+        "unknown_n": 1,
+        "items": [
+          {
+            "name": "FinTech & Banking",
+            "count": 10,
+            "pct": 26
+          },
+          {
+            "name": "Enterprise & B2B SaaS",
+            "count": 7,
+            "pct": 18
+          },
+          {
+            "name": "Agency & Consultancy",
+            "count": 4,
+            "pct": 11
+          },
+          {
+            "name": "Freelance & Early Startup",
+            "count": 4,
+            "pct": 11
+          },
+          {
+            "name": "Student & Job Seeker",
+            "count": 4,
+            "pct": 11
+          },
+          {
+            "name": "Consumer & Travel Tech",
+            "count": 3,
+            "pct": 8
+          },
+          {
+            "name": "Public Sector & Nonprofit",
+            "count": 2,
+            "pct": 5
+          },
+          {
+            "name": "Tech & Hardware",
+            "count": 2,
+            "pct": 5
+          },
+          {
+            "name": "Academia",
+            "count": 1,
+            "pct": 3
+          },
+          {
+            "name": "Healthcare",
+            "count": 1,
+            "pct": 3
+          }
+        ]
+      },
+      "global_reach": {
+        "known_mentees": 34,
+        "unstated_mentees": 5,
+        "unstated_sessions": 8,
+        "uk_europe_pct": 50,
+        "uk_europe_2025_pct": 27,
+        "regions": [
+          {
+            "name": "United Kingdom",
+            "subtitle": "London & UK-wide",
+            "mentees": 11,
+            "mentees_pct": 32,
+            "sessions": 16,
+            "sessions_pct": 20
+          },
+          {
+            "name": "India",
+            "subtitle": "Deep multi-session coaching",
+            "mentees": 9,
+            "mentees_pct": 26,
+            "sessions": 43,
+            "sessions_pct": 52
+          },
+          {
+            "name": "Europe (ex-UK)",
+            "subtitle": "DK \u00b7 DE \u00b7 NL \u00b7 PL \u00b7 CH \u00b7 AZ",
+            "mentees": 6,
+            "mentees_pct": 18,
+            "sessions": 7,
+            "sessions_pct": 9
+          },
+          {
+            "name": "United States",
+            "subtitle": "East & West Coast",
+            "mentees": 5,
+            "mentees_pct": 15,
+            "sessions": 5,
+            "sessions_pct": 6
+          },
+          {
+            "name": "Middle East & Africa",
+            "subtitle": "Egypt \u00b7 Tanzania",
+            "mentees": 2,
+            "mentees_pct": 6,
+            "sessions": 2,
+            "sessions_pct": 2
+          },
+          {
+            "name": "Asia-Pacific",
+            "subtitle": "Australia",
+            "mentees": 1,
+            "mentees_pct": 3,
+            "sessions": 1,
+            "sessions_pct": 1
+          }
+        ]
+      },
+      "pareto": {
+        "multi_mentees": 14,
+        "multi_mentees_pct": 36,
+        "multi_sessions": 57,
+        "multi_sessions_pct": 70,
+        "repeat_2026_count": 10,
+        "returned_2025_count": 4,
+        "returned_2025_sessions": 22,
+        "returned_2025_sessions_pct": 27,
+        "single_count": 25,
+        "single_pct": 64,
+        "bubbles": [
+          {
+            "id": "m_24",
+            "sessions": 13,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "Consumer & Travel Tech",
+            "region": "India"
+          },
+          {
+            "id": "m_02",
+            "sessions": 12,
+            "kind": "returned",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "India"
+          },
+          {
+            "id": "m_41",
+            "sessions": 7,
+            "kind": "returned",
+            "seniority": "Senior & Lead",
+            "industry": "Tech & Hardware",
+            "region": "India"
+          },
+          {
+            "id": "m_12",
+            "sessions": 4,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "India"
+          },
+          {
+            "id": "m_33",
+            "sessions": 4,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Freelance & Early Startup",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_21",
+            "sessions": 2,
+            "kind": "returned",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "India"
+          },
+          {
+            "id": "m_06",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Junior & Student",
+            "industry": "FinTech & Banking",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_20",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Junior & Student",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_26",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Consumer & Travel Tech",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_34",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_35",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "India"
+          },
+          {
+            "id": "m_39",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Freelance & Early Startup",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_40",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Agency & Consultancy",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_11",
+            "sessions": 1,
+            "kind": "returned",
+            "seniority": "Junior & Student",
+            "industry": "Freelance & Early Startup",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_01",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Unknown",
+            "industry": "FinTech & Banking",
+            "region": "India"
+          },
+          {
+            "id": "m_03",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Consumer & Travel Tech",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_04",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Agency & Consultancy",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_05",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Agency & Consultancy",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_07",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "Middle East & Africa"
+          },
+          {
+            "id": "m_08",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_09",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Academia",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_14",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_15",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Unknown",
+            "industry": "Unknown",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_16",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United States"
+          },
+          {
+            "id": "m_17",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "FinTech & Banking",
+            "region": "Asia-Pacific"
+          },
+          {
+            "id": "m_18",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_19",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "United States"
+          },
+          {
+            "id": "m_22",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "FinTech & Banking",
+            "region": "United States"
+          },
+          {
+            "id": "m_23",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_25",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Freelance & Early Startup",
+            "region": "Middle East & Africa"
+          },
+          {
+            "id": "m_27",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "India"
+          },
+          {
+            "id": "m_28",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Healthcare",
+            "region": "Unknown"
+          },
+          {
+            "id": "m_29",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Tech & Hardware",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_30",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Agency & Consultancy",
+            "region": "United States"
+          },
+          {
+            "id": "m_31",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Senior & Lead",
+            "industry": "Enterprise & B2B SaaS",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_32",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Public Sector & Nonprofit",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_36",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "United States"
+          },
+          {
+            "id": "m_37",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Public Sector & Nonprofit",
+            "region": "United Kingdom"
+          },
+          {
+            "id": "m_38",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Unknown",
+            "industry": "FinTech & Banking",
+            "region": "India"
+          }
+        ]
+      },
+      "ai_surge": {
+        "pct_2025": 25,
+        "h1_pct": 70,
+        "h2_ai_count": 20,
+        "h2_total": 21,
+        "h2_pct": 95,
+        "h2_anxiety_count": 14,
+        "h2_anxiety_pct": 67,
+        "h2_agents_count": 9,
+        "h2_agents_pct": 43,
+        "notes_ai_pct": 72
+      },
+      "themes": {
+        "n_2025": 39,
+        "n_2026": 39,
+        "rows": [
+          {
+            "key": "ai",
+            "label": "Any AI discussion",
+            "base_label": "Any AI discussion",
+            "color": "terracotta",
+            "count_2025": 18,
+            "pct_2025": 46,
+            "count_2026": 28,
+            "pct_2026": 72
+          },
+          {
+            "key": "side_projects",
+            "label": "Side projects & indie builds",
+            "base_label": "Side projects & indie builds",
+            "color": "gold",
+            "count_2025": 7,
+            "pct_2025": 18,
+            "count_2026": 17,
+            "pct_2026": 44
+          },
+          {
+            "key": "senior_leveling",
+            "label": "Senior leveling & scope",
+            "base_label": "Senior leveling & scope",
+            "color": "slate",
+            "count_2025": 10,
+            "pct_2025": 26,
+            "count_2026": 15,
+            "pct_2026": 38
+          },
+          {
+            "key": "vibe_coding",
+            "label": "Vibe coding & prototyping",
+            "base_label": "Vibe coding & prototyping",
+            "color": "sage",
+            "count_2025": 4,
+            "pct_2025": 10,
+            "count_2026": 13,
+            "pct_2026": 33
+          },
+          {
+            "key": "career_anxiety",
+            "label": "Career anxiety & burnout*",
+            "base_label": "Career anxiety & burnout*",
+            "color": "muted",
+            "count_2025": 7,
+            "pct_2025": 18,
+            "count_2026": 12,
+            "pct_2026": 31
+          },
+          {
+            "key": "agents",
+            "label": "Designing for agents (10\u00d7)",
+            "base_label": "Designing for agents",
+            "color": "terracotta",
+            "count_2025": 1,
+            "pct_2025": 3,
+            "count_2026": 10,
+            "pct_2026": 26
+          }
+        ]
+      },
+      "reviews": {
+        "2025": {
+          "n": 18,
+          "badges": {
+            "Amazing problem solver": 18,
+            "Technically competent": 18,
+            "Constructive": 6,
+            "Insightful": 12,
+            "Positive attitude": 8,
+            "Approachable": 7,
+            "Professional": 4
+          },
+          "honest_candor_pct": 22,
+          "senior_lead_reviewers_pct": 22
+        },
+        "2026": {
+          "n": 12,
+          "badges": {
+            "Amazing problem solver": 12,
+            "Technically competent": 12,
+            "Constructive": 8,
+            "Insightful": 7,
+            "Positive attitude": 7,
+            "Approachable": 5,
+            "Professional": 5
+          },
+          "honest_candor_pct": 50,
+          "senior_lead_reviewers_pct": 50
+        },
+        "featured_quotes": [
+          {
+            "quote": "One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX.",
+            "attribution": "Product Designer, B2B SaaS"
+          },
+          {
+            "quote": "It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer\u2019s portfolio right now, and which skills are worth focusing on.",
+            "attribution": "Product Design Leader, FinTech"
+          },
+          {
+            "quote": "Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later.",
+            "attribution": "Senior Experience Designer, Global Financial Services"
+          },
+          {
+            "quote": "In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies.",
+            "attribution": "Product Designer, Consumer Travel Tech"
+          }
+        ]
+      }
+    }
+  },
+  "raw_registry": [
+    {
+      "id": "m_01",
+      "doc_hash": "5b40d8b65fc7",
+      "seniority": "Unknown",
+      "industry": "FinTech & Banking",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-05-22"
+      ],
+      "themes": []
+    },
+    {
+      "id": "m_02",
+      "doc_hash": "409c09a7f164",
+      "seniority": "Junior & Student",
+      "industry": "Student & Job Seeker",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": true,
+      "between_roles": true,
+      "returned_from_2025": true,
+      "sessions_2026": [
+        "2026-01-02",
+        "2026-01-13",
+        "2026-01-14",
+        "2026-01-19",
+        "2026-02-09",
+        "2026-02-20",
+        "2026-03-27",
+        "2026-04-03",
+        "2026-05-01",
+        "2026-05-15",
+        "2026-10-09",
+        "2026-10-23"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding",
+        "career_anxiety",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_03",
+      "doc_hash": "4222a3bb1a13",
+      "seniority": "Senior & Lead",
+      "industry": "Consumer & Travel Tech",
+      "region": "Europe (ex-UK)",
+      "country": "Switzerland",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-11-13"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_04",
+      "doc_hash": "f7934d429b9c",
+      "seniority": "Mid-level",
+      "industry": "Agency & Consultancy",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-11-13"
+      ],
+      "themes": [
+        "ai",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_05",
+      "doc_hash": "deaecbb67548",
+      "seniority": "Senior & Lead",
+      "industry": "Agency & Consultancy",
+      "region": "Europe (ex-UK)",
+      "country": "Denmark",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-30"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_06",
+      "doc_hash": "0da59cfc2fdc",
+      "seniority": "Junior & Student",
+      "industry": "FinTech & Banking",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-03-23",
+        "2026-04-24"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_07",
+      "doc_hash": "013423bdf009",
+      "seniority": "Junior & Student",
+      "industry": "Student & Job Seeker",
+      "region": "Middle East & Africa",
+      "country": "Tanzania",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-02-13"
+      ],
+      "themes": [
+        "side_projects"
+      ]
+    },
+    {
+      "id": "m_08",
+      "doc_hash": "9cbc63acffca",
+      "seniority": "Senior & Lead",
+      "industry": "FinTech & Banking",
+      "region": "Europe (ex-UK)",
+      "country": "Azerbaijan",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-09"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_09",
+      "doc_hash": "4d653be2ee98",
+      "seniority": "Senior & Lead",
+      "industry": "Academia",
+      "region": "Europe (ex-UK)",
+      "country": "Germany",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-11-13"
+      ],
+      "themes": [
+        "ai",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_10",
+      "doc_hash": "807ee74b0f9f",
+      "seniority": "Senior & Lead",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-12-04"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_11",
+      "doc_hash": "5138a45bd21f",
+      "seniority": "Junior & Student",
+      "industry": "Freelance & Early Startup",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": true,
+      "returned_from_2025": true,
+      "sessions_2026": [
+        "2026-06-19"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding"
+      ]
+    },
+    {
+      "id": "m_12",
+      "doc_hash": "1d38dc081c47",
+      "seniority": "Senior & Lead",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-04-27",
+        "2026-05-01",
+        "2026-05-08",
+        "2026-05-11"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_13",
+      "doc_hash": "fa889dbc6b46",
+      "seniority": "Mid-level",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "Unknown",
+      "country": null,
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-12-11"
+      ],
+      "themes": [
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_14",
+      "doc_hash": "9b0ba15c5eee",
+      "seniority": "Senior & Lead",
+      "industry": "FinTech & Banking",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-11-06"
+      ],
+      "themes": [
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_15",
+      "doc_hash": "3f94f6d20205",
+      "seniority": "Unknown",
+      "industry": "Unknown",
+      "region": "Unknown",
+      "country": null,
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-02-16"
+      ],
+      "themes": []
+    },
+    {
+      "id": "m_16",
+      "doc_hash": "032251133ef4",
+      "seniority": "Senior & Lead",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-09"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_17",
+      "doc_hash": "cf6c05e1759e",
+      "seniority": "Mid-level",
+      "industry": "FinTech & Banking",
+      "region": "Asia-Pacific",
+      "country": "Australia",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-05-04"
+      ],
+      "themes": []
+    },
+    {
+      "id": "m_18",
+      "doc_hash": "a2542380fa4e",
+      "seniority": "Senior & Lead",
+      "industry": "FinTech & Banking",
+      "region": "Europe (ex-UK)",
+      "country": "Netherlands",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-09"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "career_anxiety",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_19",
+      "doc_hash": "a4260f49788a",
+      "seniority": "Senior & Lead",
+      "industry": "FinTech & Banking",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-11-06"
+      ],
+      "themes": [
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_20",
+      "doc_hash": "85bc15f654ab",
+      "seniority": "Junior & Student",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "Unknown",
+      "country": null,
+      "non_ux_origin": true,
+      "between_roles": true,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-02-16",
+        "2026-04-17"
+      ],
+      "themes": [
+        "side_projects"
+      ]
+    },
+    {
+      "id": "m_21",
+      "doc_hash": "167c6bca5a14",
+      "seniority": "Junior & Student",
+      "industry": "Student & Job Seeker",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": true,
+      "between_roles": true,
+      "returned_from_2025": true,
+      "sessions_2026": [
+        "2026-05-04",
+        "2026-06-22"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding"
+      ]
+    },
+    {
+      "id": "m_22",
+      "doc_hash": "3d42450d448c",
+      "seniority": "Senior & Lead",
+      "industry": "FinTech & Banking",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-30"
+      ],
+      "themes": [
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_23",
+      "doc_hash": "2e87ec59a907",
+      "seniority": "Senior & Lead",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-04-06"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "vibe_coding",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_24",
+      "doc_hash": "1b289fdf0df6",
+      "seniority": "Senior & Lead",
+      "industry": "Consumer & Travel Tech",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-01-02",
+        "2026-01-09",
+        "2026-01-13",
+        "2026-01-20",
+        "2026-02-06",
+        "2026-02-20",
+        "2026-02-27",
+        "2026-03-13",
+        "2026-03-21",
+        "2026-05-08",
+        "2026-05-22",
+        "2026-05-25",
+        "2026-11-06"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "senior_leveling",
+        "vibe_coding",
+        "career_anxiety",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_25",
+      "doc_hash": "de45d58765d5",
+      "seniority": "Mid-level",
+      "industry": "Freelance & Early Startup",
+      "region": "Middle East & Africa",
+      "country": "Egypt",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-03-23"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding"
+      ]
+    },
+    {
+      "id": "m_26",
+      "doc_hash": "2bd9c06284a6",
+      "seniority": "Mid-level",
+      "industry": "Consumer & Travel Tech",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-11-06",
+        "2026-11-13"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_27",
+      "doc_hash": "a12c1f0e915a",
+      "seniority": "Mid-level",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-09"
+      ],
+      "themes": [
+        "ai",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_28",
+      "doc_hash": "6e1b92f040a1",
+      "seniority": "Junior & Student",
+      "industry": "Healthcare",
+      "region": "Unknown",
+      "country": null,
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-01-16"
+      ],
+      "themes": []
+    },
+    {
+      "id": "m_29",
+      "doc_hash": "cc75d9f2a265",
+      "seniority": "Junior & Student",
+      "industry": "Tech & Hardware",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": false,
+      "between_roles": true,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-04-24"
+      ],
+      "themes": [
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_30",
+      "doc_hash": "43c4009c008d",
+      "seniority": "Senior & Lead",
+      "industry": "Agency & Consultancy",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-03-23"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling"
+      ]
+    },
+    {
+      "id": "m_31",
+      "doc_hash": "4275d4035e1d",
+      "seniority": "Senior & Lead",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": true,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-02-27"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_32",
+      "doc_hash": "f8e132a602b2",
+      "seniority": "Mid-level",
+      "industry": "Public Sector & Nonprofit",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-23"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "agents",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_33",
+      "doc_hash": "acb87eb5d963",
+      "seniority": "Mid-level",
+      "industry": "Freelance & Early Startup",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": true,
+      "between_roles": true,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-03-30",
+        "2026-04-13",
+        "2026-04-27",
+        "2026-05-11"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding",
+        "agents"
+      ]
+    },
+    {
+      "id": "m_34",
+      "doc_hash": "0777f26d6e6b",
+      "seniority": "Mid-level",
+      "industry": "Enterprise & B2B SaaS",
+      "region": "Unknown",
+      "country": null,
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-03-30",
+        "2026-04-20"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding"
+      ]
+    },
+    {
+      "id": "m_35",
+      "doc_hash": "5d2b4e984a96",
+      "seniority": "Senior & Lead",
+      "industry": "FinTech & Banking",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": false,
+      "between_roles": true,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-23",
+        "2026-10-30"
+      ],
+      "themes": [
+        "ai",
+        "senior_leveling",
+        "career_anxiety"
+      ]
+    },
+    {
+      "id": "m_36",
+      "doc_hash": "5c6adef469cf",
+      "seniority": "Junior & Student",
+      "industry": "Student & Job Seeker",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-05-25"
+      ],
+      "themes": []
+    },
+    {
+      "id": "m_37",
+      "doc_hash": "6b2c0bc5be59",
+      "seniority": "Mid-level",
+      "industry": "Public Sector & Nonprofit",
+      "region": "United Kingdom",
+      "country": "UK",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-23"
+      ],
+      "themes": [
+        "ai",
+        "side_projects"
+      ]
+    },
+    {
+      "id": "m_38",
+      "doc_hash": "8a571b7dfe71",
+      "seniority": "Unknown",
+      "industry": "FinTech & Banking",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-10-23"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding"
+      ]
+    },
+    {
+      "id": "m_39",
+      "doc_hash": "7c16a91e7491",
+      "seniority": "Mid-level",
+      "industry": "Freelance & Early Startup",
+      "region": "Unknown",
+      "country": null,
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-02-27",
+        "2026-05-15"
+      ],
+      "themes": [
+        "ai",
+        "side_projects"
+      ]
+    },
+    {
+      "id": "m_40",
+      "doc_hash": "15c3d0d07060",
+      "seniority": "Mid-level",
+      "industry": "Agency & Consultancy",
+      "region": "Europe (ex-UK)",
+      "country": "Germany",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-02-20",
+        "2026-04-27"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "vibe_coding"
+      ]
+    },
+    {
+      "id": "m_41",
+      "doc_hash": "7cf3a13d61db",
+      "seniority": "Senior & Lead",
+      "industry": "Tech & Hardware",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": false,
+      "between_roles": false,
+      "returned_from_2025": true,
+      "sessions_2026": [
+        "2026-02-09",
+        "2026-03-27",
+        "2026-05-08",
+        "2026-06-15",
+        "2026-06-22",
+        "2026-10-02",
+        "2026-10-30",
+        "2026-12-11"
+      ],
+      "themes": [
+        "ai",
+        "side_projects",
+        "senior_leveling",
+        "vibe_coding",
+        "agents"
+      ]
+    }
+  ],
+  "config": {
+    "benchmarks_2025": {
+      "total_sessions": 66,
+      "total_mentees": 39,
+      "seniority": {
+        "Junior & Student": 46,
+        "Mid-level": 27,
+        "Senior & Lead": 27
+      },
+      "uk_europe_share_pct": 27,
+      "ai_sessions_pct": 25,
+      "themes_notes_n": 39,
+      "themes": {
+        "ai": 18,
+        "side_projects": 7,
+        "senior_leveling": 10,
+        "vibe_coding": 4,
+        "career_anxiety": 7,
+        "agents": 1
+      }
+    },
+    "awards_2026": [
+      {
+        "month": 3,
+        "month_label": "Mar 2026",
+        "badge": "50",
+        "title": "Top 50 Mentor",
+        "tier": "top50"
+      },
+      {
+        "month": 4,
+        "month_label": "Apr 2026",
+        "badge": "1%",
+        "title": "Top 1% Mentor",
+        "tier": "top1"
+      },
+      {
+        "month": 5,
+        "month_label": "May 2026",
+        "badge": "1%",
+        "title": "Top 1% Mentor",
+        "tier": "top1"
+      },
+      {
+        "month": 6,
+        "month_label": "Jun 2026",
+        "badge": "10",
+        "title": "Top 10 Mentor",
+        "tier": "top10"
+      },
+      {
+        "month": 10,
+        "month_label": "Oct 2026",
+        "badge": "1%",
+        "title": "Top 1% Mentor",
+        "tier": "top1"
+      }
+    ],
+    "transcripts_summary": {
+      "h1_count": 46,
+      "h1_ai_count": 32,
+      "h2_sessions": [
+        {
+          "date": "2026-10-09",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-10-09",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-10-09",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-10-09",
+          "ai": true,
+          "anxiety": false,
+          "agents": false
+        },
+        {
+          "date": "2026-10-09",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-10-23",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-10-23",
+          "ai": true,
+          "anxiety": false,
+          "agents": true
+        },
+        {
+          "date": "2026-10-23",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-10-23",
+          "ai": true,
+          "anxiety": false,
+          "agents": false
+        },
+        {
+          "date": "2026-10-23",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-10-30",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-10-30",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-10-30",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-11-06",
+          "ai": true,
+          "anxiety": false,
+          "agents": true
+        },
+        {
+          "date": "2026-11-06",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-11-06",
+          "ai": true,
+          "anxiety": false,
+          "agents": false
+        },
+        {
+          "date": "2026-11-06",
+          "ai": false,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-11-13",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-11-13",
+          "ai": true,
+          "anxiety": false,
+          "agents": true
+        },
+        {
+          "date": "2026-11-13",
+          "ai": true,
+          "anxiety": true,
+          "agents": false
+        },
+        {
+          "date": "2026-11-13",
+          "ai": true,
+          "anxiety": false,
+          "agents": false
+        },
+        {
+          "date": "2026-12-04",
+          "ai": true,
+          "anxiety": false,
+          "agents": true
+        }
+      ]
+    },
+    "adplist_reviews": {
+      "2025": {
+        "n": 18,
+        "badges": {
+          "Amazing problem solver": 18,
+          "Technically competent": 18,
+          "Constructive": 6,
+          "Insightful": 12,
+          "Positive attitude": 8,
+          "Approachable": 7,
+          "Professional": 4
+        },
+        "honest_candor_pct": 22,
+        "senior_lead_reviewers_pct": 22
+      },
+      "2026": {
+        "n": 12,
+        "badges": {
+          "Amazing problem solver": 12,
+          "Technically competent": 12,
+          "Constructive": 8,
+          "Insightful": 7,
+          "Positive attitude": 7,
+          "Approachable": 5,
+          "Professional": 5
+        },
+        "honest_candor_pct": 50,
+        "senior_lead_reviewers_pct": 50
+      },
+      "featured_quotes": [
+        {
+          "quote": "One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX.",
+          "attribution": "Product Designer, B2B SaaS"
+        },
+        {
+          "quote": "It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer\u2019s portfolio right now, and which skills are worth focusing on.",
+          "attribution": "Product Design Leader, FinTech"
+        },
+        {
+          "quote": "Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later.",
+          "attribution": "Senior Experience Designer, Global Financial Services"
+        },
+        {
+          "quote": "In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies.",
+          "attribution": "Product Designer, Consumer Travel Tech"
+        }
+      ]
+    },
+    "post_2025_impact": {
+      "unique_readers": 55,
+      "avg_time_seconds": 307,
+      "avg_time_label": "05:07",
+      "typical_skim_seconds": 90,
+      "typical_skim_label": "~1:30",
+      "caption": "Readers didn\u2019t skim \u2014 they studied it ahead of calls"
+    },
+    "meta": {
+      "title": "2026 UX Mentorship Insights",
+      "author": "Elizabeth Rubel",
+      "subtitle_label": "ANNUAL RETROSPECTIVE \u00b7 ELIZABETH RUBEL",
+      "summer_pause_months": [
+        7,
+        8,
+        9
+      ],
+      "summer_pause_label": "Stepped back to focus on family & mental health",
+      "summer_pause_range": "Mid-June \u2013 Early October"
+    },
+    "baseline_cutoff_date": "2026-11-13"
+  }
+}

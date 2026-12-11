@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 UX Mentorship Insights — Live Interactive Prototype</title>
+  <meta name="description" content="Live-data interactive prototype matching Elizabeth Rubel's 2026 UX Mentorship Insights blog post screens." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Control Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-title"><span>2026</span> UX Mentorship</div>
+        <div class="segmented" role="group" aria-label="Dataset version">
+          <button id="btn-dataset-live" class="active live-active" type="button">Live (85)</button>
+          <button id="btn-dataset-base" type="button">Nov 20 Draft (82)</button>
+        </div>
+      </div>
+
+      <div class="segmented" role="group" aria-label="View mode">
+        <button id="btn-view-blog" class="active" type="button">Blog Post View</button>
+        <button id="btn-view-screens" type="button">Screens Only (20)</button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-open-stats" class="btn" type="button">Copy Blog Stats</button>
+        <button id="btn-open-studio" class="btn btn-primary" type="button">+ Play with Data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live vs Baseline Delta Strip -->
+  <div class="delta-strip">
+    <div id="delta-strip-content" class="delta-strip-inner"></div>
+  </div>
+
+  <!-- Screens-Only Category Filters -->
+  <div class="gallery-filters">
+    <div class="segmented">
+      <button class="active" data-filter="all" type="button">All Screens (20)</button>
+      <button data-filter="data" type="button">Part 1 · Live Data Charts (11)</button>
+      <button data-filter="playbook" type="button">Part 2 · Q&amp;A Playbook (9)</button>
+    </div>
+    <span style="font-size:12.5px;color:#7e7367;">Click <strong style="color:#ada193;">Export PNG 2×</strong> on any card for a crisp 1500px blog-ready image.</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Screen 0: Hero Header -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Data</span>
+            <span class="screen-filename">header_2026_mentorship</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-hero" data-export-name="header_2026_mentorship" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-hero" class="screen-stage"></div>
+      </div>
+    </section>
+
+    <article class="prose-block">
+      <div class="tldr-box">
+        <strong>TL;DR</strong> Analyzing <span class="live-num" data-live="sessions">85</span> UX mentorship sessions from 2026 revealed a sharp shift toward senior designers, agentic AI workflows, and navigating a tougher hiring market.
+      </div>
+
+      <h2 class="no-rule">What is this?</h2>
+      <p>
+        Last year, I analyzed 66 mentorship sessions from 2025 and published <a href="https://www.elizabeth-rubel.com/personalprojects/2025-mentorship-insights" target="_blank" rel="noopener">2025 UX Mentorship Insights</a> to share the patterns I kept seeing across portfolios, interviews, and early AI experiments. While the post had a modest 55 unique readers, people spent an average of 05:07 reading it — and mentees kept bringing it up before our calls.
+      </p>
+    </article>
+
+    <!-- Screen 1: 2025 Impact -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">2025 Baseline</span>
+            <span class="screen-filename">chart_2025_impact</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-2025-impact" data-export-name="chart_2025_impact" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-2025-impact" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Impact of the 2025 Mentorship Post</div>
+    </section>
+
+    <article class="prose-block">
+      <p>
+        So I ran the analysis again for 2026 — this time across a full year of session notes, <span class="live-num" data-live="transcripts">68</span> recorded transcripts, and ADPList reviews, comparing everything year-over-year against 2025.
+      </p>
+      <ul>
+        <li><strong>Part 1 — The 2026 Snapshot:</strong> Who I mentored this year, how the cohort shifted from 2025, and what actually changed inside UX conversations.</li>
+        <li><strong>Part 2 — The 2026 Mentee Q&amp;A Playbook:</strong> The 9 recurring questions mentees brought to my calls this year (focusing on what’s new or evolved since 2025) and the practical frameworks we used to work through them.</li>
+      </ul>
+
+      <h2>The 2026 Mentorship Snapshot</h2>
+      <h4>A year of intense sprints — and an intentional pause</h4>
+      <p>
+        Across 2026 (through <span class="live-num" data-live="latest_date">Dec 11, 2026</span>), I completed <span class="live-num" data-live="sessions">85</span> sessions with <span class="live-num" data-live="mentees">41</span> designers and researchers — surpassing last year’s 66 sessions even with an intentional three-month pause. Momentum peaked at 15 sessions in May and again at 15 sessions in October right after I returned.
+      </p>
+      <p>
+        Between mid-June and early October, you’ll notice a deliberate gap in the timeline: I stepped away from mentorship to focus on family and mental health. Calling that out explicitly feels important, especially in a year where burnout and career exhaustion came up in <span class="live-num" data-live="anxiety_h2_pct">64%</span> of my late-year calls.
+      </p>
+    </article>
+
+    <!-- Screen 2: Monthly Cadence -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Data</span>
+            <span class="screen-filename">chart_monthly_cadence</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-cadence" data-export-name="chart_monthly_cadence" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-cadence" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">2026 Monthly Mentorship Cadence</div>
+    </section>
+
+    <article class="prose-block">
+      <h4>Recognition &amp; Awards</h4>
+      <p>
+        Even with that summer break, it was a deeply rewarding year on the platform: I received <span class="live-num" data-live="awards_count">5</span> ADPList Community Recognition awards in 2026 — starting with Top 50 Mentor in March, earning Top 1% Mentor in April and May, Top 10 Mentor in June, and stepping straight back into Top 1% Mentor in October upon returning.
+      </p>
+    </article>
+
+    <!-- Screen 3: ADPList Awards -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Data</span>
+            <span class="screen-filename">chart_adplist_awards</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-awards" data-export-name="chart_adplist_awards" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-awards" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">ADPList Community Recognition Awards 2026</div>
+    </section>
+
+    <article class="prose-block">
+      <h2>Who I mentored in 2026</h2>
+      <h4>The biggest demographic shift: Junior and Senior flipped</h4>
+      <p>
+        In 2025, nearly half of the mentees I spoke with (46%) were students or early-career designers trying to break into the field. In 2026, that completely inverted.
+      </p>
+      <p>
+        Senior and Lead designers (6+ years of experience) surged from 27% to <span class="live-num" data-live="senior_pct">45%</span> of known mentees, while students and junior designers dropped to <span class="live-num" data-live="junior_pct">24%</span>. Mid-level designers (3–5 years) held steady at 27% → <span class="live-num" data-live="mid_pct">32%</span>. Even experienced designers with strong track records were actively seeking outside perspective this year on leveling, AI transformation, and navigating layoffs.
+      </p>
+    </article>
+
+    <!-- Screen 4: Seniority Flip (Interactive Animated GIF equivalent) -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Animated</span>
+            <span class="screen-filename">gif01_seniority_flip</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <div class="anim-controls">
+              <button data-sen-year="2025" type="button">2025</button>
+              <button data-sen-year="2026" class="active" type="button">2026</button>
+              <button id="btn-sen-play" type="button">Loop</button>
+            </div>
+            <button class="btn btn-sm" data-export-target="screen-seniority" data-export-name="gif01_seniority_flip" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-seniority" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">2025 vs. 2026 Mentee Seniority Shift</div>
+    </section>
+
+    <article class="prose-block">
+      <h4>Industries, geography, and non-traditional paths</h4>
+      <p>My background in complex, data-heavy enterprise systems (Google Cloud and financial services) clearly shaped who reached out:</p>
+      <ul>
+        <li><strong>FinTech &amp; Banking (<span class="live-num" data-live="fintech_pct">25%</span>)</strong> and <strong>Enterprise / B2B SaaS (<span class="live-num" data-live="enterprise_pct">22%</span>)</strong> accounted for nearly half of all mentees with known industries, followed by Agency &amp; Consultancy (<span class="live-num" data-live="agency_pct">10%</span>), Freelance / Early Startups (<span class="live-num" data-live="freelance_pct">10%</span>), and Students / Job Seekers (<span class="live-num" data-live="student_ind_pct">10%</span>).</li>
+        <li><strong><span class="live-num" data-live="between_pct">20%</span></strong> of mentees were actively between roles — navigating layoffs, redundancies, relocations, or returning from a career break.</li>
+        <li><strong><span class="live-num" data-live="non_ux_pct">44%</span></strong> came into UX from non-UX origins, spanning software engineering, architecture, industrial design, visual design, fashion, cognitive science, economics, and academia.</li>
+      </ul>
+    </article>
+
+    <!-- Screen 5: Industries Voronoi -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Voronoi</span>
+            <span class="screen-filename">chart_industries_voronoi</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-industries" data-export-name="chart_industries_voronoi" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-industries" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">2026 Mentees by Industry</div>
+    </section>
+
+    <article class="prose-block">
+      <p>
+        Geographically, mentees joined from <span class="live-num" data-live="countries">12+</span> confirmed countries, led by the UK (<span class="live-num" data-live="uk_pct">31%</span>), India (<span class="live-num" data-live="india_m_pct">26%</span>), Europe ex-UK (<span class="live-num" data-live="europe_pct">17%</span>), and the US (<span class="live-num" data-live="us_pct">17%</span>). UK and European mentees combined doubled to roughly half of the cohort, while Indian mentees drove <span class="live-num" data-live="india_s_pct">52%</span> of total session volume through deep multi-session coaching.
+      </p>
+    </article>
+
+    <!-- Screen 6: Global Reach -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Data</span>
+            <span class="screen-filename">chart_global_reach</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-global" data-export-name="chart_global_reach" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-global" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">2026 Regional Reach: Mentees vs. Sessions</div>
+    </section>
+
+    <article class="prose-block">
+      <h4>One-off sanity checks vs. multi-session coaching arcs</h4>
+      <p>
+        While <span class="live-num" data-live="single_pct">66%</span> of mentees (<span class="live-num" data-live="single_n">27</span>) booked a single focused session — usually a rapid portfolio critique or tactical career sounding board — the remaining <span class="live-num" data-live="multi_pct">34%</span> (<span class="live-num" data-live="multi_n">14</span> repeat and returning mentees) accounted for <span class="live-num" data-live="multi_sess_pct">68%</span> of all sessions (<span class="live-num" data-live="multi_sess_n">58</span> of <span class="live-num" data-live="sessions">85</span>). Four mentees carried over from 2025 into 2026, driving over a quarter of the year’s total volume.
+      </p>
+      <ul>
+        <li>A B2B designer cut bloated 7-page case studies down to crisp 2-page impact stories and landed a full-time role.</li>
+        <li>A designer returning from a career break rebuilt momentum through an AI side project and went on to land three freelance clients.</li>
+        <li>A Lead R&amp;D designer turned a vibe-coded agentic smart-home case study into a role on a major creative software AI Agent team.</li>
+        <li>A Senior consumer-app designer bounced back from Big Tech rejections and probation anxiety to ship a feature that cut support tickets by 35%, step into managing a designer, and reach Founding Designer final rounds.</li>
+      </ul>
+    </article>
+
+    <!-- Screen 7: Repeat vs One-off Pareto -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Circle Pack</span>
+            <span class="screen-filename">chart_repeat_pareto</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-pareto" data-export-name="chart_repeat_pareto" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-pareto" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">2026 Repeat vs One-off Sessions</div>
+    </section>
+
+    <article class="prose-block">
+      <h2>What actually shifted between 2025 and 2026</h2>
+      <p>
+        In 2025, roughly 25% of sessions involved deep discussions on AI — mostly early curiosity around vibe coding and using NotebookLM for synthesis. By the second half of 2026, <span class="live-num" data-live="h2_ai_pct">95%</span> of recorded sessions (<span class="live-num" data-live="h2_ai_ratio">21 of 22</span>) touched AI, and <span class="live-num" data-live="notes_ai_pct">71%</span> of full-year mentee notes included substantive AI discussion.
+      </p>
+    </article>
+
+    <!-- Screen 8: AI Surge Waffle -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Animated</span>
+            <span class="screen-filename">gif02_ai_waffle_surge</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <div class="anim-controls">
+              <button data-waffle-phase="2025" type="button">2025</button>
+              <button data-waffle-phase="h1" type="button">H1 2026</button>
+              <button data-waffle-phase="h2" class="active" type="button">H2 2026</button>
+              <button id="btn-waffle-play" type="button">Loop</button>
+            </div>
+            <button class="btn btn-sm" data-export-target="screen-ai-waffle" data-export-name="gif02_ai_waffle_surge" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-ai-waffle" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">95% of Late-2026 Sessions Touched AI</div>
+    </section>
+
+    <article class="prose-block">
+      <ul>
+        <li><strong>Tooling exploded from 3 tools to 10+:</strong> Claude / Claude Code jumped from 0% → 21%, NotebookLM doubled (10% → 21%), and designers brought Google AI Studio, Cursor, Antigravity, Figma Make, Replit, and Lovable into calls.</li>
+        <li><strong>Designing for agents jumped 10×</strong> in session notes (3% → <span class="live-num" data-live="agents_pct">27%</span>, and 1 in 3+ late-2026 calls).</li>
+        <li><strong>Side projects more than doubled</strong> (18% → <span class="live-num" data-live="side_pct">41%</span>) as designers in regulated industries worked around workplace AI bans and NDAs.</li>
+        <li><strong>Career anxiety, burnout, and confidence struggles</strong> climbed across full-year notes (18% → <span class="live-num" data-live="anxiety_notes_pct">29%</span>) and surged to <span class="live-num" data-live="anxiety_h2_pct">64%</span> of late-2026 transcripts.</li>
+      </ul>
+    </article>
+
+    <!-- Screen 9: 2025 -> 2026 Thematic Shifts -->
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Data</span>
+            <span class="screen-filename">chart_2026_shifts</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-shifts" data-export-name="chart_2026_shifts" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-shifts" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">2025 to 2026 Thematic Shifts</div>
+    </section>
+
+    <!-- PART 2: MENTEE Q&A PLAYBOOK -->
+    <article class="prose-block">
+      <h2>The 2026 Mentee Q&amp;A Playbook</h2>
+      <p>Below are the 9 recurring questions that defined my 2026 sessions — focusing on what’s genuinely new or meaningfully evolved since 2025 — alongside the visual frameworks we used on calls.</p>
+
+      <h3>1. What does designing for an agentic future actually mean — and what AI skills set senior UXers apart in 2026?</h3>
+      <p>We aren’t just using AI to make interfaces faster — we’re shifting from designing solely for humans to designing for both humans and agents: UX-driven APIs, spec-driven guardrails, dynamic UIs (A2UI), and transparent reversible activity logs.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 01</span>
+            <span class="screen-filename">qa01_agentic_before_after</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa01" data-export-name="qa01_agentic_before_after" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa01" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Seven Ways UX Designers Influence AI Beyond the Front End</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>2. I’m worried about “AI slop” — how do I build and show intentional AI fluency in my portfolio?</h3>
+      <p>Always answer “why did you use AI?”, focus on context-rich prompting (A BOSS: Actor, Background, Objective, Style, Stipulations) across the entire UX lifecycle, and if your workplace bans AI, ship a focused weekend build.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 02</span>
+            <span class="screen-filename">qa02_intentional_ai_compass</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa02" data-export-name="qa02_intentional_ai_compass" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa02" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">AI Usage in Portfolios</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>3. How much detail belongs on my portfolio website vs. my interview slide deck?</h3>
+      <p>Design for two distinct audiences: an offline website built for progressive disclosure (30s Skim, 2m Dip, 5m+ Dive) and a visual-first live deck with a 60-second Sizzle Reel opener and a Heavy Q&amp;A Appendix.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 03</span>
+            <span class="screen-filename">qa03_skim_dip_dive</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa03" data-export-name="qa03_skim_dip_dive" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa03" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Skim, Dip, Dive</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>4. Why are hiring managers skeptical of ultra-polished portfolios now — and how do I prove I did the thinking?</h3>
+      <p>Keep the scrappy receipts — early sketches, Excalidraw flows, rejected directions — and never drop flat, unannotated screenshots. Show the struggle and how you overcame it.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 04</span>
+            <span class="screen-filename">qa04_show_the_struggle</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa04" data-export-name="qa04_show_the_struggle" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa04" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Flat Polished Gallery vs. Annotated Show-the-Struggle Storyboard</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>5. I’ve been acting like a senior designer — why do hiring teams still level me as mid-level?</h3>
+      <p>Audit what your portfolio actually proves: Senior scope shows up in breadth (3–4 varied projects), ambiguous cross-team framing, roadmap influence, and org-wide stakes — not just visual craft.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 05</span>
+            <span class="screen-filename">qa05_mid_vs_senior_signals</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa05" data-export-name="qa05_mid_vs_senior_signals" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa05" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Mid-Level vs. Senior and Lead Scope</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>6. How do I prove measurable impact when I work on internal enterprise tools or my designs never shipped?</h3>
+      <p>Learn to measure even when you can’t measure: step cleanly down the P0 (live analytics) → P1 (UX research benchmarks) → P2 (guerrilla &amp; process metrics) hierarchy, paired with NN/g’s CASTLE framework.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 06</span>
+            <span class="screen-filename">qa06_impact_pyramid_rewrites</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa06" data-export-name="qa06_impact_pyramid_rewrites" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa06" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">P0, P1, P2 Impact Hierarchy and Before/After Impact Statement Rewrites</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>7. How do I push back on strong-willed stakeholders, vague briefs, or absent leads?</h3>
+      <p>Use a calm four-beat sequence: pause 3 seconds, convert subjective “likes” into objective goal checks, frame trade-offs through PSI with backups in your back pocket, and escalate with documented evidence.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 07</span>
+            <span class="screen-filename">qa07_stakeholder_playbook</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa07" data-export-name="qa07_stakeholder_playbook" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa07" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">4-Beat Stakeholder Diplomacy Sequence</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>8. I’m pivoting from academia, engineering, visual design, or a career break — how do I translate my background?</h3>
+      <p>Nearly half (<span class="live-num" data-live="non_ux_pct">44%</span>) of 2026 mentees pivoted from another discipline. Keep your origin superpower while proactively closing the single gap hiring teams worry about most.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 08</span>
+            <span class="screen-filename">qa08_pivot_translation_map</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa08" data-export-name="qa08_pivot_translation_map" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa08" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Translating Non-Traditional Backgrounds into UX in 2026</div>
+    </section>
+
+    <article class="prose-block">
+      <h3>9. I’m burnt out, worried about probation or layoffs, and my confidence is shattered — how do I keep going?</h3>
+      <p>Burnout surfaced in <span class="live-num" data-live="anxiety_h2_pct">64%</span> of late-2026 calls. Name it as an occupational stress signal, protect your leverage, zoom out, keep a Kudos File of evidence, and rebuild agency with small wins.</p>
+    </article>
+
+    <section class="screen-section" data-category="playbook">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge playbook">Q&amp;A 09</span>
+            <span class="screen-filename">qa09_burnout_reset_toolkit</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-qa09" data-export-name="qa09_burnout_reset_toolkit" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-qa09" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">Burnout and Confidence Reset Manifesto</div>
+    </section>
+
+    <!-- Screen 10: ADPList Reviews -->
+    <article class="prose-block">
+      <h2>What Mentees Valued Most (ADPList Reviews)</h2>
+      <p>
+        I analyzed all <span class="live-num" data-live="reviews_total">30</span> reviews across 2025 (n = 18) and 2026 (n = <span class="live-num" data-live="reviews_2026_n">12</span>). Across both years, 100% tagged <em>Amazing problem solver</em> and <em>Technically competent</em>, while <em>Constructive</em> doubled (<span class="live-num" data-live="cons_shift">33% → 67%</span>).
+      </p>
+    </article>
+
+    <section class="screen-section" data-category="data">
+      <div class="screen-card">
+        <div class="screen-toolbar">
+          <div class="screen-toolbar-left">
+            <span class="screen-badge">Live Data</span>
+            <span class="screen-filename">chart_adplist_reviews</span>
+          </div>
+          <div class="screen-toolbar-right">
+            <button class="btn btn-sm" data-export-target="screen-reviews" data-export-name="chart_adplist_reviews" type="button">Export PNG 2×</button>
+          </div>
+        </div>
+        <div id="screen-reviews" class="screen-stage"></div>
+      </div>
+      <div class="screen-caption">What Mentees Valued Most in 2025 vs. 2026 ADPList Reviews</div>
+    </section>
+
+    <article class="prose-block">
+      <div class="quote-grid">
+        <div class="quote-card">
+          <blockquote>“One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX.”</blockquote>
+          <cite>Product Designer, B2B SaaS</cite>
+        </div>
+        <div class="quote-card">
+          <blockquote>“It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer’s portfolio right now, and which skills are worth focusing on.”</blockquote>
+          <cite>Product Design Leader, FinTech</cite>
+        </div>
+        <div class="quote-card">
+          <blockquote>“Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later.”</blockquote>
+          <cite>Senior Experience Designer, Global Financial Services</cite>
+        </div>
+        <div class="quote-card">
+          <blockquote>“In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies.”</blockquote>
+          <cite>Product Designer, Consumer Travel Tech</cite>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Live Data Studio Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="studio-drawer" class="studio-drawer" aria-label="Live Data Studio">
+    <div class="drawer-header">
+      <div>
+        <h3>Live Data Studio</h3>
+        <p>Preview upcoming December sessions, awards &amp; reviews in real time</p>
+      </div>
+      <button id="btn-close-studio" class="btn btn-sm" type="button">Close</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-panel="panel-session" type="button">+ Session</button>
+      <button class="drawer-tab" data-panel="panel-award" type="button">+ Award</button>
+      <button class="drawer-tab" data-panel="panel-review" type="button">+ Review</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Panel 1: Add Session -->
+      <div id="panel-session" class="drawer-panel active">
+        <form id="form-add-session">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="session-date">Session Date</label>
+              <input id="session-date" type="date" value="2026-12-18" required />
+            </div>
+            <div class="form-group">
+              <label for="session-mentee-type">Mentee Type</label>
+              <select id="session-mentee-type">
+                <option value="new">New 2026 Mentee</option>
+                <option value="existing">Repeat Existing Mentee</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="existing-mentee-fields" class="form-group" style="display:none;">
+            <label for="existing-mentee-select">Select Anonymized Mentee</label>
+            <select id="existing-mentee-select"></select>
+          </div>
+
+          <div id="new-mentee-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="session-seniority">Seniority</label>
+                <select id="session-seniority">
+                  <option value="Senior & Lead">Senior &amp; Lead (6+ yrs)</option>
+                  <option value="Mid-level">Mid-level (3–5 yrs)</option>
+                  <option value="Junior & Student">Junior &amp; Student (0–2 yrs)</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="session-region">Region</label>
+                <select id="session-region">
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="United States">United States</option>
+                  <option value="Europe (ex-UK)">Europe (ex-UK)</option>
+                  <option value="India">India</option>
+                  <option value="Asia-Pacific">Asia-Pacific</option>
+                  <option value="Middle East & Africa">Middle East &amp; Africa</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="session-industry">Industry</label>
+              <select id="session-industry">
+                <option value="FinTech & Banking">FinTech &amp; Banking</option>
+                <option value="Enterprise & B2B SaaS">Enterprise &amp; B2B SaaS</option>
+                <option value="Agency & Consultancy">Agency &amp; Consultancy</option>
+                <option value="Freelance & Early Startup">Freelance &amp; Early Startup</option>
+                <option value="Consumer & Travel Tech">Consumer &amp; Travel Tech</option>
+                <option value="Student & Job Seeker">Student &amp; Job Seeker</option>
+                <option value="Tech & Hardware">Tech &amp; Hardware</option>
+                <option value="Public Sector & Nonprofit">Public Sector &amp; Nonprofit</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Academia">Academia</option>
+              </select>
+            </div>
+
+            <div class="form-group checkbox-grid">
+              <label class="check-chip"><input id="session-non-ux" type="checkbox" /> Non-UX origin pivot</label>
+              <label class="check-chip"><input id="session-between" type="checkbox" /> Between roles</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Topics Discussed</label>
+            <div class="checkbox-grid">
+              <label class="check-chip"><input name="s-theme" value="ai" type="checkbox" checked /> AI discussion</label>
+              <label class="check-chip"><input name="s-theme" value="agents" type="checkbox" /> Designing for agents</label>
+              <label class="check-chip"><input name="s-theme" value="senior_leveling" type="checkbox" checked /> Senior leveling</label>
+              <label class="check-chip"><input name="s-theme" value="side_projects" type="checkbox" /> Side projects</label>
+              <label class="check-chip"><input name="s-theme" value="vibe_coding" type="checkbox" /> Vibe coding</label>
+              <label class="check-chip"><input name="s-theme" value="career_anxiety" type="checkbox" /> Career anxiety</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="check-chip"><input id="session-transcript" type="checkbox" checked /> Include recorded H2 transcript</label>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Add Session to Live Charts</button>
+        </form>
+      </div>
+
+      <!-- Panel 2: Add Award -->
+      <div id="panel-award" class="drawer-panel">
+        <form id="form-add-award">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="award-month">Month (2026)</label>
+              <select id="award-month">
+                <option value="11">November 2026</option>
+                <option value="12" selected>December 2026</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="award-tier">Recognition Tier</label>
+              <select id="award-tier">
+                <option value="top1">Top 1% Mentor</option>
+                <option value="top10">Top 10 Mentor</option>
+                <option value="top50">Top 50 Mentor</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Add ADPList Award</button>
+        </form>
+      </div>
+
+      <!-- Panel 3: Add Review -->
+      <div id="panel-review" class="drawer-panel">
+        <form id="form-add-review">
+          <div class="form-group">
+            <label>Review Badges Tagged</label>
+            <div class="checkbox-grid">
+              <label class="check-chip"><input name="r-badge" value="Amazing problem solver" type="checkbox" checked /> Amazing problem solver</label>
+              <label class="check-chip"><input name="r-badge" value="Technically competent" type="checkbox" checked /> Technically competent</label>
+              <label class="check-chip"><input name="r-badge" value="Constructive" type="checkbox" checked /> Constructive</label>
+              <label class="check-chip"><input name="r-badge" value="Insightful" type="checkbox" checked /> Insightful</label>
+              <label class="check-chip"><input name="r-badge" value="Positive attitude" type="checkbox" /> Positive attitude</label>
+              <label class="check-chip"><input name="r-badge" value="Approachable" type="checkbox" /> Approachable</label>
+              <label class="check-chip"><input name="r-badge" value="Professional" type="checkbox" /> Professional</label>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Add 2026 ADPList Review</button>
+        </form>
+      </div>
+
+      <!-- Sandbox items list -->
+      <div class="sandbox-list">
+        <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#ada193;">Sandbox Additions</strong>
+        <div id="sandbox-items-list"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="btn-reset-sandbox" class="btn btn-sm" type="button">Reset Sandbox</button>
+      <button id="btn-download-json" class="btn btn-sm" type="button">Download Snapshot JSON</button>
+    </div>
+  </aside>
+
+  <!-- Copy Updated Blog Stats Modal -->
+  <div id="stats-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <div>
+          <h3>Updated Blog Post Numbers</h3>
+          <p>Nov 20 Draft vs. Current Live Data (changed numbers highlighted in terracotta)</p>
+        </div>
+        <button id="btn-close-stats" class="btn btn-sm" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <table class="stats-table">
+          <thead>
+            <tr><th>Metric</th><th>Nov 20 Draft</th><th>Current Live</th></tr>
+          </thead>
+          <tbody id="stats-modal-tbody"></tbody>
+        </table>
+      </div>
+      <div class="drawer-footer">
+        <span style="font-size:12px;color:#7e7367;">Ready to paste into your blog draft</span>
+        <button id="btn-copy-md-stats" class="btn btn-primary btn-sm" type="button">Copy as Markdown Table</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip & Toast -->
+  <div id="chart-tooltip" class="chart-tooltip"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="playbook.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

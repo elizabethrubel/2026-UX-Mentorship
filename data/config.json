@@ -1,0 +1,130 @@
+{
+  "drive_sources": {
+    "mentee_notes_folder_id": "1ifT23tX1wA1KQbqR5QDF2CxShtHmxLnt",
+    "transcripts_folder_id": "1c0GHMhN7CBIlhe1Z8WtbqCE8n81MvhoL",
+    "adplist_reviews_doc_id": "1DMdEy3LGqv3REkZyA_DB1PSLfmhNYVb-omYQVBMbXv0",
+    "transcript_2025_doc_id": "1H-lXJ_Wsazr55mIbp0rpVemzu7Kyr_68APcMXt84k2w",
+    "transcript_2026_h1_doc_id": "1I2I2CaykSnm_WqThh8_5ZyLIMTjfrOxGc2Ojutdhhpo",
+    "transcript_2026_h2_doc_id": "1a5U5imGJR66q2vn3O98jF2S4C8iVd5ShHSq4Dl2Vlt0"
+  },
+  "baseline_cutoff_date": "2026-11-13",
+  "meta": {
+    "title": "2026 UX Mentorship Insights",
+    "author": "Elizabeth Rubel",
+    "subtitle_label": "ANNUAL RETROSPECTIVE · ELIZABETH RUBEL",
+    "summer_pause_months": [7, 8, 9],
+    "summer_pause_label": "Stepped back to focus on family & mental health",
+    "summer_pause_range": "Mid-June – Early October"
+  },
+  "post_2025_impact": {
+    "unique_readers": 55,
+    "avg_time_seconds": 307,
+    "avg_time_label": "05:07",
+    "typical_skim_seconds": 90,
+    "typical_skim_label": "~1:30",
+    "caption": "Readers didn’t skim — they studied it ahead of calls"
+  },
+  "benchmarks_2025": {
+    "total_sessions": 66,
+    "total_mentees": 39,
+    "seniority": {
+      "Junior & Student": 46,
+      "Mid-level": 27,
+      "Senior & Lead": 27
+    },
+    "uk_europe_share_pct": 27,
+    "ai_sessions_pct": 25,
+    "themes_notes_n": 39,
+    "themes": {
+      "ai": 18,
+      "side_projects": 7,
+      "senior_leveling": 10,
+      "vibe_coding": 4,
+      "career_anxiety": 7,
+      "agents": 1
+    }
+  },
+  "awards_2026": [
+    { "month": 3, "month_label": "Mar 2026", "badge": "50", "title": "Top 50 Mentor", "tier": "top50" },
+    { "month": 4, "month_label": "Apr 2026", "badge": "1%", "title": "Top 1% Mentor", "tier": "top1" },
+    { "month": 5, "month_label": "May 2026", "badge": "1%", "title": "Top 1% Mentor", "tier": "top1" },
+    { "month": 6, "month_label": "Jun 2026", "badge": "10", "title": "Top 10 Mentor", "tier": "top10" },
+    { "month": 10, "month_label": "Oct 2026", "badge": "1%", "title": "Top 1% Mentor", "tier": "top1" }
+  ],
+  "transcripts_summary": {
+    "h1_count": 46,
+    "h1_ai_count": 32,
+    "h2_sessions": [
+      { "date": "2026-10-09", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-10-09", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-10-09", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-10-09", "ai": true, "anxiety": false, "agents": false },
+      { "date": "2026-10-09", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-10-23", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-10-23", "ai": true, "anxiety": false, "agents": true },
+      { "date": "2026-10-23", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-10-23", "ai": true, "anxiety": false, "agents": false },
+      { "date": "2026-10-23", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-10-30", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-10-30", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-10-30", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-11-06", "ai": true, "anxiety": false, "agents": true },
+      { "date": "2026-11-06", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-11-06", "ai": true, "anxiety": false, "agents": false },
+      { "date": "2026-11-06", "ai": false, "anxiety": true, "agents": false },
+      { "date": "2026-11-13", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-11-13", "ai": true, "anxiety": false, "agents": true },
+      { "date": "2026-11-13", "ai": true, "anxiety": true, "agents": false },
+      { "date": "2026-11-13", "ai": true, "anxiety": false, "agents": false },
+      { "date": "2026-12-04", "ai": true, "anxiety": false, "agents": true }
+    ]
+  },
+  "adplist_reviews": {
+    "2025": {
+      "n": 18,
+      "badges": {
+        "Amazing problem solver": 18,
+        "Technically competent": 18,
+        "Constructive": 6,
+        "Insightful": 12,
+        "Positive attitude": 8,
+        "Approachable": 7,
+        "Professional": 4
+      },
+      "honest_candor_pct": 22,
+      "senior_lead_reviewers_pct": 22
+    },
+    "2026": {
+      "n": 12,
+      "badges": {
+        "Amazing problem solver": 12,
+        "Technically competent": 12,
+        "Constructive": 8,
+        "Insightful": 7,
+        "Positive attitude": 7,
+        "Approachable": 5,
+        "Professional": 5
+      },
+      "honest_candor_pct": 50,
+      "senior_lead_reviewers_pct": 50
+    },
+    "featured_quotes": [
+      {
+        "quote": "One of the best mentorship sessions I have had so far. She goes beyond the conversation and shares an action report as we speak. The resources on her portfolio are a must read for someone who wants to break in to UX.",
+        "attribution": "Product Designer, B2B SaaS"
+      },
+      {
+        "quote": "It was an easy, natural conversation, no formality at all. We talked about breaking into FAANG, what actually matters in a designer’s portfolio right now, and which skills are worth focusing on.",
+        "attribution": "Product Design Leader, FinTech"
+      },
+      {
+        "quote": "Her advice was really practical, and I came out of our session with a much clearer direction. She is very thoughtful, she even wrote down all the meeting notes so I could look back on them later.",
+        "attribution": "Senior Experience Designer, Global Financial Services"
+      },
+      {
+        "quote": "In a single session, she gave me invaluable feedback on my portfolio, helping me think more clearly about strengthening my personal brand and refining my case studies.",
+        "attribution": "Product Designer, Consumer Travel Tech"
+      }
+    ]
+  }
+}

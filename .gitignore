@@ -1,0 +1,16 @@
+# Local Drive sync cache (NEVER commit raw private mentee notes or transcripts)
+.cache/
+raw_exports/
+raw_notes/
+raw_transcripts/
+*.secret*
+.env
+
+# Python / OS / Editor
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+node_modules/
+dist/
