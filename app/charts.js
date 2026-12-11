@@ -1178,28 +1178,28 @@
       <text x="${x100}" y="704" text-anchor="middle" fill="${PALETTE.muted}" font-size="15">100%</text>
 
       <!-- Right callout panel -->
-      <line x1="1044" y1="176" x2="1044" y2="680" stroke="${PALETTE.rule}" stroke-width="1"/>
-      <text x="1082" y="210" fill="${PALETTE.muted}" font-size="15" font-weight="700" letter-spacing="2">IN WRITTEN REVIEWS</text>
+      <line x1="1028" y1="176" x2="1028" y2="680" stroke="${PALETTE.rule}" stroke-width="1"/>
+      <text x="1062" y="210" fill="${PALETTE.muted}" font-size="15" font-weight="700" letter-spacing="2">IN WRITTEN REVIEWS</text>
 
       <!-- Callout 1 -->
-      <text x="1082" y="282" fill="${PALETTE.terracotta}" font-size="50" font-weight="800">${consMult}×</text>
-      <text x="1186" y="264" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">“Constructive” doubled</text>
-      <text x="1186" y="290" fill="${PALETTE.sand}" font-size="16">${cons25}% → ${cons26}% as senior mentees</text>
-      <text x="1186" y="313" fill="${PALETTE.sand}" font-size="16">sought direct structural critique</text>
-      <line x1="1082" y1="354" x2="1430" y2="354" stroke="${PALETTE.rule}" stroke-width="1"/>
+      <text x="1062" y="282" fill="${PALETTE.terracotta}" font-size="46" font-weight="800">${consMult}×</text>
+      <text x="1196" y="264" fill="${PALETTE.ivory}" font-size="19" font-weight="700">“Constructive” doubled</text>
+      <text x="1196" y="290" fill="${PALETTE.sand}" font-size="15.5">${cons25}% → ${cons26}% as senior mentees</text>
+      <text x="1196" y="313" fill="${PALETTE.sand}" font-size="15.5">sought direct structural critique</text>
+      <line x1="1062" y1="354" x2="1434" y2="354" stroke="${PALETTE.rule}" stroke-width="1"/>
 
       <!-- Callout 2 -->
-      <text x="1082" y="440" fill="${PALETTE.ivory}" font-size="48" font-weight="800">${r26.honest_candor_pct}%</text>
-      <text x="1192" y="424" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">Honest, open candor</text>
-      <text x="1192" y="450" fill="${PALETTE.sand}" font-size="16">Up from ${r25.honest_candor_pct}% in 2025 —</text>
-      <text x="1192" y="473" fill="${PALETTE.sand}" font-size="16">practical, jargon-free conversations</text>
-      <line x1="1082" y1="518" x2="1430" y2="518" stroke="${PALETTE.rule}" stroke-width="1"/>
+      <text x="1062" y="440" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.honest_candor_pct}%</text>
+      <text x="1196" y="424" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Honest, open candor</text>
+      <text x="1196" y="450" fill="${PALETTE.sand}" font-size="15.5">Up from ${r25.honest_candor_pct}% in 2025 —</text>
+      <text x="1196" y="473" fill="${PALETTE.sand}" font-size="15.5">practical, jargon-free conversations</text>
+      <line x1="1062" y1="518" x2="1434" y2="518" stroke="${PALETTE.rule}" stroke-width="1"/>
 
       <!-- Callout 3 -->
-      <text x="1082" y="604" fill="${PALETTE.ivory}" font-size="48" font-weight="800">${r26.senior_lead_reviewers_pct}%</text>
-      <text x="1192" y="588" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">Senior &amp; Lead reviewers</text>
-      <text x="1192" y="614" fill="${PALETTE.sand}" font-size="16">More than doubled from ${r25.senior_lead_reviewers_pct}%,</text>
-      <text x="1192" y="637" fill="${PALETTE.sand}" font-size="16">praising live shared notes &amp; toolkit</text>
+      <text x="1062" y="604" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.senior_lead_reviewers_pct}%</text>
+      <text x="1196" y="588" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Senior &amp; Lead reviewers</text>
+      <text x="1196" y="614" fill="${PALETTE.sand}" font-size="15.5">More than doubled from ${r25.senior_lead_reviewers_pct}%,</text>
+      <text x="1196" y="637" fill="${PALETTE.sand}" font-size="15.5">praising live shared notes &amp; toolkit</text>
     `);
   }
 
