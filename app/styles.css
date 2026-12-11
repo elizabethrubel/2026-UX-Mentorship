@@ -557,14 +557,238 @@ body.mode-screens .screen-section {
   font-variant-numeric: tabular-nums;
 }
 
-/* SVG interactive affordances */
+/* SVG interactive affordances & subtle editorial motion */
 .svg-interactive {
   cursor: pointer;
-  transition: opacity 0.16s ease, filter 0.16s ease;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .svg-interactive:hover {
   filter: brightness(1.12);
+}
+
+/* Focus-isolation groups: hovering one datum softly dims siblings */
+svg.has-hover-focus:has(.focus-item:hover) .focus-item:not(:hover) {
+  opacity: 0.34;
+}
+
+svg.has-hover-soft:has(.focus-item:hover) .focus-item:not(:hover) {
+  opacity: 0.62;
+}
+
+.focus-item {
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.focus-lift:hover {
+  transform: scale(1.035);
+}
+
+.bubble-lift:hover {
+  transform: scale(1.07);
+}
+
+/* Whisper-slow orbital rotation for Top 1% & Peak dashed rings */
+@keyframes slow-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-orbit 42s linear infinite;
+}
+
+/* Soft breathing beacon for Senior scope endpoints */
+@keyframes soft-beacon {
+  0%, 100% { opacity: 0.16; transform: scale(0.95); }
+  50% { opacity: 0.34; transform: scale(1.12); }
+}
+
+.beacon-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soft-beacon 3.8s ease-in-out infinite;
+}
+
+/* Scroll-triggered draw & reveal primitives (play once on .in-view) */
+@keyframes draw-stroke {
+  from { stroke-dashoffset: var(--dash-len, 1200); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes draw-arc {
+  from { stroke-dashoffset: var(--arc-len, 1120); }
+  to { stroke-dashoffset: var(--arc-target, 160); }
+}
+
+@keyframes rise-bar {
+  from { transform: scaleY(0); opacity: 0.2; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); opacity: 0.25; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.76); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-up-svg {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes dot-ripple {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Initial paused states before screen enters viewport */
+.screen-section:not(.in-view) .anim-draw {
+  stroke-dasharray: var(--dash-len, 1200);
+  stroke-dashoffset: var(--dash-len, 1200);
+}
+
+.screen-section.in-view .anim-draw {
+  stroke-dasharray: var(--dash-len, 1200);
+  animation: draw-stroke var(--dur, 1.05s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.screen-section:not(.in-view) .anim-arc {
+  stroke-dasharray: var(--arc-len, 1120);
+  stroke-dashoffset: var(--arc-len, 1120);
+}
+
+.screen-section.in-view .anim-arc {
+  stroke-dasharray: var(--arc-len, 1120);
+  animation: draw-arc 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.screen-section:not(.in-view) .anim-bar-y {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.screen-section.in-view .anim-bar-y {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: rise-bar 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.screen-section:not(.in-view) .anim-bar-left {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.screen-section.in-view .anim-bar-left {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: grow-x 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.screen-section:not(.in-view) .anim-bar-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.screen-section.in-view .anim-bar-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: grow-x 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.screen-section:not(.in-view) .anim-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.76);
+  opacity: 0;
+}
+
+.screen-section.in-view .anim-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.screen-section:not(.in-view) .anim-fade-up {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.screen-section.in-view .anim-fade-up {
+  animation: fade-up-svg 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.screen-section:not(.in-view) .anim-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.screen-section.in-view .anim-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-ripple 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+/* Subtle screen card entrance */
+.screen-card {
+  transition: border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.screen-card:hover {
+  border-color: #4a3f36;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+/* Live prose number flash when data changes */
+@keyframes live-num-flash {
+  0% { background: rgba(220, 132, 99, 0.34); color: #f3ece0; }
+  100% { background: transparent; }
+}
+
+.live-num.changed-flash {
+  border-radius: 4px;
+  padding: 0 3px 1px;
+  margin: 0 -3px;
+  animation: live-num-flash 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect accessibility reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .beacon-halo,
+  .screen-section.in-view .anim-draw,
+  .screen-section.in-view .anim-arc,
+  .screen-section.in-view .anim-bar-y,
+  .screen-section.in-view .anim-bar-left,
+  .screen-section.in-view .anim-bar-right,
+  .screen-section.in-view .anim-pop,
+  .screen-section.in-view .anim-fade-up,
+  .screen-section.in-view .anim-dot,
+  .live-num.changed-flash {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: var(--arc-target, 0) !important;
+  }
 }
 
 /* ==========================================================================

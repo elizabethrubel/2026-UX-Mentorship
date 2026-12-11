@@ -1,6 +1,7 @@
 /* ==========================================================================
    Live Data-Driven SVG Visualizations (Screens 0–10)
-   Exact visual match to Elizabeth Rubel's 2026 UX Mentorship blog screens.
+   Exact visual match to Elizabeth Rubel's 2026 UX Mentorship blog screens,
+   enhanced with restrained editorial motion and in-place state morphing.
    ========================================================================== */
 
 (function () {
@@ -34,8 +35,9 @@
       .replace(/"/g, "&quot;");
   }
 
-  function svgShell(w, h, inner) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="font-family:${FONT};background:${PALETTE.bg};">
+  function svgShell(w, h, inner, extraClass = "") {
+    const clsAttr = extraClass ? ` class="${extraClass}"` : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg"${clsAttr} viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="font-family:${FONT};background:${PALETTE.bg};">
       <rect width="${w}" height="${h}" fill="${PALETTE.bg}"/>
       ${inner}
     </svg>`;
@@ -86,21 +88,21 @@
     let barsSvg = "";
     months.forEach((m, i) => {
       const bx = 72 + i * barStep;
+      const delay = (0.12 + i * 0.032).toFixed(2);
       if (m.is_pause || m.count === 0) {
-        barsSvg += `<circle cx="${(bx + barW / 2).toFixed(1)}" cy="${barBaseY - 3}" r="2.6" fill="${PALETTE.muted}"/>`;
+        barsSvg += `<circle class="anim-dot" style="--delay:${delay}s;" cx="${(bx + barW / 2).toFixed(1)}" cy="${barBaseY - 3}" r="2.6" fill="${PALETTE.muted}"/>`;
       } else {
         const bh = Math.max(10, (m.count / maxM) * barMaxH);
         const col = m.is_peak ? PALETTE.terracotta : PALETTE.gold;
-        barsSvg += `<rect class="svg-interactive" data-tt-title="${m.label} 2026" data-tt-sub="${m.count} sessions" x="${bx.toFixed(1)}" y="${(barBaseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="${col}"/>`;
+        barsSvg += `<rect class="svg-interactive anim-bar-y" style="--delay:${delay}s;" data-tt-title="${m.label} 2026" data-tt-sub="${m.count} sessions" x="${bx.toFixed(1)}" y="${(barBaseY - bh).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="${col}"/>`;
       }
     });
 
-    // Peak labels under mini bars
     const mayIdx = 4, octIdx = 9;
     const mayX = 72 + mayIdx * barStep + barW / 2;
     const octX = 72 + octIdx * barStep + barW / 2;
 
-    // Col 2: Designers dot matrix (13 per row)
+    // Col 2: Designers dot matrix
     const dots = [];
     for (let i = 0; i < snap.pareto.returned_2025_count; i++) dots.push("returned");
     for (let i = 0; i < snap.pareto.repeat_2026_count; i++) dots.push("repeat");
@@ -112,12 +114,13 @@
       const row = Math.floor(i / colsPerRow);
       const dx = 368 + col * 16.5;
       const dy = 486 + row * 21;
+      const delay = (0.18 + (col + row * 2) * 0.018).toFixed(2);
       if (kind === "returned") {
-        dotSvg += `<circle cx="${dx}" cy="${dy}" r="5.5" fill="${PALETTE.terracotta}"/>`;
+        dotSvg += `<circle class="anim-dot" style="--delay:${delay}s;" cx="${dx}" cy="${dy}" r="5.5" fill="${PALETTE.terracotta}"/>`;
       } else if (kind === "repeat") {
-        dotSvg += `<circle cx="${dx}" cy="${dy}" r="5.5" fill="${PALETTE.ivory}"/>`;
+        dotSvg += `<circle class="anim-dot" style="--delay:${delay}s;" cx="${dx}" cy="${dy}" r="5.5" fill="${PALETTE.ivory}"/>`;
       } else {
-        dotSvg += `<circle cx="${dx}" cy="${dy}" r="5.2" fill="none" stroke="${PALETTE.muted}" stroke-width="1.3"/>`;
+        dotSvg += `<circle class="anim-dot" style="--delay:${delay}s;" cx="${dx}" cy="${dy}" r="5.2" fill="none" stroke="${PALETTE.muted}" stroke-width="1.3"/>`;
       }
     });
 
@@ -138,20 +141,21 @@
     let sx = 626;
     const totalBarW = 214;
     let stackSvg = "";
-    segs.forEach((s) => {
+    segs.forEach((s, idx) => {
       if (s.pct <= 0) return;
       const sw = Math.max(10, (s.pct / 100) * (totalBarW - 12));
-      stackSvg += `<rect x="${sx.toFixed(1)}" y="492" width="${sw.toFixed(1)}" height="21" rx="4" fill="${s.col}"/>`;
+      const delay = (0.2 + idx * 0.06).toFixed(2);
+      stackSvg += `<rect class="anim-bar-right" style="--delay:${delay}s;" x="${sx.toFixed(1)}" y="492" width="${sw.toFixed(1)}" height="21" rx="4" fill="${s.col}"/>`;
       sx += sw + 3;
     });
 
-    // Col 4: Mini Awards timeline (dynamically sized so 5, 6, or 7 awards never collide)
+    // Col 4: Mini Awards timeline
     const awards = snap.awards;
     const compact = awards.length >= 6;
     const awStart = compact ? 900 : 906;
     const awSpan = compact ? 222 : 192;
     const awStep = awards.length > 1 ? awSpan / (awards.length - 1) : 0;
-    let awSvg = `<line x1="${awStart}" y1="510" x2="${awStart + awSpan}" y2="510" stroke="${PALETTE.rule}" stroke-width="1.2"/>`;
+    let awSvg = `<line class="anim-draw" style="--dash-len:240;--dur:0.75s;--delay:0.2s;" x1="${awStart}" y1="510" x2="${awStart + awSpan}" y2="510" stroke="${PALETTE.rule}" stroke-width="1.2"/>`;
     awards.forEach((a, i) => {
       const ax = awStart + i * awStep;
       const isTop1 = a.tier === "top1";
@@ -160,19 +164,22 @@
       const stroke = isTop1 || isTop10 ? "none" : PALETTE.sand;
       const txtCol = isTop1 || isTop10 ? PALETTE.darkInk : PALETTE.ivory;
       const r = isTop1 ? (compact ? 15.5 : 19.5) : (compact ? 13 : 16);
+      const delay = (0.24 + i * 0.065).toFixed(2);
+      awSvg += `<g class="anim-pop" style="--delay:${delay}s;">`;
       if (isTop1) {
-        awSvg += `<circle cx="${ax.toFixed(1)}" cy="510" r="${compact ? 19.5 : 24}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.1" stroke-dasharray="2.5 3" opacity="0.8"/>`;
+        awSvg += `<circle class="orbit-ring" cx="${ax.toFixed(1)}" cy="510" r="${compact ? 19.5 : 24}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.1" stroke-dasharray="2.5 3" opacity="0.8"/>`;
       }
       awSvg += `<circle class="svg-interactive" data-tt-title="${esc(a.title)}" data-tt-sub="ADPList Community Recognition · ${esc(a.month_label)}" cx="${ax.toFixed(1)}" cy="510" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
       awSvg += `<text x="${ax.toFixed(1)}" y="${compact ? 514 : 514.5}" text-anchor="middle" fill="${txtCol}" font-size="${compact ? 10.5 : 11.5}" font-weight="800" pointer-events="none">${esc(a.badge)}</text>`;
       awSvg += `<text x="${ax.toFixed(1)}" y="546" text-anchor="middle" fill="${PALETTE.muted}" font-size="${compact ? 10 : 10.5}">${esc(a.month_label.split(" ")[0])}</text>`;
+      awSvg += `</g>`;
     });
 
     const senPct = snap.seniority["2026"]["Senior & Lead"].pct;
 
     return svgShell(w, h, `
       <!-- Eyebrow -->
-      <line x1="72" y1="66" x2="142" y2="66" stroke="${PALETTE.terracotta}" stroke-width="2.5" stroke-linecap="round"/>
+      <line class="anim-bar-right" style="--delay:0.05s;" x1="72" y1="66" x2="142" y2="66" stroke="${PALETTE.terracotta}" stroke-width="2.5" stroke-linecap="round"/>
       <text x="156" y="71" fill="${PALETTE.sand}" font-size="12.5" font-weight="600" letter-spacing="2.4">ANNUAL RETROSPECTIVE · ELIZABETH RUBEL</text>
 
       <!-- Main Hero Display Title -->
@@ -253,17 +260,16 @@
       const cx = 104 + c * 50;
       const cy = 392 + r * 50;
       const fill = terracottaIdx.has(i) ? PALETTE.terracotta : goldIdx.has(i) ? PALETTE.gold : PALETTE.sage;
-      dots += `<circle cx="${cx}" cy="${cy}" r="15.5" fill="${fill}"/>`;
+      const delay = (0.06 + (c + r) * 0.025).toFixed(2);
+      dots += `<circle class="anim-dot" style="--delay:${delay}s;" cx="${cx}" cy="${cy}" r="15.5" fill="${fill}"/>`;
     }
 
-    // Circular gauge (6 minutes = 360 deg, 5:07 = 307/360)
     const gcx = 1118, gcy = 382, gr = 178;
     const circ = 2 * Math.PI * gr;
     const frac = Math.min(0.98, (impact.avg_time_seconds || 307) / 360);
-    const dash = (circ * frac).toFixed(2);
-    const gap = (circ * (1 - frac)).toFixed(2);
+    const arcTarget = (circ * (1 - frac)).toFixed(2);
+    const arcLen = circ.toFixed(2);
 
-    // Ticks at 0..5m (every 60 deg starting from -90 deg)
     const tickLabels = ["0", "1m", "2m", "3m", "4m", "5m"];
     let ticks = "";
     tickLabels.forEach((lbl, idx) => {
@@ -281,22 +287,19 @@
     return svgShell(w, h, `
       ${headerTitle(w, `Last year’s post reached ${total} readers — who stayed over 5 minutes`)}
 
-      <!-- Left: 55 unique readers -->
       <text x="90" y="254" fill="${PALETTE.ivory}" font-size="126" font-weight="700" letter-spacing="-4">${total}</text>
       <text x="92" y="294" fill="${PALETTE.terracotta}" font-size="28" font-weight="600">unique readers</text>
       <text x="92" y="328" fill="${PALETTE.sand}" font-size="19">Each circle represents one visitor to the 2025 post</text>
       ${dots}
 
-      <!-- Center divider -->
       <line x1="738" y1="150" x2="738" y2="656" stroke="${PALETTE.rule}" stroke-width="1"/>
 
-      <!-- Right: Gauge -->
       <circle cx="${gcx}" cy="${gcy}" r="${gr}" fill="none" stroke="${PALETTE.surface2}" stroke-width="30"/>
-      <circle cx="${gcx}" cy="${gcy}" r="${gr}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="30"
-        stroke-linecap="round" stroke-dasharray="${dash} ${gap}" transform="rotate(-90 ${gcx} ${gcy})"/>
+      <circle class="anim-arc" style="--arc-len:${arcLen};--arc-target:${arcTarget};"
+        cx="${gcx}" cy="${gcy}" r="${gr}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="30"
+        stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${arcTarget}" transform="rotate(-90 ${gcx} ${gcy})"/>
       ${ticks}
 
-      <!-- ~1:30 typical skim dashed marker (at 90 deg = 3 o'clock) -->
       <line x1="${gcx + gr - 24}" y1="${gcy}" x2="${gcx + gr + 24}" y2="${gcy}" stroke="${PALETTE.ivory}" stroke-width="2.4" stroke-dasharray="4 4"/>
       <text x="${gcx + gr + 34}" y="${gcy - 5}" fill="${PALETTE.ivory}" font-size="18" font-weight="600">${esc(impact.typical_skim_label || "~1:30")}</text>
       <text x="${gcx + gr + 34}" y="${gcy + 18}" fill="${PALETTE.sand}" font-size="16">typical skim</text>
@@ -323,7 +326,6 @@
     const xOf = (i) => leftX + i * stepX;
     const yOf = (val) => bottomY - (val / yCeil) * (bottomY - topY);
 
-    // Horizontal & vertical gridlines
     let grid = "";
     for (let v = 0; v <= yCeil; v += 5) {
       const y = yOf(v);
@@ -340,7 +342,6 @@
       grid += `<text x="${x.toFixed(1)}" y="666" text-anchor="middle" fill="${m.is_pause ? PALETTE.muted : PALETTE.ivory}" font-size="19" font-weight="${m.is_pause ? "500" : "600"}">${lbl}</text>`;
     });
 
-    // Smooth Catmull-Rom spline helper
     function smoothPath(pts) {
       if (pts.length < 2) return "";
       let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
@@ -360,16 +361,13 @@
 
     const h1Pts = months.map((m, i) => ({ x: xOf(i), y: yOf(m.count), m })).filter((p) => p.m.month <= 6);
     const h2Pts = months.map((m, i) => ({ x: xOf(i), y: yOf(m.count), m })).filter((p) => p.m.month >= 10);
-
     const h1Path = smoothPath(h1Pts);
     const h2Path = smoothPath(h2Pts);
 
-    // Summer pause box spanning Jul (idx 6) to Sep (idx 8)
     const pauseX1 = xOf(6) - stepX * 0.44;
     const pauseX2 = xOf(8) + stepX * 0.44;
     const pauseCX = (pauseX1 + pauseX2) / 2;
 
-    // Bubbles
     let bubblesSvg = "";
     months.forEach((m, i) => {
       const cx = xOf(i);
@@ -381,13 +379,15 @@
       const r = 24 + Math.sqrt(Math.max(1, m.count)) * 7.2;
       const fill = m.is_peak ? PALETTE.terracotta : PALETTE.gold;
       const pctShare = Math.round((100 * m.count) / Math.max(1, snap.totals.sessions));
-      bubblesSvg += `<g class="svg-interactive" data-tt-title="${m.label} 2026" data-tt-sub="${m.count} completed sessions (${pctShare}% of 2026 total)">`;
+      const delay = (m.month <= 6 ? 0.14 + i * 0.08 : 0.78 + (i - 9) * 0.1).toFixed(2);
+      bubblesSvg += `<g class="anim-pop" style="--delay:${delay}s;">`;
+      bubblesSvg += `<g class="svg-interactive bubble-lift" data-tt-title="${m.label} 2026" data-tt-sub="${m.count} completed sessions (${pctShare}% of 2026 total)">`;
       if (m.is_peak) {
-        bubblesSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 11).toFixed(1)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.85"/>`;
+        bubblesSvg += `<circle class="orbit-ring" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 11).toFixed(1)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.85"/>`;
       }
       bubblesSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" stroke="${PALETTE.darkInk}" stroke-width="2.5"/>`;
-      bubblesSvg += `<text x="${cx.toFixed(1)}" y="${(cy + 8).toFixed(1)}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="22" font-weight="800">${m.count}</text>`;
-      bubblesSvg += `</g>`;
+      bubblesSvg += `<text x="${cx.toFixed(1)}" y="${(cy + 8).toFixed(1)}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="22" font-weight="800" pointer-events="none">${m.count}</text>`;
+      bubblesSvg += `</g></g>`;
     });
 
     const lastM = months[months.length - 1];
@@ -399,17 +399,19 @@
       ${grid}
 
       <!-- Summer Pause Panel -->
-      <rect x="${pauseX1.toFixed(1)}" y="168" width="${(pauseX2 - pauseX1).toFixed(1)}" height="${bottomY - 168 + 16}" rx="18" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.2"/>
-      <text x="${pauseCX.toFixed(1)}" y="342" text-anchor="middle" fill="${PALETTE.terracotta}" font-size="16" font-weight="700" letter-spacing="2.4">SUMMER PAUSE</text>
-      <text x="${pauseCX.toFixed(1)}" y="382" text-anchor="middle" fill="${PALETTE.ivory}" font-size="23" font-weight="700">Stepped back to focus</text>
-      <text x="${pauseCX.toFixed(1)}" y="412" text-anchor="middle" fill="${PALETTE.ivory}" font-size="23" font-weight="700">on family &amp; mental health</text>
-      <text x="${pauseCX.toFixed(1)}" y="450" text-anchor="middle" fill="${PALETTE.muted}" font-size="18">Mid-June – Early October</text>
+      <rect class="anim-fade-up" style="--delay:0.42s;" x="${pauseX1.toFixed(1)}" y="168" width="${(pauseX2 - pauseX1).toFixed(1)}" height="${bottomY - 168 + 16}" rx="18" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.2"/>
+      <g class="anim-fade-up" style="--delay:0.48s;">
+        <text x="${pauseCX.toFixed(1)}" y="342" text-anchor="middle" fill="${PALETTE.terracotta}" font-size="16" font-weight="700" letter-spacing="2.4">SUMMER PAUSE</text>
+        <text x="${pauseCX.toFixed(1)}" y="382" text-anchor="middle" fill="${PALETTE.ivory}" font-size="23" font-weight="700">Stepped back to focus</text>
+        <text x="${pauseCX.toFixed(1)}" y="412" text-anchor="middle" fill="${PALETTE.ivory}" font-size="23" font-weight="700">on family &amp; mental health</text>
+        <text x="${pauseCX.toFixed(1)}" y="450" text-anchor="middle" fill="${PALETTE.muted}" font-size="18">Mid-June – Early October</text>
+      </g>
 
-      <!-- Curves with subtle warm halo -->
-      <path d="${h1Path}" fill="none" stroke="${PALETTE.goldFill}" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
-      <path d="${h1Path}" fill="none" stroke="${PALETTE.gold}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-      <path d="${h2Path}" fill="none" stroke="${PALETTE.goldFill}" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
-      <path d="${h2Path}" fill="none" stroke="${PALETTE.gold}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+      <!-- Curves drawing cleanly across calendar -->
+      <path class="anim-draw" style="--dash-len:1200;--dur:0.9s;--delay:0.08s;" d="${h1Path}" fill="none" stroke="${PALETTE.goldFill}" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
+      <path class="anim-draw" style="--dash-len:1200;--dur:0.9s;--delay:0.08s;" d="${h1Path}" fill="none" stroke="${PALETTE.gold}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+      <path class="anim-draw" style="--dash-len:700;--dur:0.65s;--delay:0.68s;" d="${h2Path}" fill="none" stroke="${PALETTE.goldFill}" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
+      <path class="anim-draw" style="--dash-len:700;--dur:0.65s;--delay:0.68s;" d="${h2Path}" fill="none" stroke="${PALETTE.gold}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
 
       ${bubblesSvg}
 
@@ -426,7 +428,6 @@
     const prePause = awards.filter((a) => a.month <= 6);
     const postPause = awards.filter((a) => a.month >= 10);
 
-    // Build ordered visual slots (pre-pause badges + summer pause card + post-pause badges)
     const slots = [...prePause.map((a) => ({ type: "award", data: a })), { type: "pause" }, ...postPause.map((a) => ({ type: "award", data: a }))];
     const dense = slots.length >= 7;
     const startX = dense ? 162 : 195;
@@ -434,18 +435,19 @@
     const step = slots.length > 1 ? (endX - startX) / (slots.length - 1) : 0;
     const cy = 330;
 
-    let itemsSvg = `<line x1="88" y1="${cy}" x2="${w - 88}" y2="${cy}" stroke="${PALETTE.rule}" stroke-width="1.5"/>`;
+    let itemsSvg = `<line class="anim-draw" style="--dash-len:1340;--dur:0.95s;--delay:0.05s;" x1="88" y1="${cy}" x2="${w - 88}" y2="${cy}" stroke="${PALETTE.rule}" stroke-width="1.5"/>`;
 
     slots.forEach((slot, idx) => {
       const cx = startX + idx * step;
+      const delay = (0.14 + idx * 0.08).toFixed(2);
       if (slot.type === "pause") {
         const pw = dense ? 162 : 186, ph = 270;
-        itemsSvg += `
+        itemsSvg += `<g class="anim-fade-up" style="--delay:${delay}s;">
           <rect x="${(cx - pw / 2).toFixed(1)}" y="${cy - ph / 2}" width="${pw}" height="${ph}" rx="18" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.2"/>
           <text x="${cx.toFixed(1)}" y="${cy - 10}" text-anchor="middle" fill="${PALETTE.sand}" font-size="18" font-weight="600">Summer</text>
           <text x="${cx.toFixed(1)}" y="${cy + 14}" text-anchor="middle" fill="${PALETTE.sand}" font-size="18" font-weight="600">pause</text>
           <text x="${cx.toFixed(1)}" y="${cy + 46}" text-anchor="middle" fill="${PALETTE.muted}" font-size="15.5">Jul – Sep</text>
-        `;
+        </g>`;
         return;
       }
       const a = slot.data;
@@ -459,16 +461,17 @@
       const innerRing = isTop1 ? "#b8684b" : isTop10 ? "#c09342" : PALETTE.slate;
       const txtCol = isTop1 || isTop10 ? PALETTE.darkInk : PALETTE.ivory;
 
-      itemsSvg += `<g class="svg-interactive" data-tt-title="${esc(a.title)}" data-tt-sub="ADPList Community Recognition · ${esc(a.month_label)}">`;
+      itemsSvg += `<g class="anim-pop" style="--delay:${delay}s;">`;
+      itemsSvg += `<g class="svg-interactive focus-lift" data-tt-title="${esc(a.title)}" data-tt-sub="ADPList Community Recognition · ${esc(a.month_label)}">`;
       if (isTop1) {
-        itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r + (dense ? 18 : 22)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8"/>`;
+        itemsSvg += `<circle class="orbit-ring" cx="${cx.toFixed(1)}" cy="${cy}" r="${r + (dense ? 18 : 22)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8"/>`;
       }
       itemsSvg += `<path d="${scallopPath(cx, cy, r, 14, 4.5)}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
       itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r - 14}" fill="none" stroke="${innerRing}" stroke-width="1.2" opacity="0.75"/>`;
-      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 11}" text-anchor="middle" fill="${txtCol}" font-size="${isTop1 ? (dense ? 34 : 38) : (dense ? 29 : 32)}" font-weight="800">${esc(a.badge)}</text>`;
+      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 11}" text-anchor="middle" fill="${txtCol}" font-size="${isTop1 ? (dense ? 34 : 38) : (dense ? 29 : 32)}" font-weight="800" pointer-events="none">${esc(a.badge)}</text>`;
       itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 122}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${dense ? 19.5 : 21}" font-weight="700">${esc(a.title)}</text>`;
       itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 150}" text-anchor="middle" fill="${PALETTE.muted}" font-size="18">${esc(a.month_label)}</text>`;
-      itemsSvg += `</g>`;
+      itemsSvg += `</g></g>`;
     });
 
     const top1Count = snap.totals.top1_awards_count;
@@ -479,74 +482,148 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. SENIORITY FLIP (gif01_seniority_flip — interactive 2025 <-> 2026)
+     4. SENIORITY FLIP (gif01_seniority_flip — real in-place spring morph!)
      ------------------------------------------------------------------------ */
-  function renderSeniorityFlip(snap, activeYear = "2026") {
-    const w = 960, h = 560;
+  function seniorityMetrics(snap, year) {
     const s25 = snap.seniority["2025"];
     const s26 = snap.seniority["2026"];
-    const is2026 = activeYear === "2026";
-
+    const is2026 = year === "2026";
     const junPct = is2026 ? s26["Junior & Student"].pct : s25["Junior & Student"];
     const senPct = is2026 ? s26["Senior & Lead"].pct : s25["Senior & Lead"];
-    const mid25 = s25["Mid-level"];
-    const mid26 = s26["Mid-level"].pct;
-
-    const baseLineY = 468;
-    const maxBarH = 266;
-    const scaleMax = 48;
+    const baseLineY = 468, maxBarH = 266, scaleMax = 48;
     const junH = Math.round((junPct / scaleMax) * maxBarH);
     const senH = Math.round((senPct / scaleMax) * maxBarH);
+    return {
+      is2026,
+      junPct,
+      senPct,
+      mid25: s25["Mid-level"],
+      mid26: s26["Mid-level"].pct,
+      baseLineY,
+      maxBarH,
+      junH,
+      senH,
+      junY: baseLineY - junH,
+      senY: baseLineY - senH,
+    };
+  }
 
-    // Overlapping rounded rects like the original GIF
+  function renderSeniorityFlip(snap, activeYear = "2026") {
+    const w = 960, h = 560;
+    const m = seniorityMetrics(snap, activeYear);
     const junX = 310, junW = 190;
     const senX = 472, senW = 190;
-    const junY = baseLineY - junH;
-    const senY = baseLineY - senH;
 
     return svgShell(w, h, `
       <text x="56" y="58" fill="${PALETTE.ivory}" font-size="25" font-weight="700" letter-spacing="-0.5">Junior and Senior mentees flipped in a single year</text>
       <line x1="56" y1="76" x2="904" y2="76" stroke="${PALETTE.rule}" stroke-width="1"/>
 
-      <!-- Year label -->
-      <text x="96" y="158" fill="${PALETTE.ivory}" font-size="60" font-weight="800" letter-spacing="-2">${activeYear}</text>
-      <text x="98" y="186" fill="${is2026 ? PALETTE.terracotta : PALETTE.sand}" font-size="16" font-weight="500">${is2026 ? "Senior+ rose to #1" : "Junior-majority cohort"}</text>
+      <text data-role="sen-year" x="96" y="158" fill="${PALETTE.ivory}" font-size="60" font-weight="800" letter-spacing="-2">${activeYear}</text>
+      <text data-role="sen-sub" x="98" y="186" fill="${m.is2026 ? PALETTE.terracotta : PALETTE.sand}" font-size="16" font-weight="500">${m.is2026 ? "Senior+ rose to #1" : "Junior-majority cohort"}</text>
 
-      <!-- Reference dashed ceiling -->
-      <line x1="96" y1="${baseLineY - maxBarH}" x2="864" y2="${baseLineY - maxBarH}" stroke="${PALETTE.rule}" stroke-width="1.2" stroke-dasharray="6 8"/>
+      <line x1="96" y1="${m.baseLineY - m.maxBarH}" x2="864" y2="${m.baseLineY - m.maxBarH}" stroke="${PALETTE.rule}" stroke-width="1.2" stroke-dasharray="6 8"/>
 
-      <!-- Junior bar (sage) -->
-      <rect class="svg-interactive" data-tt-title="Junior & Student (${activeYear})" data-tt-sub="${junPct}% of known mentees (0–2 yrs experience)"
-        x="${junX}" y="${junY}" width="${junW}" height="${junH}" rx="10" fill="${PALETTE.sage}" style="transition: all 0.55s cubic-bezier(0.22,1,0.36,1);"/>
-      <!-- Senior bar (terracotta, slightly overlapping) -->
-      <rect class="svg-interactive" data-tt-title="Senior & Lead (${activeYear})" data-tt-sub="${senPct}% of known mentees (6+ yrs experience)"
-        x="${senX}" y="${senY}" width="${senW}" height="${senH}" rx="10" fill="${PALETTE.terracotta}" fill-opacity="0.92" style="transition: all 0.55s cubic-bezier(0.22,1,0.36,1);"/>
-      <!-- Overlap blend strip -->
-      <rect x="${senX}" y="${Math.max(junY, senY)}" width="${junX + junW - senX}" height="${baseLineY - Math.max(junY, senY)}" fill="#8b5943" opacity="0.65"/>
+      <rect data-role="sen-jun-bar" class="svg-interactive" data-tt-title="Junior & Student (${activeYear})" data-tt-sub="${m.junPct}% of known mentees (0–2 yrs experience)"
+        x="${junX}" y="${m.junY}" width="${junW}" height="${m.junH}" rx="10" fill="${PALETTE.sage}"/>
+      <rect data-role="sen-sen-bar" class="svg-interactive" data-tt-title="Senior & Lead (${activeYear})" data-tt-sub="${m.senPct}% of known mentees (6+ yrs experience)"
+        x="${senX}" y="${m.senY}" width="${senW}" height="${m.senH}" rx="10" fill="${PALETTE.terracotta}" fill-opacity="0.92"/>
+      <rect data-role="sen-overlap" x="${senX}" y="${Math.max(m.junY, m.senY)}" width="${junX + junW - senX}" height="${m.baseLineY - Math.max(m.junY, m.senY)}" fill="#8b5943" opacity="0.65"/>
 
-      <!-- Top labels -->
-      <text x="${junX + junW / 2 - 14}" y="${junY - 34}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="34" font-weight="800">${junPct}%</text>
-      <text x="${junX + junW / 2 - 14}" y="${junY - 12}" text-anchor="middle" fill="${PALETTE.sand}" font-size="14">Junior &amp; Student</text>
+      <text data-role="sen-jun-pct" x="${junX + junW / 2 - 14}" y="${m.junY - 34}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="34" font-weight="800">${m.junPct}%</text>
+      <text data-role="sen-jun-lbl" x="${junX + junW / 2 - 14}" y="${m.junY - 12}" text-anchor="middle" fill="${PALETTE.sand}" font-size="14">Junior &amp; Student</text>
 
-      <text x="${senX + senW / 2 + 12}" y="${senY - 34}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="34" font-weight="800">${senPct}%</text>
-      <text x="${senX + senW / 2 + 12}" y="${senY - 12}" text-anchor="middle" fill="${PALETTE.sand}" font-size="14">Senior &amp; Lead</text>
+      <text data-role="sen-sen-pct" x="${senX + senW / 2 + 12}" y="${m.senY - 34}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="34" font-weight="800">${m.senPct}%</text>
+      <text data-role="sen-sen-lbl" x="${senX + senW / 2 + 12}" y="${m.senY - 12}" text-anchor="middle" fill="${PALETTE.sand}" font-size="14">Senior &amp; Lead</text>
 
-      <!-- Inside bottom tags -->
-      <text x="${junX + junW / 2 - 14}" y="${baseLineY - 22}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="14" font-weight="700">0–2 yrs</text>
-      <text x="${senX + senW / 2 + 12}" y="${baseLineY - 22}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="14" font-weight="700">6+ yrs</text>
+      <text x="${junX + junW / 2 - 14}" y="${m.baseLineY - 22}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="14" font-weight="700" pointer-events="none">0–2 yrs</text>
+      <text x="${senX + senW / 2 + 12}" y="${m.baseLineY - 22}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="14" font-weight="700" pointer-events="none">6+ yrs</text>
 
-      <!-- Baseline -->
-      <line x1="96" y1="${baseLineY}" x2="864" y2="${baseLineY}" stroke="${PALETTE.muted}" stroke-width="1.2" opacity="0.7"/>
-      <text x="480" y="520" text-anchor="middle" fill="${PALETTE.muted}" font-size="14">Mid-level mentees (3–5 yrs) held steady at ${mid25}% → ${mid26}%</text>
+      <line x1="96" y1="${m.baseLineY}" x2="864" y2="${m.baseLineY}" stroke="${PALETTE.muted}" stroke-width="1.2" opacity="0.7"/>
+      <text data-role="sen-foot" x="480" y="520" text-anchor="middle" fill="${PALETTE.muted}" font-size="14">Mid-level mentees (3–5 yrs) held steady at ${m.mid25}% → ${m.mid26}%</text>
     `);
+  }
+
+  function animateSeniorityFlip(container, snap, targetYear) {
+    const svg = container?.querySelector("svg");
+    if (!svg) return false;
+    const junBar = svg.querySelector('[data-role="sen-jun-bar"]');
+    const senBar = svg.querySelector('[data-role="sen-sen-bar"]');
+    const overlap = svg.querySelector('[data-role="sen-overlap"]');
+    const junPctEl = svg.querySelector('[data-role="sen-jun-pct"]');
+    const junLblEl = svg.querySelector('[data-role="sen-jun-lbl"]');
+    const senPctEl = svg.querySelector('[data-role="sen-sen-pct"]');
+    const senLblEl = svg.querySelector('[data-role="sen-sen-lbl"]');
+    const yearEl = svg.querySelector('[data-role="sen-year"]');
+    const subEl = svg.querySelector('[data-role="sen-sub"]');
+    const footEl = svg.querySelector('[data-role="sen-foot"]');
+    if (!junBar || !senBar) return false;
+
+    const to = seniorityMetrics(snap, targetYear);
+    const from = {
+      junH: parseFloat(junBar.getAttribute("height")),
+      senH: parseFloat(senBar.getAttribute("height")),
+      junPct: parseInt(junPctEl.textContent, 10) || to.junPct,
+      senPct: parseInt(senPctEl.textContent, 10) || to.senPct,
+    };
+
+    if (yearEl) yearEl.textContent = targetYear;
+    if (subEl) {
+      subEl.textContent = to.is2026 ? "Senior+ rose to #1" : "Junior-majority cohort";
+      subEl.setAttribute("fill", to.is2026 ? PALETTE.terracotta : PALETTE.sand);
+    }
+    if (footEl) footEl.textContent = `Mid-level mentees (3–5 yrs) held steady at ${to.mid25}% → ${to.mid26}%`;
+    junBar.dataset.ttTitle = `Junior & Student (${targetYear})`;
+    junBar.dataset.ttSub = `${to.junPct}% of known mentees (0–2 yrs experience)`;
+    senBar.dataset.ttTitle = `Senior & Lead (${targetYear})`;
+    senBar.dataset.ttSub = `${to.senPct}% of known mentees (6+ yrs experience)`;
+
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (container._rafId) cancelAnimationFrame(container._rafId);
+
+    function applyFrame(t) {
+      const ease = 1 - Math.pow(1 - t, 3);
+      const jH = from.junH + (to.junH - from.junH) * ease;
+      const sH = from.senH + (to.senH - from.senH) * ease;
+      const jY = to.baseLineY - jH;
+      const sY = to.baseLineY - sH;
+      const ovY = Math.max(jY, sY);
+      const ovH = Math.max(0, to.baseLineY - ovY);
+      const jP = Math.round(from.junPct + (to.junPct - from.junPct) * ease);
+      const sP = Math.round(from.senPct + (to.senPct - from.senPct) * ease);
+
+      junBar.setAttribute("y", jY.toFixed(1));
+      junBar.setAttribute("height", jH.toFixed(1));
+      senBar.setAttribute("y", sY.toFixed(1));
+      senBar.setAttribute("height", sH.toFixed(1));
+      overlap.setAttribute("y", ovY.toFixed(1));
+      overlap.setAttribute("height", ovH.toFixed(1));
+      junPctEl.setAttribute("y", (jY - 34).toFixed(1));
+      junPctEl.textContent = `${jP}%`;
+      junLblEl.setAttribute("y", (jY - 12).toFixed(1));
+      senPctEl.setAttribute("y", (sY - 34).toFixed(1));
+      senPctEl.textContent = `${sP}%`;
+      senLblEl.setAttribute("y", (sY - 12).toFixed(1));
+    }
+
+    if (reduced) {
+      applyFrame(1);
+      return true;
+    }
+    const start = performance.now();
+    const dur = 640;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      applyFrame(p);
+      if (p < 1) container._rafId = requestAnimationFrame(tick);
+    }
+    container._rafId = requestAnimationFrame(tick);
+    return true;
   }
 
   /* ------------------------------------------------------------------------
      5. INDUSTRIES WEIGHTED VORONOI (chart_industries_voronoi)
-     Real power-diagram / weighted Voronoi tessellation with rounded corners!
      ------------------------------------------------------------------------ */
   function clipPolygonHalfPlane(poly, a, b, c) {
-    // Keep points where a*x + b*y <= c
     if (!poly.length) return [];
     const out = [];
     for (let i = 0; i < poly.length; i++) {
@@ -586,11 +663,9 @@
   }
 
   function insetPolygon(poly, margin) {
-    // Shrink polygon inward along edge normals by `margin`
     let p = poly.slice();
     const { area } = polyAreaAndCentroid(p);
     if (area < 10) return p;
-    // Ensure counter-clockwise orientation
     let signed = 0;
     for (let i = 0; i < p.length; i++) {
       const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length];
@@ -603,7 +678,6 @@
       const dx = x1 - x0, dy = y1 - y0;
       const len = Math.hypot(dx, dy);
       if (len < 1e-6) continue;
-      // Outward normal for CCW is (dy/len, -dx/len); inward constraint: a*x + b*y <= c
       const nx = dy / len, ny = -dx / len;
       const c = nx * x0 + ny * y0 - margin;
       p = clipPolygonHalfPlane(p, nx, ny, c);
@@ -635,8 +709,6 @@
   }
 
   function computeWeightedVoronoi(items, x0, y0, width, height) {
-    // Deterministic seeded layout matching chart_industries_voronoi.png geography:
-    // FinTech top-left, Enterprise B2B top-right, Agency top-mid, Consumer bottom-left, etc.
     const anchorMap = {
       "FinTech & Banking": [0.21, 0.36],
       "Enterprise & B2B SaaS": [0.82, 0.36],
@@ -676,7 +748,6 @@
         for (let j = 0; j < sites.length; j++) {
           if (i === j) continue;
           const sj = sites[j];
-          // Power diagram bisector: 2*(xj - xi)*x + 2*(yj - yi)*y <= (xj^2 + yj^2 - wj) - (xi^2 + yi^2 - wi)
           const a = 2 * (sj.x - si.x);
           const b = 2 * (sj.y - si.y);
           const c = sj.x * sj.x + sj.y * sj.y - sj.w - (si.x * si.x + si.y * si.y - si.w);
@@ -687,7 +758,6 @@
       });
     }
 
-    // Gentle iterative area-proportional Lloyd + weight adjustment
     for (let iter = 0; iter < 38; iter++) {
       const cells = buildCells();
       for (let i = 0; i < sites.length; i++) {
@@ -701,7 +771,6 @@
           sites[i].w += sites[i].targetArea * 0.4;
         }
       }
-      // Keep weights centered
       const avgW = sites.reduce((s, x) => s + x.w, 0) / sites.length;
       sites.forEach((s) => { s.w -= avgW; });
     }
@@ -729,13 +798,12 @@
     };
 
     let cellsSvg = "";
-    cells.forEach((c) => {
+    cells.forEach((c, idx) => {
       if (!c.poly || c.poly.length < 3) return;
       const shrunk = insetPolygon(c.poly, 6.5);
       const pathD = roundedPolygonPath(shrunk, 26);
       const st = styleMap[c.item.name] || { fill: PALETTE.surface, sub: PALETTE.sand };
 
-      // Wrap industry name nicely across 2 lines when needed
       const words = c.item.name.split(" ");
       let line1 = c.item.name, line2 = "";
       if (words.length >= 3) {
@@ -752,16 +820,18 @@
       const fs = big ? 28 : med ? 22 : 17.5;
       const subFs = big ? 20 : med ? 17 : 15;
       const baseY = line2 ? c.cy - 10 : c.cy - 2;
+      const delay = (0.06 + idx * 0.045).toFixed(2);
 
-      cellsSvg += `<g class="svg-interactive" data-tt-title="${esc(c.item.name)}" data-tt-sub="${c.item.pct}% of known mentees (${c.item.count} of ${snap.industries.known_n})">`;
+      cellsSvg += `<g class="anim-fade-up" style="--delay:${delay}s;">`;
+      cellsSvg += `<g class="svg-interactive focus-item" data-tt-title="${esc(c.item.name)}" data-tt-sub="${c.item.pct}% of known mentees (${c.item.count} of ${snap.industries.known_n})">`;
       cellsSvg += `<path d="${pathD}" fill="${st.fill}"/>`;
-      cellsSvg += `<text x="${c.cx.toFixed(1)}" y="${baseY.toFixed(1)}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${fs}" font-weight="700">${esc(line1)}</text>`;
+      cellsSvg += `<text x="${c.cx.toFixed(1)}" y="${baseY.toFixed(1)}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${fs}" font-weight="700" pointer-events="none">${esc(line1)}</text>`;
       if (line2) {
-        cellsSvg += `<text x="${c.cx.toFixed(1)}" y="${(baseY + fs * 1.2).toFixed(1)}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${fs}" font-weight="700">${esc(line2)}</text>`;
+        cellsSvg += `<text x="${c.cx.toFixed(1)}" y="${(baseY + fs * 1.2).toFixed(1)}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${fs}" font-weight="700" pointer-events="none">${esc(line2)}</text>`;
       }
       const subY = line2 ? baseY + fs * 1.2 + subFs * 1.65 : baseY + subFs * 1.7;
-      cellsSvg += `<text x="${c.cx.toFixed(1)}" y="${subY.toFixed(1)}" text-anchor="middle" fill="${st.sub}" font-size="${subFs}" font-weight="600">${c.item.pct}% (${c.item.count})</text>`;
-      cellsSvg += `</g>`;
+      cellsSvg += `<text x="${c.cx.toFixed(1)}" y="${subY.toFixed(1)}" text-anchor="middle" fill="${st.sub}" font-size="${subFs}" font-weight="600" pointer-events="none">${c.item.pct}% (${c.item.count})</text>`;
+      cellsSvg += `</g></g>`;
     });
 
     const topTwoPct = (items[0]?.pct || 0) + (items[1]?.pct || 0);
@@ -771,7 +841,7 @@
       ${headerTitle(w, `FinTech and Enterprise B2B made up ${halfPhrase} of all mentees`)}
       <rect x="${trayX}" y="${trayY}" width="${trayW}" height="${trayH}" rx="28" fill="${PALETTE.deep}"/>
       ${cellsSvg}
-    `);
+    `, "has-hover-soft");
   }
 
   /* ------------------------------------------------------------------------
@@ -783,7 +853,7 @@
     const regions = gr.regions;
     const leftAxisX = 534;
     const rightAxisX = 966;
-    const maxBarPx = 330; // corresponds to 50%
+    const maxBarPx = 330;
     const rowStartY = 232;
     const rowGap = 76;
 
@@ -796,25 +866,21 @@
       const isHighlight = r.name === topSessReg?.name;
       const leftW = Math.max(8, (r.mentees_pct / 50) * maxBarPx);
       const rightW = Math.max(8, (r.sessions_pct / 50) * maxBarPx);
+      const delay = (0.1 + i * 0.065).toFixed(2);
 
-      rowsSvg += `<g class="svg-interactive" data-tt-title="${esc(r.name)}" data-tt-sub="${r.mentees} mentees (${r.mentees_pct}%) · ${r.sessions} sessions (${r.sessions_pct}%)">`;
-      if (isHighlight) {
-        rowsSvg += `<rect x="70" y="${y - 34}" width="1360" height="66" rx="10" fill="${PALETTE.surface}" opacity="0.88"/>`;
-      }
-      // Left bar (sage)
-      rowsSvg += `<rect x="${(leftAxisX - leftW).toFixed(1)}" y="${y - 16}" width="${leftW.toFixed(1)}" height="32" rx="6" fill="${PALETTE.sage}" opacity="${isHighlight || i === 0 ? 1 : 0.72}"/>`;
-      rowsSvg += `<text x="${(leftAxisX - leftW - 14).toFixed(1)}" y="${y + 6}" text-anchor="end" font-size="19">
+      rowsSvg += `<g class="svg-interactive focus-item" data-tt-title="${esc(r.name)}" data-tt-sub="${r.mentees} mentees (${r.mentees_pct}%) · ${r.sessions} sessions (${r.sessions_pct}%)">`;
+      rowsSvg += `<rect x="70" y="${y - 34}" width="1360" height="66" rx="10" fill="${PALETTE.surface}" opacity="${isHighlight ? "0.88" : "0.001"}"/>`;
+      rowsSvg += `<rect class="anim-bar-left" style="--delay:${delay}s;" x="${(leftAxisX - leftW).toFixed(1)}" y="${y - 16}" width="${leftW.toFixed(1)}" height="32" rx="6" fill="${PALETTE.sage}" opacity="${isHighlight || i === 0 ? 1 : 0.72}"/>`;
+      rowsSvg += `<text class="anim-fade-up" style="--delay:${(0.22 + i * 0.065).toFixed(2)}s;" x="${(leftAxisX - leftW - 14).toFixed(1)}" y="${y + 6}" text-anchor="end" font-size="19">
         <tspan fill="${PALETTE.ivory}" font-weight="700">${r.mentees_pct}%</tspan>
         <tspan fill="${PALETTE.muted}" font-weight="500"> (${r.mentees})</tspan>
       </text>`;
 
-      // Center region label
       rowsSvg += `<text x="750" y="${y - 2}" text-anchor="middle" fill="${isHighlight ? PALETTE.terracotta : PALETTE.ivory}" font-size="21" font-weight="700">${esc(r.name)}</text>`;
       rowsSvg += `<text x="750" y="${y + 21}" text-anchor="middle" fill="${PALETTE.muted}" font-size="15.5">${esc(r.subtitle)}</text>`;
 
-      // Right bar (terracotta)
-      rowsSvg += `<rect x="${rightAxisX}" y="${y - 16}" width="${rightW.toFixed(1)}" height="32" rx="6" fill="${PALETTE.terracotta}" opacity="${isHighlight ? 1 : 0.76}"/>`;
-      rowsSvg += `<text x="${(rightAxisX + rightW + 14).toFixed(1)}" y="${y + 6}" text-anchor="start" font-size="19">
+      rowsSvg += `<rect class="anim-bar-right" style="--delay:${delay}s;" x="${rightAxisX}" y="${y - 16}" width="${rightW.toFixed(1)}" height="32" rx="6" fill="${PALETTE.terracotta}" opacity="${isHighlight ? 1 : 0.76}"/>`;
+      rowsSvg += `<text class="anim-fade-up" style="--delay:${(0.22 + i * 0.065).toFixed(2)}s;" x="${(rightAxisX + rightW + 14).toFixed(1)}" y="${y + 6}" text-anchor="start" font-size="19">
         <tspan fill="${isHighlight ? PALETTE.terracotta : PALETTE.ivory}" font-weight="700">${r.sessions_pct}%</tspan>
         <tspan fill="${PALETTE.muted}" font-weight="500"> (${r.sessions})</tspan>
       </text>`;
@@ -827,39 +893,33 @@
     return svgShell(w, h, `
       ${headerTitle(w, `${leadShort} led in unique mentees, while ${topSessReg?.name || "India"} drove ${overHalf} of all sessions`)}
 
-      <!-- Headers -->
       <text x="${leftAxisX}" y="164" text-anchor="end" fill="${PALETTE.sage}" font-size="16" font-weight="700" letter-spacing="1.6">SHARE OF MENTEES (n = ${gr.known_mentees} known)</text>
       <text x="750" y="164" text-anchor="middle" fill="${PALETTE.muted}" font-size="16" font-weight="700" letter-spacing="1.6">REGION · ${snap.totals.countries_confirmed}+ COUNTRIES</text>
       <text x="${rightAxisX}" y="164" text-anchor="start" fill="${PALETTE.terracotta}" font-size="16" font-weight="700" letter-spacing="1.6">SHARE OF SESSIONS (n = ${snap.totals.sessions})</text>
 
-      <!-- Gridlines -->
       <line x1="${leftAxisX - maxBarPx / 2}" y1="184" x2="${leftAxisX - maxBarPx / 2}" y2="660" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
       <line x1="${leftAxisX - maxBarPx}" y1="184" x2="${leftAxisX - maxBarPx}" y2="660" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
       <line x1="${rightAxisX + maxBarPx / 2}" y1="184" x2="${rightAxisX + maxBarPx / 2}" y2="660" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
       <line x1="${rightAxisX + maxBarPx}" y1="184" x2="${rightAxisX + maxBarPx}" y2="660" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
 
-      <!-- Center spines -->
       <line x1="${leftAxisX}" y1="182" x2="${leftAxisX}" y2="660" stroke="${PALETTE.muted}" stroke-width="1.2" opacity="0.6"/>
       <line x1="${rightAxisX}" y1="182" x2="${rightAxisX}" y2="660" stroke="${PALETTE.muted}" stroke-width="1.2" opacity="0.6"/>
 
       ${rowsSvg}
 
-      <!-- X-axis tick labels -->
       <text x="${leftAxisX - maxBarPx}" y="688" text-anchor="middle" fill="${PALETTE.muted}" font-size="14">50%</text>
       <text x="${leftAxisX - maxBarPx / 2}" y="688" text-anchor="middle" fill="${PALETTE.muted}" font-size="14">25%</text>
       <text x="${rightAxisX + maxBarPx / 2}" y="688" text-anchor="middle" fill="${PALETTE.muted}" font-size="14">25%</text>
       <text x="${rightAxisX + maxBarPx}" y="688" text-anchor="middle" fill="${PALETTE.muted}" font-size="14">50%</text>
 
       <text x="750" y="726" text-anchor="middle" fill="${PALETTE.muted}" font-size="17">UK &amp; Europe combined reached ${gr.uk_europe_pct}% of known mentees (up from ${gr.uk_europe_2025_pct}% in 2025) · ${gr.unstated_mentees} mentees unstated (${gr.unstated_sessions} sessions)</text>
-    `);
+    `, "has-hover-soft");
   }
 
   /* ------------------------------------------------------------------------
      7. REPEAT VS ONE-OFF PARETO PACKED BUBBLES (chart_repeat_pareto)
      ------------------------------------------------------------------------ */
   function packBubbles(bubbles) {
-    // Deterministic spiral circle packing that keeps multi-session on the left/top-center
-    // and single-session nicely clustered to the right!
     const items = bubbles.map((b) => {
       const r = b.sessions >= 12 ? 54 : b.sessions >= 7 ? 45 : b.sessions >= 4 ? 34 : b.sessions >= 2 ? 26 : 23;
       return { ...b, r, x: 0, y: 0 };
@@ -874,7 +934,6 @@
         placed.push(item);
         return;
       }
-      // Bias multi-session leftwards, single-session rightwards
       const biasX = item.kind === "single" ? 95 : -55;
       const biasY = (idx % 2 === 0 ? -1 : 1) * 18;
       let best = null;
@@ -886,7 +945,6 @@
           const ang = (s / steps) * Math.PI * 2 + idx * 0.7;
           const cx = biasX + Math.cos(ang) * rad;
           const cy = biasY + Math.sin(ang) * rad * 0.86;
-          // Check collisions
           let ok = true;
           for (let j = 0; j < placed.length; j++) {
             const p = placed[j];
@@ -911,7 +969,6 @@
       placed.push(item);
     });
 
-    // Center cluster around (0, 0)
     const minX = Math.min(...placed.map((p) => p.x - p.r));
     const maxX = Math.max(...placed.map((p) => p.x + p.r));
     const minY = Math.min(...placed.map((p) => p.y - p.r));
@@ -930,14 +987,16 @@
     const scale = clusterH > 450 ? 450 / clusterH : 1;
 
     let bubblesSvg = "";
-    placed.forEach((b) => {
+    placed.forEach((b, idx) => {
       const cx = centerX + b.x * scale;
       const cy = centerY + b.y * scale;
       const r = b.r * scale;
       const kindLbl = b.kind === "returned" ? "Returned from 2025" : b.kind === "repeat" ? "Repeat in 2026" : "Single focused session";
       const ttSub = `${b.sessions} session${b.sessions === 1 ? "" : "s"} · ${kindLbl} · ${b.seniority} · ${b.industry}`;
+      const delay = (0.06 + Math.min(idx, 36) * 0.018).toFixed(2);
 
-      bubblesSvg += `<g class="svg-interactive" data-tt-title="Mentee ${b.id.toUpperCase()}" data-tt-sub="${esc(ttSub)}">`;
+      bubblesSvg += `<g class="anim-pop" style="--delay:${delay}s;">`;
+      bubblesSvg += `<g class="svg-interactive focus-item bubble-lift" data-tt-title="Mentee ${b.id.toUpperCase()}" data-tt-sub="${esc(ttSub)}">`;
       if (b.kind === "returned") {
         bubblesSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 6).toFixed(1)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="2.6"/>`;
         bubblesSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${PALETTE.ivory}"/>`;
@@ -947,31 +1006,27 @@
         bubblesSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${PALETTE.bg}" stroke="${PALETTE.sand}" stroke-width="1.5" opacity="0.85"/>`;
       }
       if (b.sessions >= 4) {
-        bubblesSvg += `<text x="${cx.toFixed(1)}" y="${(cy + 6).toFixed(1)}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="${b.sessions >= 10 ? 19 : 16}" font-weight="800">${b.sessions}</text>`;
+        bubblesSvg += `<text x="${cx.toFixed(1)}" y="${(cy + 6).toFixed(1)}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="${b.sessions >= 10 ? 19 : 16}" font-weight="800" pointer-events="none">${b.sessions}</text>`;
       }
-      bubblesSvg += `</g>`;
+      bubblesSvg += `</g></g>`;
     });
 
     return svgShell(w, h, `
       ${headerTitle(w, `${p.multi_mentees_pct}% of mentees drove ${p.multi_sessions_pct}% of all 2026 mentorship sessions`)}
 
-      <!-- Left stat -->
       <text x="112" y="382" fill="${PALETTE.ivory}" font-size="68" font-weight="800" letter-spacing="-2">${p.multi_mentees_pct}%</text>
       <text x="112" y="416" fill="${PALETTE.ivory}" font-size="22" font-weight="600">of mentees</text>
       <text x="112" y="446" fill="${PALETTE.muted}" font-size="18">${p.multi_mentees} multi-session &amp;</text>
       <text x="112" y="470" fill="${PALETTE.muted}" font-size="18">returning mentees</text>
-      <line x1="306" y1="402" x2="430" y2="402" stroke="${PALETTE.muted}" stroke-width="1.4" opacity="0.7"/>
+      <line class="anim-bar-right" style="--delay:0.25s;" x1="306" y1="402" x2="430" y2="402" stroke="${PALETTE.muted}" stroke-width="1.4" opacity="0.7"/>
 
-      <!-- Packed cluster -->
       ${bubblesSvg}
 
-      <!-- Right bracket + stat -->
-      <path d="M1126,184 L1144,184 L1144,640 L1126,640" fill="none" stroke="${PALETTE.muted}" stroke-width="1.4" opacity="0.65"/>
+      <path class="anim-draw" style="--dash-len:520;--dur:0.8s;--delay:0.35s;" d="M1126,184 L1144,184 L1144,640 L1126,640" fill="none" stroke="${PALETTE.muted}" stroke-width="1.4" opacity="0.65"/>
       <text x="1176" y="382" fill="${PALETTE.terracotta}" font-size="68" font-weight="800" letter-spacing="-2">${p.multi_sessions_pct}%</text>
       <text x="1176" y="416" fill="${PALETTE.ivory}" font-size="22" font-weight="600">of all sessions</text>
       <text x="1176" y="446" fill="${PALETTE.muted}" font-size="18">${p.multi_sessions} of ${snap.totals.sessions} total sessions</text>
 
-      <!-- Bottom legend -->
       <circle cx="112" cy="720" r="8.5" fill="${PALETTE.ivory}"/>
       <text x="132" y="726" fill="${PALETTE.sand}" font-size="17">Repeat in 2026 (${p.repeat_2026_count})</text>
 
@@ -981,20 +1036,25 @@
 
       <circle cx="888" cy="720" r="8.5" fill="none" stroke="${PALETTE.sand}" stroke-width="1.5"/>
       <text x="908" y="726" fill="${PALETTE.sand}" font-size="17">Single focused session (${p.single_count})</text>
-    `);
+    `, "has-hover-soft");
   }
 
   /* ------------------------------------------------------------------------
-     8. AI SURGE WAFFLE (gif02_ai_waffle_surge — interactive 2025 / H1 / H2)
+     8. AI SURGE WAFFLE (gif02_ai_waffle_surge — real in-place dot wave!)
      ------------------------------------------------------------------------ */
-  function renderAiWaffle(snap, phase = "h2") {
-    const w = 960, h = 560;
+  function waffleMeta(snap, phase) {
     const ai = snap.ai_surge;
-    const cfg = {
+    return {
       "2025": { eyebrow: "2025 BASELINE", pct: ai.pct_2025, caption: "Early curiosity & side experiments" },
       "h1":   { eyebrow: "EARLY 2026 (H1)", pct: ai.h1_pct, caption: `${snap.totals.h1_transcripts} recorded H1 sessions` },
       "h2":   { eyebrow: "LATE 2026 (H2)", pct: ai.h2_pct, caption: `Near-universal table stakes (${ai.h2_ai_count} of ${ai.h2_total} calls)` },
     }[phase] || { eyebrow: "LATE 2026 (H2)", pct: ai.h2_pct, caption: "Near-universal table stakes" };
+  }
+
+  function renderAiWaffle(snap, phase = "h2") {
+    const w = 960, h = 560;
+    const ai = snap.ai_surge;
+    const cfg = waffleMeta(snap, phase);
 
     let dots = "";
     const startX = 460, startY = 114, step = 41, r = 17.5;
@@ -1004,21 +1064,21 @@
       const cx = startX + col * step;
       const cy = startY + row * step;
       const active = i < cfg.pct;
-      dots += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${active ? PALETTE.terracotta : PALETTE.gold}" style="transition: fill 0.35s ease ${(i * 4)}ms;"/>`;
+      const waveMs = (row + col) * 24;
+      dots += `<circle data-wdot="${i}" cx="${cx}" cy="${cy}" r="${r}" fill="${active ? PALETTE.terracotta : PALETTE.gold}" style="transition: fill 0.34s ease ${waveMs}ms;"/>`;
     }
 
     return svgShell(w, h, `
       <text x="56" y="56" fill="${PALETTE.ivory}" font-size="24" font-weight="700" letter-spacing="-0.4">AI went from a ~${ai.pct_2025}% novelty to ${ai.h2_pct}% of late-2026 sessions</text>
       <line x1="56" y1="74" x2="904" y2="74" stroke="${PALETTE.rule}" stroke-width="1"/>
 
-      <text x="64" y="168" fill="${PALETTE.gold}" font-size="13.5" font-weight="700" letter-spacing="2.2">${esc(cfg.eyebrow)}</text>
-      <text x="60" y="274" fill="${PALETTE.terracotta}" font-size="94" font-weight="800" letter-spacing="-3">${cfg.pct}%</text>
+      <text data-role="waffle-eyebrow" x="64" y="168" fill="${PALETTE.gold}" font-size="13.5" font-weight="700" letter-spacing="2.2">${esc(cfg.eyebrow)}</text>
+      <text data-role="waffle-pct" x="60" y="274" fill="${PALETTE.terracotta}" font-size="94" font-weight="800" letter-spacing="-3">${cfg.pct}%</text>
       <text x="64" y="328" fill="${PALETTE.ivory}" font-size="25" font-weight="600">of sessions</text>
       <text x="64" y="358" fill="${PALETTE.ivory}" font-size="25" font-weight="600">discussed AI</text>
       <line x1="64" y1="386" x2="232" y2="386" stroke="${PALETTE.rule}" stroke-width="1.2"/>
-      <text x="64" y="420" fill="${PALETTE.sand}" font-size="16">${esc(cfg.caption)}</text>
+      <text data-role="waffle-caption" x="64" y="420" fill="${PALETTE.sand}" font-size="16">${esc(cfg.caption)}</text>
 
-      <!-- Legend -->
       <circle cx="72" cy="480" r="7" fill="${PALETTE.terracotta}"/>
       <text x="90" y="485" fill="${PALETTE.ivory}" font-size="14.5" font-weight="500">Discussed AI</text>
       <circle cx="218" cy="480" r="7" fill="${PALETTE.gold}"/>
@@ -1026,6 +1086,43 @@
 
       ${dots}
     `);
+  }
+
+  function animateAiWaffle(container, snap, targetPhase) {
+    const svg = container?.querySelector("svg");
+    if (!svg) return false;
+    const pctEl = svg.querySelector('[data-role="waffle-pct"]');
+    const eyeEl = svg.querySelector('[data-role="waffle-eyebrow"]');
+    const capEl = svg.querySelector('[data-role="waffle-caption"]');
+    if (!pctEl) return false;
+
+    const cfg = waffleMeta(snap, targetPhase);
+    if (eyeEl) eyeEl.textContent = cfg.eyebrow;
+    if (capEl) capEl.textContent = cfg.caption;
+
+    // Flip all 100 dots in-place so their CSS diagonal wave fires smoothly
+    svg.querySelectorAll("[data-wdot]").forEach((dot) => {
+      const i = Number(dot.getAttribute("data-wdot"));
+      dot.setAttribute("fill", i < cfg.pct ? PALETTE.terracotta : PALETTE.gold);
+    });
+
+    const fromPct = parseInt(pctEl.textContent, 10) || cfg.pct;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (container._rafId) cancelAnimationFrame(container._rafId);
+    if (reduced || fromPct === cfg.pct) {
+      pctEl.textContent = `${cfg.pct}%`;
+      return true;
+    }
+    const start = performance.now();
+    const dur = 580;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      pctEl.textContent = `${Math.round(fromPct + (cfg.pct - fromPct) * ease)}%`;
+      if (p < 1) container._rafId = requestAnimationFrame(tick);
+    }
+    container._rafId = requestAnimationFrame(tick);
+    return true;
   }
 
   /* ------------------------------------------------------------------------
@@ -1052,7 +1149,7 @@
     const rows = th.rows;
     const x25 = 470, x26 = 970;
     const topY = 230, botY = 690;
-    const maxPct = Math.max(76, ...rows.map((r) => Math.max(r.pct_2025, r.pct_2026)) ) ;
+    const maxPct = Math.max(76, ...rows.map((r) => Math.max(r.pct_2025, r.pct_2026)));
     const yOf = (p) => botY - (p / maxPct) * (botY - topY);
 
     const colorMap = {
@@ -1069,25 +1166,29 @@
     const rightMap = Object.fromEntries(rightLabels.map((x) => [x.key, x.y]));
 
     let linesSvg = "";
-    rows.forEach((r) => {
+    rows.forEach((r, idx) => {
       const y1 = yOf(r.pct_2025);
       const y2 = yOf(r.pct_2026);
+      const len = Math.ceil(Math.hypot(x26 - x25, y2 - y1)) + 8;
       const col = colorMap[r.color] || PALETTE.sand;
       const isHighlight = r.color === "terracotta";
-      linesSvg += `<g class="svg-interactive" data-tt-title="${esc(r.label)}" data-tt-sub="2025: ${r.pct_2025}% (${r.count_2025}/${th.n_2025}) → 2026: ${r.pct_2026}% (${r.count_2026}/${th.n_2026})">`;
-      linesSvg += `<line x1="${x25}" y1="${y1.toFixed(1)}" x2="${x26}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${isHighlight ? 4 : 3.2}" stroke-linecap="round"/>`;
-      linesSvg += `<circle cx="${x25}" cy="${y1.toFixed(1)}" r="7.5" fill="${PALETTE.bg}" stroke="${col}" stroke-width="3"/>`;
-      linesSvg += `<circle cx="${x26}" cy="${y2.toFixed(1)}" r="7.5" fill="${col}"/>`;
+      const delay = (0.1 + idx * 0.08).toFixed(2);
+      const endDelay = (0.55 + idx * 0.08).toFixed(2);
 
-      // Left label
+      linesSvg += `<g class="svg-interactive focus-item" data-tt-title="${esc(r.label)}" data-tt-sub="2025: ${r.pct_2025}% (${r.count_2025}/${th.n_2025}) → 2026: ${r.pct_2026}% (${r.count_2026}/${th.n_2026})">`;
+      // Invisible wider hit area for effortless line hovering
+      linesSvg += `<line x1="${x25}" y1="${y1.toFixed(1)}" x2="${x26}" y2="${y2.toFixed(1)}" stroke="transparent" stroke-width="22"/>`;
+      linesSvg += `<line class="anim-draw" style="--dash-len:${len};--dur:0.8s;--delay:${delay}s;" x1="${x25}" y1="${y1.toFixed(1)}" x2="${x26}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${isHighlight ? 4 : 3.2}" stroke-linecap="round"/>`;
+      linesSvg += `<circle cx="${x25}" cy="${y1.toFixed(1)}" r="7.5" fill="${PALETTE.bg}" stroke="${col}" stroke-width="3"/>`;
+      linesSvg += `<circle class="anim-pop" style="--delay:${endDelay}s;" cx="${x26}" cy="${y2.toFixed(1)}" r="7.5" fill="${col}"/>`;
+
       const ly = leftMap[r.key];
       linesSvg += `<text x="${x25 - 22}" y="${(ly + 6).toFixed(1)}" text-anchor="end" fill="${PALETTE.sand}" font-size="19.5" font-weight="600">${r.pct_2025}%</text>`;
       linesSvg += `<text x="${x25 - 76}" y="${(ly + 6).toFixed(1)}" text-anchor="end" fill="${PALETTE.sand}" font-size="19.5">${esc(r.label)}</text>`;
 
-      // Right label
       const ry = rightMap[r.key];
-      linesSvg += `<text x="${x26 + 22}" y="${(ry + 6).toFixed(1)}" text-anchor="start" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">${r.pct_2026}%</text>`;
-      linesSvg += `<text x="${x26 + 82}" y="${(ry + 6).toFixed(1)}" text-anchor="start" fill="${isHighlight ? PALETTE.terracotta : PALETTE.ivory}" font-size="19.5" font-weight="700">${esc(r.label)}</text>`;
+      linesSvg += `<text class="anim-fade-up" style="--delay:${endDelay}s;" x="${x26 + 22}" y="${(ry + 6).toFixed(1)}" text-anchor="start" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">${r.pct_2026}%</text>`;
+      linesSvg += `<text class="anim-fade-up" style="--delay:${endDelay}s;" x="${x26 + 82}" y="${(ry + 6).toFixed(1)}" text-anchor="start" fill="${isHighlight ? PALETTE.terracotta : PALETTE.ivory}" font-size="19.5" font-weight="700">${esc(r.label)}</text>`;
       linesSvg += `</g>`;
     });
 
@@ -1107,7 +1208,7 @@
       ${linesSvg}
 
       <text x="750" y="776" text-anchor="middle" fill="${PALETTE.muted}" font-size="17">Apples-to-apples share of full-year mentee notes (${footN}) · *Career anxiety surged to ${snap.ai_surge.h2_anxiety_pct}% of H2 transcripts</text>
-    `);
+    `, "has-hover-focus");
   }
 
   /* ------------------------------------------------------------------------
@@ -1139,19 +1240,22 @@
       const col = b.accent === "terracotta" ? PALETTE.terracotta : b.accent === "sage" ? PALETTE.sage : PALETTE.sand;
       const isTerr = b.accent === "terracotta";
       const xA = xOf(p25), xB = xOf(p26);
+      const delay = (0.1 + i * 0.065).toFixed(2);
+      const spanLen = Math.max(12, Math.ceil(Math.abs(xB - xA)));
 
-      rowsSvg += `<g class="svg-interactive" data-tt-title="${esc(b.key)}" data-tt-sub="2025: ${p25}% (${r25.badges[b.key] || 0}/${r25.n}) → 2026: ${p26}% (${r26.badges[b.key] || 0}/${r26.n})">`;
+      rowsSvg += `<g class="svg-interactive focus-item" data-tt-title="${esc(b.key)}" data-tt-sub="2025: ${p25}% (${r25.badges[b.key] || 0}/${r25.n}) → 2026: ${p26}% (${r26.badges[b.key] || 0}/${r26.n})">`;
+      rowsSvg += `<rect x="64" y="${y - 26}" width="944" height="52" fill="transparent"/>`;
       rowsSvg += `<line x1="${x0}" y1="${y}" x2="${x100}" y2="${y}" stroke="${PALETTE.surface2}" stroke-width="4" stroke-linecap="round"/>`;
       rowsSvg += `<text x="${x0 - 26}" y="${y + 7}" text-anchor="end" fill="${isTerr ? PALETTE.terracotta : PALETTE.ivory}" font-size="20" font-weight="${isTerr ? 700 : 600}">${esc(b.key)}</text>`;
 
       if (p25 === 100 && p26 === 100) {
-        rowsSvg += `<line x1="${x0}" y1="${y}" x2="${x100}" y2="${y}" stroke="${PALETTE.sage}" stroke-width="4" opacity="0.7"/>`;
-        rowsSvg += `<circle cx="${x100}" cy="${y}" r="8.5" fill="${PALETTE.sage}"/>`;
+        rowsSvg += `<line class="anim-draw" style="--dash-len:540;--dur:0.75s;--delay:${delay}s;" x1="${x0}" y1="${y}" x2="${x100}" y2="${y}" stroke="${PALETTE.sage}" stroke-width="4" opacity="0.7"/>`;
+        rowsSvg += `<circle class="anim-pop" style="--delay:${(0.45 + i * 0.06).toFixed(2)}s;" cx="${x100}" cy="${y}" r="8.5" fill="${PALETTE.sage}"/>`;
         rowsSvg += `<text x="${x100 + 18}" y="${y + 6}" fill="${PALETTE.sage}" font-size="17" font-weight="600">100% both yrs</text>`;
       } else {
-        rowsSvg += `<line x1="${xA.toFixed(1)}" y1="${y}" x2="${xB.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="${isTerr ? 5.5 : 3.6}"/>`;
+        rowsSvg += `<line class="anim-draw" style="--dash-len:${spanLen};--dur:0.65s;--delay:${delay}s;" x1="${xA.toFixed(1)}" y1="${y}" x2="${xB.toFixed(1)}" y2="${y}" stroke="${col}" stroke-width="${isTerr ? 5.5 : 3.6}"/>`;
         rowsSvg += `<circle cx="${xA.toFixed(1)}" cy="${y}" r="8" fill="${PALETTE.bg}" stroke="${PALETTE.sand}" stroke-width="2.5"/>`;
-        rowsSvg += `<circle cx="${xB.toFixed(1)}" cy="${y}" r="${isTerr ? 9.5 : 8}" fill="${col}"/>`;
+        rowsSvg += `<circle class="anim-pop" style="--delay:${(0.38 + i * 0.065).toFixed(2)}s;" cx="${xB.toFixed(1)}" cy="${y}" r="${isTerr ? 9.5 : 8}" fill="${col}"/>`;
         const maxX = Math.max(xA, xB);
         rowsSvg += `<text x="${(maxX + 18).toFixed(1)}" y="${y + 6}" fill="${isTerr ? PALETTE.terracotta : PALETTE.sand}" font-size="17.5" font-weight="${isTerr ? 700 : 600}">${p25}% → ${p26}%</text>`;
       }
@@ -1165,13 +1269,11 @@
     return svgShell(w, h, `
       ${headerTitle(w, `“Constructive” doubled in 2026 as mentees sought honest, direct candor`)}
 
-      <!-- Legend -->
       <circle cx="${x0 + 10}" cy="160" r="7" fill="${PALETTE.bg}" stroke="${PALETTE.sand}" stroke-width="2.2"/>
       <text x="${x0 + 26}" y="166" fill="${PALETTE.sand}" font-size="17">2025 (n = ${r25.n})</text>
       <circle cx="${x0 + 188}" cy="160" r="7" fill="${PALETTE.terracotta}"/>
       <text x="${x0 + 204}" y="166" fill="${PALETTE.ivory}" font-size="17" font-weight="600">2026 (n = ${r26.n})</text>
 
-      <!-- Gridlines -->
       <line x1="${x0}" y1="196" x2="${x0}" y2="672" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
       <line x1="${xOf(50)}" y1="196" x2="${xOf(50)}" y2="672" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
       <line x1="${x100}" y1="196" x2="${x100}" y2="672" stroke="${PALETTE.rule}" stroke-width="1" stroke-dasharray="4 5"/>
@@ -1186,26 +1288,29 @@
       <line x1="1028" y1="176" x2="1028" y2="680" stroke="${PALETTE.rule}" stroke-width="1"/>
       <text x="1062" y="210" fill="${PALETTE.muted}" font-size="15" font-weight="700" letter-spacing="2">IN WRITTEN REVIEWS</text>
 
-      <!-- Callout 1 -->
-      <text x="1062" y="282" fill="${PALETTE.terracotta}" font-size="46" font-weight="800">${consMult}×</text>
-      <text x="1196" y="264" fill="${PALETTE.ivory}" font-size="19" font-weight="700">“Constructive” doubled</text>
-      <text x="1196" y="290" fill="${PALETTE.sand}" font-size="15.5">${cons25}% → ${cons26}% as senior mentees</text>
-      <text x="1196" y="313" fill="${PALETTE.sand}" font-size="15.5">sought direct structural critique</text>
+      <g class="anim-fade-up" style="--delay:0.25s;">
+        <text x="1062" y="282" fill="${PALETTE.terracotta}" font-size="46" font-weight="800">${consMult}×</text>
+        <text x="1196" y="264" fill="${PALETTE.ivory}" font-size="19" font-weight="700">“Constructive” doubled</text>
+        <text x="1196" y="290" fill="${PALETTE.sand}" font-size="15.5">${cons25}% → ${cons26}% as senior mentees</text>
+        <text x="1196" y="313" fill="${PALETTE.sand}" font-size="15.5">sought direct structural critique</text>
+      </g>
       <line x1="1062" y1="354" x2="1434" y2="354" stroke="${PALETTE.rule}" stroke-width="1"/>
 
-      <!-- Callout 2 -->
-      <text x="1062" y="440" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.honest_candor_pct}%</text>
-      <text x="1196" y="424" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Honest, open candor</text>
-      <text x="1196" y="450" fill="${PALETTE.sand}" font-size="15.5">Up from ${r25.honest_candor_pct}% in 2025 —</text>
-      <text x="1196" y="473" fill="${PALETTE.sand}" font-size="15.5">practical, jargon-free conversations</text>
+      <g class="anim-fade-up" style="--delay:0.38s;">
+        <text x="1062" y="440" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.honest_candor_pct}%</text>
+        <text x="1196" y="424" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Honest, open candor</text>
+        <text x="1196" y="450" fill="${PALETTE.sand}" font-size="15.5">Up from ${r25.honest_candor_pct}% in 2025 —</text>
+        <text x="1196" y="473" fill="${PALETTE.sand}" font-size="15.5">practical, jargon-free conversations</text>
+      </g>
       <line x1="1062" y1="518" x2="1434" y2="518" stroke="${PALETTE.rule}" stroke-width="1"/>
 
-      <!-- Callout 3 -->
-      <text x="1062" y="604" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.senior_lead_reviewers_pct}%</text>
-      <text x="1196" y="588" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Senior &amp; Lead reviewers</text>
-      <text x="1196" y="614" fill="${PALETTE.sand}" font-size="15.5">More than doubled from ${r25.senior_lead_reviewers_pct}%,</text>
-      <text x="1196" y="637" fill="${PALETTE.sand}" font-size="15.5">praising live shared notes &amp; toolkit</text>
-    `);
+      <g class="anim-fade-up" style="--delay:0.50s;">
+        <text x="1062" y="604" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.senior_lead_reviewers_pct}%</text>
+        <text x="1196" y="588" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Senior &amp; Lead reviewers</text>
+        <text x="1196" y="614" fill="${PALETTE.sand}" font-size="15.5">More than doubled from ${r25.senior_lead_reviewers_pct}%,</text>
+        <text x="1196" y="637" fill="${PALETTE.sand}" font-size="15.5">praising live shared notes &amp; toolkit</text>
+      </g>
+    `, "has-hover-focus");
   }
 
   window.MentorshipCharts = {
@@ -1217,10 +1322,12 @@
     renderMonthlyCadence,
     renderAwardsTimeline,
     renderSeniorityFlip,
+    animateSeniorityFlip,
     renderIndustriesVoronoi,
     renderGlobalReach,
     renderRepeatPareto,
     renderAiWaffle,
+    animateAiWaffle,
     renderThematicShifts,
     renderReviewsDumbbell,
   };

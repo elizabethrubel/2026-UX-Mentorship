@@ -394,7 +394,17 @@
 
     document.querySelectorAll("[data-live]").forEach((el) => {
       const key = el.getAttribute("data-live");
-      if (vals[key] !== undefined) el.textContent = vals[key];
+      if (vals[key] !== undefined) {
+        const nextStr = String(vals[key]);
+        const prevStr = el.textContent;
+        if (el.dataset.hydrated === "1" && prevStr !== nextStr) {
+          el.classList.remove("changed-flash");
+          void el.offsetWidth;
+          el.classList.add("changed-flash");
+        }
+        el.textContent = nextStr;
+        el.dataset.hydrated = "1";
+      }
     });
   }
 
@@ -481,7 +491,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Crisp 2× PNG Exporter (exports any SVG screen at 1500px wide)
+     Crisp 2× PNG Exporter (always captures clean settled final state)
      ------------------------------------------------------------------------ */
   function exportScreenPng(containerId, filename) {
     const container = document.getElementById(containerId);
@@ -491,11 +501,16 @@
     const vb = svgEl.getAttribute("viewBox").split(/\s+/).map(Number);
     const targetW = 1500;
     const targetH = Math.round((targetW * vb[3]) / vb[2]);
-    const scale = 2; // 3000px retina crispness
+    const scale = 2;
 
     const clone = svgEl.cloneNode(true);
     clone.setAttribute("width", targetW);
     clone.setAttribute("height", targetH);
+    // Strip entrance/loop animation classes so exported PNGs are always crisp & settled
+    clone.querySelectorAll(".anim-draw, .anim-arc, .anim-bar-y, .anim-bar-left, .anim-bar-right, .anim-pop, .anim-fade-up, .anim-dot, .orbit-ring, .beacon-halo").forEach((el) => {
+      el.classList.remove("anim-draw", "anim-arc", "anim-bar-y", "anim-bar-left", "anim-bar-right", "anim-pop", "anim-fade-up", "anim-dot", "orbit-ring", "beacon-halo");
+    });
+
     const xml = new XMLSerializer().serializeToString(clone);
     const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -673,50 +688,69 @@
       });
     });
 
-    // Animated Seniority Flip controls
+    // Animated Seniority Flip controls (smooth in-place morph)
+    function morphSeniority(targetYear) {
+      state.seniorityYear = targetYear;
+      updateAnimButtons();
+      const el = document.getElementById("screen-seniority");
+      const snap = buildLiveSnapshot();
+      if (!window.MentorshipCharts.animateSeniorityFlip(el, snap, targetYear)) {
+        renderAll();
+      }
+    }
+
     document.querySelectorAll("[data-sen-year]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.seniorityYear = btn.dataset.senYear;
         state.seniorityAuto = false;
+        state._senUserTouched = true;
         clearInterval(seniorityTimer);
-        updateAnimButtons();
-        renderAll();
+        morphSeniority(btn.dataset.senYear);
       });
     });
     document.getElementById("btn-sen-play")?.addEventListener("click", () => {
       state.seniorityAuto = !state.seniorityAuto;
+      state._senUserTouched = true;
       clearInterval(seniorityTimer);
       if (state.seniorityAuto) {
+        morphSeniority(state.seniorityYear === "2025" ? "2026" : "2025");
         seniorityTimer = setInterval(() => {
-          state.seniorityYear = state.seniorityYear === "2025" ? "2026" : "2025";
-          updateAnimButtons();
-          renderAll();
-        }, 2200);
+          morphSeniority(state.seniorityYear === "2025" ? "2026" : "2025");
+        }, 2400);
       }
       updateAnimButtons();
     });
 
-    // Animated AI Waffle controls
+    // Animated AI Waffle controls (smooth in-place diagonal wave)
     const phases = ["2025", "h1", "h2"];
+    function morphWaffle(targetPhase) {
+      state.wafflePhase = targetPhase;
+      updateAnimButtons();
+      const el = document.getElementById("screen-ai-waffle");
+      const snap = buildLiveSnapshot();
+      if (!window.MentorshipCharts.animateAiWaffle(el, snap, targetPhase)) {
+        renderAll();
+      }
+    }
+
     document.querySelectorAll("[data-waffle-phase]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.wafflePhase = btn.dataset.wafflePhase;
         state.waffleAuto = false;
+        state._waffleUserTouched = true;
         clearInterval(waffleTimer);
-        updateAnimButtons();
-        renderAll();
+        morphWaffle(btn.dataset.wafflePhase);
       });
     });
     document.getElementById("btn-waffle-play")?.addEventListener("click", () => {
       state.waffleAuto = !state.waffleAuto;
+      state._waffleUserTouched = true;
       clearInterval(waffleTimer);
       if (state.waffleAuto) {
+        const next0 = phases[(phases.indexOf(state.wafflePhase) + 1) % phases.length];
+        morphWaffle(next0);
         waffleTimer = setInterval(() => {
-          const next = (phases.indexOf(state.wafflePhase) + 1) % phases.length;
-          state.wafflePhase = phases[next];
-          updateAnimButtons();
-          renderAll();
-        }, 2200);
+          const next = phases[(phases.indexOf(state.wafflePhase) + 1) % phases.length];
+          morphWaffle(next);
+        }, 2400);
       }
       updateAnimButtons();
     });
@@ -836,6 +870,51 @@
     document.getElementById("stats-modal")?.addEventListener("click", (e) => {
       if (e.target.id === "stats-modal") e.target.classList.remove("open");
     });
+
+    // Scroll-triggered reveal choreography (plays once cleanly per screen)
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const sections = Array.from(document.querySelectorAll(".screen-section"));
+    if (reducedMotion || typeof IntersectionObserver === "undefined") {
+      sections.forEach((sec) => sec.classList.add("in-view"));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const sec = entry.target;
+            sec.classList.add("in-view");
+            observer.unobserve(sec);
+
+            // Play a single signature 2025 -> 2026 entrance morph when Seniority Flip enters view
+            if (sec.querySelector("#screen-seniority") && !state._senUserTouched) {
+              const el = document.getElementById("screen-seniority");
+              const snap = buildLiveSnapshot();
+              el.innerHTML = window.MentorshipCharts.renderSeniorityFlip(snap, "2025");
+              attachTooltips();
+              state.seniorityYear = "2025";
+              updateAnimButtons();
+              setTimeout(() => {
+                if (!state._senUserTouched) morphSeniority("2026");
+              }, 750);
+            }
+
+            // Play a single signature 25% -> 95% dot wave when AI Waffle enters view
+            if (sec.querySelector("#screen-ai-waffle") && !state._waffleUserTouched) {
+              const el = document.getElementById("screen-ai-waffle");
+              const snap = buildLiveSnapshot();
+              el.innerHTML = window.MentorshipCharts.renderAiWaffle(snap, "2025");
+              state.wafflePhase = "2025";
+              updateAnimButtons();
+              setTimeout(() => {
+                if (!state._waffleUserTouched) morphWaffle("h2");
+              }, 680);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
 
     updateAnimButtons();
     renderAll();
