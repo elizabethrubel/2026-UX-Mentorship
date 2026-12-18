@@ -108,11 +108,12 @@
     for (let i = 0; i < snap.pareto.repeat_2026_count; i++) dots.push("repeat");
     for (let i = 0; i < snap.pareto.single_count; i++) dots.push("single");
     let dotSvg = "";
-    const colsPerRow = Math.min(14, Math.max(13, Math.ceil(dots.length / 3)));
+    const colsPerRow = Math.min(15, Math.max(13, Math.ceil(dots.length / 3)));
+    const colSpacing = colsPerRow >= 15 ? 15.4 : 16.5;
     dots.forEach((kind, i) => {
       const col = i % colsPerRow;
       const row = Math.floor(i / colsPerRow);
-      const dx = 368 + col * 16.5;
+      const dx = 368 + col * colSpacing;
       const dy = 486 + row * 21;
       const delay = (0.18 + (col + row * 2) * 0.018).toFixed(2);
       if (kind === "returned") {

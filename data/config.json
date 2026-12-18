@@ -127,7 +127,11 @@
       { "date": "2026-11-13", "ai": true, "anxiety": true, "agents": false },
       { "date": "2026-11-13", "ai": true, "anxiety": false, "agents": false },
       { "date": "2026-12-04", "ai": true, "anxiety": false, "agents": true },
-      { "date": "2026-12-11", "ai": true, "anxiety": false, "agents": true }
+      { "date": "2026-12-11", "ai": true, "anxiety": false, "agents": true },
+      { "date": "2026-12-18", "ai": true, "anxiety": true, "agents": true },
+      { "date": "2026-12-18", "ai": true, "anxiety": false, "agents": true },
+      { "date": "2026-12-18", "ai": true, "anxiety": false, "agents": false },
+      { "date": "2026-12-18", "ai": true, "anxiety": false, "agents": false }
     ]
   },
   "adplist_reviews": {
@@ -160,18 +164,18 @@
       "senior_lead_reviewers_pct": 50
     },
     "2026": {
-      "n": 14,
+      "n": 15,
       "badges": {
-        "Amazing problem solver": 14,
-        "Technically competent": 14,
+        "Amazing problem solver": 15,
+        "Technically competent": 15,
         "Constructive": 8,
         "Insightful": 8,
-        "Positive attitude": 8,
+        "Positive attitude": 9,
         "Approachable": 5,
         "Professional": 7
       },
-      "honest_candor_pct": 43,
-      "senior_lead_reviewers_pct": 50
+      "honest_candor_pct": 40,
+      "senior_lead_reviewers_pct": 47
     },
     "featured_quotes": [
       {

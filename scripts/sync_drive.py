@@ -44,11 +44,11 @@ NO_SHOW_RE = re.compile(r"no[\s-]*show|cancel|reschedul", re.I)
 
 # Topic detectors for newly added sessions / transcripts
 RE_AI = re.compile(r"\b(?:ai|llm|gpt|chatgpt|claude|gemini|notebooklm|cursor|agentic|copilot|vibe[\s-]*cod|lovable|replit|figma\s*make|antigravity|mcp|gen[\s-]*ai)\b", re.I)
-RE_SIDE = re.compile(r"\b(?:side\s*project|passion\s*project|personal\s*project|weekend\s*build|indie|built\s+a\s+game|own\s*app)\b", re.I)
+RE_SIDE = re.compile(r"\b(?:side\s*projects?|passion\s*projects?|personal\s*projects?|weekend\s*builds?|indie|built\s+a\s+game|own\s*app)\b", re.I)
 RE_SENIOR = re.compile(r"\b(?:senior\s+(?:role|level|product|ux|designer)|level(?:ing|ling)?|l4|l5|l6|staff|lead\s+role|promotion|mid[\s-]*level)\b", re.I)
-RE_VIBE = re.compile(r"\b(?:vibe[\s-]*cod|cursor|claude\s*code|replit|lovable|ai\s*studio|figma\s*make|antigravity|bolt|v0)\b", re.I)
+RE_VIBE = re.compile(r"\b(?:vibe[\s-]*cod|ai[\s-]*assisted\s+cod|cursor|claude\s*code|replit|lovable|ai\s*studio|figma\s*make|antigravity|bolt|v0)\b", re.I)
 RE_ANX = re.compile(r"\b(?:burn\s*out|burnout|layoff|laid\s*off|redundan|imposter|impostor|anxiet|anxious|overwhelm|probation|toxic|exhaust|mental\s*health)\b", re.I)
-RE_AGENT = re.compile(r"\b(?:agentic|ai\s+agent|agents|mcp|a2ui|multi-agent|ux-driven\s*api|spec-driven)\b", re.I)
+RE_AGENT = re.compile(r"\b(?:agentic|ai\s+agent|agents|mcp|a2ui|atui|multi-agent|ux-driven\s*api|spec[\s-]*driven)\b", re.I)
 
 REVIEW_BADGES = [
     "Amazing problem solver",
@@ -321,8 +321,8 @@ def sync() -> None:
         config["transcripts_summary"]["h2_sessions"].extend(extra)
         print(f"   Added {len(extra)} new H2 transcript(s)!")
 
-    (DATA_DIR / "mentee_registry.json").write_text(json.dumps(registry, indent=2) + "\n")
-    (DATA_DIR / "config.json").write_text(json.dumps(config, indent=2) + "\n")
+    (DATA_DIR / "mentee_registry.json").write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n")
+    (DATA_DIR / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
 
     print(f"4/4 Rebuilding dataset (new mentees: {new_mentees}, new sessions: {new_sessions})...")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dataset.py")], check=True)

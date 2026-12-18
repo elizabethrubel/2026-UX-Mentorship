@@ -55,7 +55,7 @@ THEME_META = [
 
 
 def pct(num: int, den: int) -> int:
-    return round(100 * num / den) if den else 0
+    return int((100 * num) / den + 0.5) if den else 0
 
 
 def format_date_short(iso_date: str) -> str:
@@ -184,7 +184,11 @@ def compute_snapshot(mentees: list[dict], config: dict, cutoff_date: str | None 
 
     # Themes (apples-to-apples notes comparison)
     b25 = config["benchmarks_2025"]
-    t_counts_26 = Counter(t for m in filtered for t in m.get("themes", []))
+    t_counts_26 = Counter(
+        t
+        for m in filtered
+        for t in (m.get("themes_nov_baseline", m.get("themes", [])) if cutoff_date else m.get("themes", []))
+    )
     themes_rows = []
     for key, label, color in THEME_META:
         c25 = b25["themes"][key]

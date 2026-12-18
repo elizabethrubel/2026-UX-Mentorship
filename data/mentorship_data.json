@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:11:08Z",
+  "generated_at": "2026-12-18T17:32:47Z",
   "anonymized": true,
   "meta": {
     "title": "2026 UX Mentorship Insights",
@@ -24,24 +24,24 @@
   "snapshots": {
     "live": {
       "cutoff_date": null,
-      "latest_session_date": "2026-12-11",
-      "latest_session_label": "Dec 11, 2026",
+      "latest_session_date": "2026-12-18",
+      "latest_session_label": "Dec 18, 2026",
       "totals": {
-        "sessions": 85,
+        "sessions": 89,
         "sessions_2025": 66,
-        "sessions_yoy_pct": 29,
-        "mentees": 41,
-        "transcripts": 69,
+        "sessions_yoy_pct": 35,
+        "mentees": 43,
+        "transcripts": 73,
         "h1_transcripts": 46,
-        "h2_transcripts": 23,
+        "h2_transcripts": 27,
         "countries_confirmed": 12,
         "awards_count": 6,
         "top1_awards_count": 4,
         "has_overall_award": true,
         "h1_sessions": 59,
-        "h2_sessions": 26,
-        "non_ux_origin_pct": 44,
-        "between_roles_pct": 20
+        "h2_sessions": 30,
+        "non_ux_origin_pct": 47,
+        "between_roles_pct": 19
       },
       "monthly": [
         {
@@ -124,7 +124,7 @@
         {
           "month": 12,
           "label": "Dec",
-          "count": 3,
+          "count": 7,
           "is_pause": false,
           "is_peak": false
         }
@@ -247,40 +247,45 @@
           "Senior & Lead": 27
         },
         "2026": {
-          "known_n": 38,
+          "known_n": 40,
           "unknown_n": 3,
           "Junior & Student": {
-            "count": 9,
-            "pct": 24
+            "count": 10,
+            "pct": 25
           },
           "Mid-level": {
-            "count": 12,
-            "pct": 32
+            "count": 13,
+            "pct": 33
           },
           "Senior & Lead": {
             "count": 17,
-            "pct": 45
+            "pct": 43
           }
         }
       },
       "industries": {
-        "known_n": 40,
+        "known_n": 42,
         "unknown_n": 1,
         "items": [
           {
             "name": "FinTech & Banking",
             "count": 10,
-            "pct": 25
+            "pct": 24
           },
           {
             "name": "Enterprise & B2B SaaS",
             "count": 9,
-            "pct": 22
+            "pct": 21
           },
           {
             "name": "Agency & Consultancy",
-            "count": 4,
-            "pct": 10
+            "count": 5,
+            "pct": 12
+          },
+          {
+            "name": "Student & Job Seeker",
+            "count": 5,
+            "pct": 12
           },
           {
             "name": "Freelance & Early Startup",
@@ -288,14 +293,9 @@
             "pct": 10
           },
           {
-            "name": "Student & Job Seeker",
-            "count": 4,
-            "pct": 10
-          },
-          {
             "name": "Consumer & Travel Tech",
             "count": 3,
-            "pct": 8
+            "pct": 7
           },
           {
             "name": "Public Sector & Nonprofit",
@@ -320,49 +320,49 @@
         ]
       },
       "global_reach": {
-        "known_mentees": 35,
+        "known_mentees": 37,
         "unstated_mentees": 6,
         "unstated_sessions": 9,
-        "uk_europe_pct": 49,
+        "uk_europe_pct": 46,
         "uk_europe_2025_pct": 27,
         "regions": [
           {
             "name": "United Kingdom",
             "subtitle": "London & UK-wide",
             "mentees": 11,
-            "mentees_pct": 31,
-            "sessions": 16,
+            "mentees_pct": 30,
+            "sessions": 17,
             "sessions_pct": 19
           },
           {
             "name": "India",
             "subtitle": "Deep multi-session coaching",
-            "mentees": 9,
-            "mentees_pct": 26,
-            "sessions": 44,
-            "sessions_pct": 52
+            "mentees": 10,
+            "mentees_pct": 27,
+            "sessions": 45,
+            "sessions_pct": 51
           },
           {
             "name": "Europe (ex-UK)",
             "subtitle": "DK \u00b7 DE \u00b7 NL \u00b7 PL \u00b7 CH \u00b7 AZ",
             "mentees": 6,
-            "mentees_pct": 17,
-            "sessions": 7,
-            "sessions_pct": 8
+            "mentees_pct": 16,
+            "sessions": 8,
+            "sessions_pct": 9
           },
           {
             "name": "United States",
             "subtitle": "East & West Coast",
-            "mentees": 6,
-            "mentees_pct": 17,
-            "sessions": 6,
-            "sessions_pct": 7
+            "mentees": 7,
+            "mentees_pct": 19,
+            "sessions": 7,
+            "sessions_pct": 8
           },
           {
             "name": "Middle East & Africa",
             "subtitle": "Egypt \u00b7 Tanzania",
             "mentees": 2,
-            "mentees_pct": 6,
+            "mentees_pct": 5,
             "sessions": 2,
             "sessions_pct": 2
           },
@@ -377,16 +377,16 @@
         ]
       },
       "pareto": {
-        "multi_mentees": 14,
-        "multi_mentees_pct": 34,
-        "multi_sessions": 58,
-        "multi_sessions_pct": 68,
-        "repeat_2026_count": 10,
+        "multi_mentees": 16,
+        "multi_mentees_pct": 37,
+        "multi_sessions": 62,
+        "multi_sessions_pct": 70,
+        "repeat_2026_count": 12,
         "returned_2025_count": 4,
         "returned_2025_sessions": 23,
-        "returned_2025_sessions_pct": 27,
+        "returned_2025_sessions_pct": 26,
         "single_count": 27,
-        "single_pct": 66,
+        "single_pct": 63,
         "bubbles": [
           {
             "id": "m_24",
@@ -435,6 +435,22 @@
             "seniority": "Junior & Student",
             "industry": "Student & Job Seeker",
             "region": "India"
+          },
+          {
+            "id": "m_03",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Senior & Lead",
+            "industry": "Consumer & Travel Tech",
+            "region": "Europe (ex-UK)"
+          },
+          {
+            "id": "m_04",
+            "sessions": 2,
+            "kind": "repeat",
+            "seniority": "Mid-level",
+            "industry": "Agency & Consultancy",
+            "region": "United Kingdom"
           },
           {
             "id": "m_06",
@@ -507,22 +523,6 @@
             "seniority": "Unknown",
             "industry": "FinTech & Banking",
             "region": "India"
-          },
-          {
-            "id": "m_03",
-            "sessions": 1,
-            "kind": "single",
-            "seniority": "Senior & Lead",
-            "industry": "Consumer & Travel Tech",
-            "region": "Europe (ex-UK)"
-          },
-          {
-            "id": "m_04",
-            "sessions": 1,
-            "kind": "single",
-            "seniority": "Mid-level",
-            "industry": "Agency & Consultancy",
-            "region": "United Kingdom"
           },
           {
             "id": "m_05",
@@ -715,24 +715,40 @@
             "seniority": "Unknown",
             "industry": "FinTech & Banking",
             "region": "India"
+          },
+          {
+            "id": "m_42",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Mid-level",
+            "industry": "Agency & Consultancy",
+            "region": "United States"
+          },
+          {
+            "id": "m_43",
+            "sessions": 1,
+            "kind": "single",
+            "seniority": "Junior & Student",
+            "industry": "Student & Job Seeker",
+            "region": "India"
           }
         ]
       },
       "ai_surge": {
         "pct_2025": 25,
         "h1_pct": 70,
-        "h2_ai_count": 22,
-        "h2_total": 23,
+        "h2_ai_count": 26,
+        "h2_total": 27,
         "h2_pct": 96,
-        "h2_anxiety_count": 14,
-        "h2_anxiety_pct": 61,
-        "h2_agents_count": 11,
+        "h2_anxiety_count": 15,
+        "h2_anxiety_pct": 56,
+        "h2_agents_count": 13,
         "h2_agents_pct": 48,
-        "notes_ai_pct": 71
+        "notes_ai_pct": 70
       },
       "themes": {
         "n_2025": 39,
-        "n_2026": 41,
+        "n_2026": 43,
         "rows": [
           {
             "key": "ai",
@@ -741,8 +757,8 @@
             "color": "terracotta",
             "count_2025": 18,
             "pct_2025": 46,
-            "count_2026": 29,
-            "pct_2026": 71
+            "count_2026": 30,
+            "pct_2026": 70
           },
           {
             "key": "side_projects",
@@ -751,8 +767,8 @@
             "color": "gold",
             "count_2025": 7,
             "pct_2025": 18,
-            "count_2026": 17,
-            "pct_2026": 41
+            "count_2026": 18,
+            "pct_2026": 42
           },
           {
             "key": "senior_leveling",
@@ -761,8 +777,8 @@
             "color": "slate",
             "count_2025": 10,
             "pct_2025": 26,
-            "count_2026": 17,
-            "pct_2026": 41
+            "count_2026": 19,
+            "pct_2026": 44
           },
           {
             "key": "vibe_coding",
@@ -771,8 +787,8 @@
             "color": "sage",
             "count_2025": 4,
             "pct_2025": 10,
-            "count_2026": 13,
-            "pct_2026": 32
+            "count_2026": 15,
+            "pct_2026": 35
           },
           {
             "key": "career_anxiety",
@@ -782,17 +798,17 @@
             "count_2025": 7,
             "pct_2025": 18,
             "count_2026": 12,
-            "pct_2026": 29
+            "pct_2026": 28
           },
           {
             "key": "agents",
-            "label": "Designing for agents (10\u00d7)",
+            "label": "Designing for agents (12\u00d7)",
             "base_label": "Designing for agents",
             "color": "terracotta",
             "count_2025": 1,
             "pct_2025": 3,
-            "count_2026": 11,
-            "pct_2026": 27
+            "count_2026": 13,
+            "pct_2026": 30
           }
         ]
       },
@@ -812,18 +828,18 @@
           "senior_lead_reviewers_pct": 22
         },
         "2026": {
-          "n": 14,
+          "n": 15,
           "badges": {
-            "Amazing problem solver": 14,
-            "Technically competent": 14,
+            "Amazing problem solver": 15,
+            "Technically competent": 15,
             "Constructive": 8,
             "Insightful": 8,
-            "Positive attitude": 8,
+            "Positive attitude": 9,
             "Approachable": 5,
             "Professional": 7
           },
-          "honest_candor_pct": 43,
-          "senior_lead_reviewers_pct": 50
+          "honest_candor_pct": 40,
+          "senior_lead_reviewers_pct": 47
         },
         "featured_quotes": [
           {
@@ -1660,12 +1676,20 @@
       "between_roles": false,
       "returned_from_2025": false,
       "sessions_2026": [
-        "2026-11-13"
+        "2026-11-13",
+        "2026-12-18"
       ],
-      "themes": [
+      "themes_nov_baseline": [
         "ai",
         "senior_leveling",
         "career_anxiety"
+      ],
+      "themes": [
+        "agents",
+        "ai",
+        "career_anxiety",
+        "senior_leveling",
+        "vibe_coding"
       ]
     },
     {
@@ -1679,11 +1703,17 @@
       "between_roles": false,
       "returned_from_2025": false,
       "sessions_2026": [
-        "2026-11-13"
+        "2026-11-13",
+        "2026-12-18"
+      ],
+      "themes_nov_baseline": [
+        "ai",
+        "career_anxiety"
       ],
       "themes": [
         "ai",
-        "career_anxiety"
+        "career_anxiety",
+        "vibe_coding"
       ]
     },
     {
@@ -2395,6 +2425,43 @@
         "vibe_coding",
         "agents"
       ]
+    },
+    {
+      "id": "m_42",
+      "doc_hash": "5460e337b932",
+      "seniority": "Mid-level",
+      "industry": "Agency & Consultancy",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-12-18"
+      ],
+      "themes": [
+        "senior_leveling",
+        "side_projects"
+      ]
+    },
+    {
+      "id": "m_43",
+      "doc_hash": "31f5249ef864",
+      "seniority": "Junior & Student",
+      "industry": "Student & Job Seeker",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-12-18"
+      ],
+      "themes": [
+        "agents",
+        "ai",
+        "senior_leveling"
+      ]
     }
   ],
   "config": {
@@ -2670,6 +2737,30 @@
           "ai": true,
           "anxiety": false,
           "agents": true
+        },
+        {
+          "date": "2026-12-18",
+          "ai": true,
+          "anxiety": true,
+          "agents": true
+        },
+        {
+          "date": "2026-12-18",
+          "ai": true,
+          "anxiety": false,
+          "agents": true
+        },
+        {
+          "date": "2026-12-18",
+          "ai": true,
+          "anxiety": false,
+          "agents": false
+        },
+        {
+          "date": "2026-12-18",
+          "ai": true,
+          "anxiety": false,
+          "agents": false
         }
       ]
     },
@@ -2703,18 +2794,18 @@
         "senior_lead_reviewers_pct": 50
       },
       "2026": {
-        "n": 14,
+        "n": 15,
         "badges": {
-          "Amazing problem solver": 14,
-          "Technically competent": 14,
+          "Amazing problem solver": 15,
+          "Technically competent": 15,
           "Constructive": 8,
           "Insightful": 8,
-          "Positive attitude": 8,
+          "Positive attitude": 9,
           "Approachable": 5,
           "Professional": 7
         },
-        "honest_candor_pct": 43,
-        "senior_lead_reviewers_pct": 50
+        "honest_candor_pct": 40,
+        "senior_lead_reviewers_pct": 47
       },
       "featured_quotes": [
         {

@@ -60,12 +60,20 @@
       "between_roles": false,
       "returned_from_2025": false,
       "sessions_2026": [
-        "2026-11-13"
+        "2026-11-13",
+        "2026-12-18"
       ],
-      "themes": [
+      "themes_nov_baseline": [
         "ai",
         "senior_leveling",
         "career_anxiety"
+      ],
+      "themes": [
+        "agents",
+        "ai",
+        "career_anxiety",
+        "senior_leveling",
+        "vibe_coding"
       ]
     },
     {
@@ -79,11 +87,17 @@
       "between_roles": false,
       "returned_from_2025": false,
       "sessions_2026": [
-        "2026-11-13"
+        "2026-11-13",
+        "2026-12-18"
+      ],
+      "themes_nov_baseline": [
+        "ai",
+        "career_anxiety"
       ],
       "themes": [
         "ai",
-        "career_anxiety"
+        "career_anxiety",
+        "vibe_coding"
       ]
     },
     {
@@ -794,6 +808,43 @@
         "senior_leveling",
         "vibe_coding",
         "agents"
+      ]
+    },
+    {
+      "id": "m_42",
+      "doc_hash": "5460e337b932",
+      "seniority": "Mid-level",
+      "industry": "Agency & Consultancy",
+      "region": "United States",
+      "country": "US",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-12-18"
+      ],
+      "themes": [
+        "senior_leveling",
+        "side_projects"
+      ]
+    },
+    {
+      "id": "m_43",
+      "doc_hash": "31f5249ef864",
+      "seniority": "Junior & Student",
+      "industry": "Student & Job Seeker",
+      "region": "India",
+      "country": "India",
+      "non_ux_origin": true,
+      "between_roles": false,
+      "returned_from_2025": false,
+      "sessions_2026": [
+        "2026-12-18"
+      ],
+      "themes": [
+        "agents",
+        "ai",
+        "senior_leveling"
       ]
     }
   ]
