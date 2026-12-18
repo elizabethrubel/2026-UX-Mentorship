@@ -10,7 +10,7 @@ An interactive, live-data prototype and repeatable Google Drive data pipeline ma
   - **Blog Post View vs. Screens Only Gallery** toggle with live-interpolated blog stats
   - **Nov 20 Draft vs. Live Drive Data** toggle to see exact deltas as new December sessions arrive
   - **Live Data Studio (`+ Play with Data`)** to test adding upcoming sessions, ADPList awards, or reviews right in the browser
-  - **One-click 2× Retina PNG export (`1500px` wide)** on every screen — ready to drop straight into Squarespace or Google Docs
+  - **One-click 2× Retina PNG export (`1500px` wide) & animated GIF export** on every screen with motion — ready to drop straight into Squarespace or Google Docs
 - **`scripts/sync_drive.py`** — One-command Google Drive sync that pulls new mentee notes, H2 transcripts, and ADPList reviews into a gitignored `.cache/drive/` folder, anonymizes them, updates `data/`, and rebuilds `app/data.js`.
 - **`scripts/build_dataset.py`** — Deterministic aggregator compiling `data/mentee_registry.json` + `data/config.json` into `data/mentorship_data.json` and `app/data.js`.
 

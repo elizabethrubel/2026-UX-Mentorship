@@ -25,7 +25,7 @@
     darkInk: "#171310",
   };
 
-  const FONT = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  const FONT = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
   function esc(s) {
     return String(s)
@@ -724,9 +724,9 @@
 
       <line x1="96" y1="${m.baseLineY - m.maxBarH}" x2="864" y2="${m.baseLineY - m.maxBarH}" stroke="${PALETTE.rule}" stroke-width="1.2" stroke-dasharray="6 8"/>
 
-      <rect data-role="sen-jun-bar" class="svg-interactive" data-tt-title="Junior & Student (${activeYear})" data-tt-sub="${m.junPct}% of known mentees (0–2 yrs experience)"
+      <rect data-role="sen-jun-bar" class="svg-interactive" data-tt-title="Junior &amp; Student (${activeYear})" data-tt-sub="${m.junPct}% of known mentees (0–2 yrs experience)"
         x="${junX}" y="${m.junY}" width="${junW}" height="${m.junH}" rx="10" fill="${PALETTE.sage}"/>
-      <rect data-role="sen-sen-bar" class="svg-interactive" data-tt-title="Senior & Lead (${activeYear})" data-tt-sub="${m.senPct}% of known mentees (6+ yrs experience)"
+      <rect data-role="sen-sen-bar" class="svg-interactive" data-tt-title="Senior &amp; Lead (${activeYear})" data-tt-sub="${m.senPct}% of known mentees (6+ yrs experience)"
         x="${senX}" y="${m.senY}" width="${senW}" height="${m.senH}" rx="10" fill="${PALETTE.terracotta}" fill-opacity="0.92"/>
       <rect data-role="sen-overlap" x="${senX}" y="${Math.max(m.junY, m.senY)}" width="${junX + junW - senX}" height="${m.baseLineY - Math.max(m.junY, m.senY)}" fill="#8b5943" opacity="0.65"/>
 
@@ -1396,7 +1396,7 @@
     const agRow = rows.find((r) => r.key === "agents");
     const multMatch = agRow?.label.match(/\((\d+×)\)/);
     const multStr = multMatch ? multMatch[1] : "10×";
-    const footN = th.n_2025 === th.n_2026 ? `n = ${th.n_2025} in 2025 & 2026` : `n = ${th.n_2025} in 2025 · n = ${th.n_2026} in 2026`;
+    const footN = th.n_2025 === th.n_2026 ? `n = ${th.n_2025} in 2025 &amp; 2026` : `n = ${th.n_2025} in 2025 · n = ${th.n_2026} in 2026`;
 
     return svgShell(w, h, `
       ${headerTitle(w, `Agentic UX jumped ${multStr} — alongside side projects and career anxiety`)}

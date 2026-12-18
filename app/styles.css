@@ -199,6 +199,23 @@ body {
   padding: 5px 10px;
 }
 
+.btn-gif {
+  border-color: rgba(220, 132, 99, 0.45);
+  color: var(--accent-terracotta);
+}
+
+.btn-gif:hover {
+  background: var(--fill-terracotta);
+  border-color: var(--accent-terracotta);
+  color: var(--text-primary);
+}
+
+.btn-exporting {
+  opacity: 0.78;
+  cursor: wait;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Delta banner when comparing Live vs Nov 20 */
 .delta-strip {
   max-width: var(--max-width-screen);

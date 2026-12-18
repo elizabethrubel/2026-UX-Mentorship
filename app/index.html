@@ -47,7 +47,7 @@
       <button data-filter="data" type="button">Part 1 · Live Data Charts (12)</button>
       <button data-filter="playbook" type="button">Part 2 · Q&amp;A Playbook (9)</button>
     </div>
-    <span style="font-size:12.5px;color:#7e7367;">Click <strong style="color:#ada193;">Export PNG 2×</strong> on any card for a crisp 1500px blog-ready image.</span>
+    <span style="font-size:12.5px;color:#7e7367;">Click <strong style="color:#ada193;">Export PNG 2×</strong> for a crisp 1500px still, or <strong style="color:#dc8463;">Export GIF</strong> on any screen with motion.</span>
   </div>
 
   <!-- Main Content -->
@@ -209,6 +209,7 @@
               <button data-sen-year="2026" class="active" type="button">2026</button>
               <button id="btn-sen-play" type="button">Loop</button>
             </div>
+            <button class="btn btn-sm btn-gif" data-export-gif="screen-seniority" data-export-name="gif01_seniority_flip" type="button">Export GIF</button>
             <button class="btn btn-sm" data-export-target="screen-seniority" data-export-name="gif01_seniority_flip" type="button">Export PNG 2×</button>
           </div>
         </div>
@@ -319,6 +320,7 @@
               <button data-waffle-phase="h2" class="active" type="button">H2 2026</button>
               <button id="btn-waffle-play" type="button">Loop</button>
             </div>
+            <button class="btn btn-sm btn-gif" data-export-gif="screen-ai-waffle" data-export-name="gif02_ai_waffle_surge" type="button">Export GIF</button>
             <button class="btn btn-sm" data-export-target="screen-ai-waffle" data-export-name="gif02_ai_waffle_surge" type="button">Export PNG 2×</button>
           </div>
         </div>
@@ -789,6 +791,7 @@
   <script src="data.js"></script>
   <script src="charts.js"></script>
   <script src="playbook.js"></script>
+  <script src="gif-exporter.js"></script>
   <script src="studio.js"></script>
 </body>
 </html>

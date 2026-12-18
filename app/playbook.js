@@ -77,10 +77,10 @@
     const w = 1500, h = 775;
     const boss = [
       { l: "A", t: "Actor", d: "Define the expert role (e.g. Staff UX Researcher)", hi: true },
-      { l: "B", t: "Background", d: "Product context, target users & constraints", hi: false },
+      { l: "B", t: "Background", d: "Product context, target users &amp; constraints", hi: false },
       { l: "O", t: "Objective", d: "The exact deliverable or decision needed", hi: true },
-      { l: "S", t: "Style", d: "Tone, fidelity, format & level of rigor", hi: false },
-      { l: "S", t: "Stipulations", d: "Guardrails, edge cases & what to leave out", hi: false },
+      { l: "S", t: "Style", d: "Tone, fidelity, format &amp; level of rigor", hi: false },
+      { l: "S", t: "Stipulations", d: "Guardrails, edge cases &amp; what to leave out", hi: false },
     ];
     let bossSvg = `<line class="anim-draw" style="--dash-len:420;--dur:0.85s;--delay:0.12s;" x1="828" y1="266" x2="828" y2="646" stroke="${C.rule}" stroke-width="1.5"/>`;
     boss.forEach((b, i) => {
@@ -130,7 +130,7 @@
     const steps = [
       { n: "01", t: "Sizzle Reel Opener", d1: "Hook the panel in 60 seconds with", d2: "your sharpest outcome before", d3: "rewinding.", fill: C.terracotta, stroke: C.terracotta, numCol: C.darkInk },
       { n: "02", t: "“Light” Story Deck", d1: "Visual-first slides with minimal", d2: "text so listeners watch you, not", d3: "paragraphs.", fill: C.bg, stroke: C.terracotta, numCol: C.ivory },
-      { n: "03", t: "“Heavy” Q&A Appendix", d1: "Backup slides with metrics, edge", d2: "cases & research ready on demand.", d3: "", fill: C.bg, stroke: C.terracotta, numCol: C.ivory },
+      { n: "03", t: "“Heavy” Q&amp;A Appendix", d1: "Backup slides with metrics, edge", d2: "cases &amp; research ready on demand.", d3: "", fill: C.bg, stroke: C.terracotta, numCol: C.ivory },
     ];
     let rightSvg = `<line class="anim-draw" style="--dash-len:360;--dur:0.8s;--delay:0.22s;" x1="1008" y1="278" x2="1008" y2="604" stroke="${C.terracotta}" stroke-width="1.6" opacity="0.7"/>`;
     steps.forEach((s, i) => {
@@ -271,9 +271,9 @@
     const rows = [
       { dim: "PORTFOLIO BREADTH", mid: "1–2 polished case studies", sen: "3–4 varied projects across complex domains" },
       { dim: "PROBLEM SPACE", mid: "Well-scoped feature ticket", sen: "Ambiguous, cross-team problem framing" },
-      { dim: "TEAM INFLUENCE", mid: "Executing PM requirements", sen: "Shaping roadmap, scope & trade-offs" },
-      { dim: "CORE ARTIFACTS", mid: "Polished screens & specs", sen: "Systems diagrams, alignment & diplomacy" },
-      { dim: "SCALE & STAKES", mid: "Local UI polish or flow", sen: "Org-wide, regulated, or multi-market impact" },
+      { dim: "TEAM INFLUENCE", mid: "Executing PM requirements", sen: "Shaping roadmap, scope &amp; trade-offs" },
+      { dim: "CORE ARTIFACTS", mid: "Polished screens &amp; specs", sen: "Systems diagrams, alignment &amp; diplomacy" },
+      { dim: "SCALE &amp; STAKES", mid: "Local UI polish or flow", sen: "Org-wide, regulated, or multi-market impact" },
     ];
     let body = "";
     rows.forEach((r, i) => {
@@ -401,10 +401,10 @@
   function renderQA08() {
     const w = 1500, h = 750;
     const rows = [
-      { col: C.terracotta, title: "PhD & Academia", sub: "Research rigor & synthesis", trap: "Walls of dense prose", b1: "Show, not say — translate papers into", b2: "visual CUJs" },
-      { col: C.sage, title: "Software Eng", sub: "Technical & AI prototyping", trap: "Jumping straight to build", b1: "Prove user problem framing before", b2: "implementation" },
-      { col: C.gold, title: "Visual & Graphic", sub: "High craft & visual polish", trap: "Hiding the messy process", b1: "Lead with annotated wireframes &", b2: "trade-offs" },
-      { col: C.slate, title: "Career Break", sub: "Fresh perspective & drive", trap: "AI-gap overwhelm", b1: "Ship one focused weekend AI side", b2: "project" },
+      { col: C.terracotta, title: "PhD &amp; Academia", sub: "Research rigor &amp; synthesis", trap: "Walls of dense prose", b1: "Show, not say — translate papers into", b2: "visual CUJs" },
+      { col: C.sage, title: "Software Eng", sub: "Technical &amp; AI prototyping", trap: "Jumping straight to build", b1: "Prove user problem framing before", b2: "implementation" },
+      { col: C.gold, title: "Visual &amp; Graphic", sub: "High craft &amp; visual polish", trap: "Hiding the messy process", b1: "Lead with annotated wireframes &amp;", b2: "trade-offs" },
+      { col: C.slate, title: "Career Break", sub: "Fresh perspective &amp; drive", trap: "AI-gap overwhelm", b1: "Ship one focused weekend AI side", b2: "project" },
     ];
     let body = "";
     rows.forEach((r, i) => {
@@ -448,7 +448,7 @@
     const cols = [
       { n: "01", col: C.terracotta, t1: "Protect", t2: "Leverage", p: ["Take days off now to reset.", "Decide to leave if you must", "— just try not to quit", "before landing your next", "role."] },
       { n: "02", col: C.sage, t1: "Zoom", t2: "Out", p: ["“Careers are long, jobs are", "short.” One layoff, toxic", "lead, or rough probation", "never erases years of real", "craft."] },
-      { n: "03", col: C.gold, t1: "Evidence", t2: "Over Emotion", p: ["Imposter syndrome feeds on", "feelings. Keep a Kudos File", "of praise & shipped wins and", "read it before interviews."] },
+      { n: "03", col: C.gold, t1: "Evidence", t2: "Over Emotion", p: ["Imposter syndrome feeds on", "feelings. Keep a Kudos File", "of praise &amp; shipped wins and", "read it before interviews."] },
       { n: "04", col: C.terracotta, t1: "Rebuild", t2: "Agency", p: ["Run a 1-hour “Quick Win”", "prompt to feel momentum", "again — or mentor someone a", "step behind you."] },
     ];
     let svg = "";

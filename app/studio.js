@@ -331,6 +331,7 @@
     updateDeltaStrip(snap, base);
     updateTopbarLabels(snap, base);
     attachTooltips();
+    ensureGifExportButtons();
     renderSandboxList();
   }
 
@@ -582,6 +583,68 @@
       showToast(`Exported ${filename}.png (2× retina)`);
     };
     img.src = url;
+  }
+
+  function ensureGifExportButtons() {
+    const exporter = window.MentorshipGifExporter;
+    if (!exporter) return;
+    document.querySelectorAll(".screen-card").forEach((card) => {
+      const toolbarRight = card.querySelector(".screen-toolbar-right");
+      const pngBtn = toolbarRight?.querySelector("[data-export-target]");
+      if (!toolbarRight || !pngBtn) return;
+      const targetId = pngBtn.dataset.exportTarget;
+      const filename = pngBtn.dataset.exportName;
+      const stage = document.getElementById(targetId);
+      const hasMotion =
+        targetId === "screen-seniority" ||
+        targetId === "screen-ai-waffle" ||
+        Boolean(stage?.querySelector(exporter.ANIM_SELECTOR));
+      if (!hasMotion) return;
+
+      let gifBtn = toolbarRight.querySelector("[data-export-gif]");
+      if (!gifBtn) {
+        gifBtn = document.createElement("button");
+        gifBtn.type = "button";
+        gifBtn.className = "btn btn-sm";
+        gifBtn.dataset.exportGif = targetId;
+        gifBtn.dataset.exportName = filename;
+        gifBtn.textContent = "Export GIF";
+        toolbarRight.insertBefore(gifBtn, pngBtn);
+      }
+      if (!gifBtn.dataset.gifBound) {
+        gifBtn.dataset.gifBound = "1";
+        gifBtn.addEventListener("click", () => handleExportGif(gifBtn, targetId, filename));
+      }
+    });
+  }
+
+  async function handleExportGif(btn, containerId, filename) {
+    const exporter = window.MentorshipGifExporter;
+    if (!exporter || btn.disabled) return;
+    const origLabel = btn.textContent;
+    btn.disabled = true;
+    btn.classList.add("btn-exporting");
+    btn.textContent = "GIF 0%…";
+    try {
+      const snap = buildLiveSnapshot();
+      const res = await exporter.exportScreenGif({
+        containerId,
+        filename,
+        snap,
+        onProgress: (pctDone) => {
+          btn.textContent = `GIF ${pctDone}%…`;
+        },
+      });
+      const kb = Math.round(res.bytes / 1024);
+      showToast(`Exported ${filename}.gif (${kb} KB · ${res.frames} frames)`);
+    } catch (err) {
+      console.error("GIF export failed:", err);
+      showToast(`Could not export ${filename}.gif`);
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("btn-exporting");
+      btn.textContent = origLabel;
+    }
   }
 
   /* ------------------------------------------------------------------------
