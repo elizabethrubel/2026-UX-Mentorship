@@ -62,13 +62,17 @@ REVIEW_BADGES = [
 
 
 def strip_mentor_intro(text: str) -> str:
-    out, skip = [], False
+    out, skip, base_indent = [], False, 0
     for ln in text.splitlines():
-        if re.match(r"^\s*\*\s*Elizabeth\b", ln):
+        m = re.match(r"^(\s*)\*\s*Elizabeth\b", ln)
+        if m:
             skip = True
+            base_indent = len(m.group(1))
             continue
         if skip:
-            if re.match(r"^\s{6,}\*", ln):
+            stripped = ln.strip()
+            indent = len(ln) - len(ln.lstrip(" \t"))
+            if not stripped or indent > base_indent or re.search(r"Google Health|Google Cloud working on CD/CI", ln, re.I):
                 continue
             skip = False
         out.append(ln)
@@ -173,7 +177,7 @@ def infer_profile_from_text(raw_text: str) -> dict:
 
 def parse_adplist_reviews(text: str, existing: dict) -> dict:
     date_pat = re.compile(
-        r"^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+(202[56])$",
+        r"^(?:##\s*)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+(202[56])$",
         re.M,
     )
     matches = list(date_pat.finditer(text))
@@ -183,7 +187,7 @@ def parse_adplist_reviews(text: str, existing: dict) -> dict:
     badge_counts = {"2025": Counter(), "2026": Counter()}
     candor_counts = {"2025": 0, "2026": 0}
     senior_counts = {"2025": 0, "2026": 0}
-    candor_re = re.compile(r"\b(?:honest|open|candid|direct|no\s+formality|practical)\b", re.I)
+    candor_re = re.compile(r"\b(?:honest|honesty|open|candid|direct|no\s+formality|practical)\b", re.I)
     senior_re = re.compile(r"\b(?:senior|lead|leader|principal|staff|head|manager)\b", re.I)
 
     for idx, m in enumerate(matches):
@@ -193,11 +197,12 @@ def parse_adplist_reviews(text: str, existing: dict) -> dict:
         yr = m.group(2)
         yr_counts[yr] += 1
         for b in REVIEW_BADGES:
-            if re.search(rf"^{re.escape(b)}$", chunk, re.M):
+            if re.search(rf"^(?:\*\*)?{re.escape(b)}(?:\*\*)?$", chunk, re.M):
                 badge_counts[yr][b] += 1
         if candor_re.search(chunk):
             candor_counts[yr] += 1
-        tail = "\n".join(chunk.splitlines()[-6:])
+        non_empty = [ln.strip() for ln in chunk.splitlines() if ln.strip()]
+        tail = "\n".join(non_empty[-4:])
         if senior_re.search(tail):
             senior_counts[yr] += 1
 

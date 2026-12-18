@@ -211,6 +211,35 @@ def compute_snapshot(mentees: list[dict], config: dict, cutoff_date: str | None 
         a for a in config["awards_2026"]
         if not cutoff_date or a.get("announced_date", f"2026-{a['month']:02d}-01") <= cutoff_date
     ]
+    overall_cfg = config.get("awards_overall_2026")
+    awards_overall = (
+        overall_cfg
+        if overall_cfg and (not cutoff_date or overall_cfg.get("announced_date", "2026-12-18") <= cutoff_date)
+        else None
+    )
+    awards_2025_origin = config.get("awards_2025_origin")
+
+    wrapped_cfg = config.get("adplist_wrapped_2026")
+    wrapped = (
+        wrapped_cfg
+        if wrapped_cfg and (not cutoff_date or wrapped_cfg.get("announced_date", "2026-12-18") <= cutoff_date)
+        else None
+    )
+
+    # Reviews (use Nov baseline slice when cutoff_date is active)
+    reviews_cfg = config["adplist_reviews"]
+    if cutoff_date and "2026_nov_baseline" in reviews_cfg:
+        reviews = {
+            "2025": reviews_cfg["2025"],
+            "2026": reviews_cfg["2026_nov_baseline"],
+            "featured_quotes": reviews_cfg["featured_quotes"],
+        }
+    else:
+        reviews = {
+            "2025": reviews_cfg["2025"],
+            "2026": reviews_cfg["2026"],
+            "featured_quotes": reviews_cfg["featured_quotes"],
+        }
 
     # Demographics extras
     non_ux_n = sum(1 for m in filtered if m.get("non_ux_origin"))
@@ -231,6 +260,7 @@ def compute_snapshot(mentees: list[dict], config: dict, cutoff_date: str | None 
             "countries_confirmed": max(12, len(countries)),
             "awards_count": len(awards),
             "top1_awards_count": sum(1 for a in awards if a["tier"] == "top1"),
+            "has_overall_award": awards_overall is not None,
             "h1_sessions": h1_sessions,
             "h2_sessions": h2_sessions,
             "non_ux_origin_pct": pct(non_ux_n, total_mentees),
@@ -238,6 +268,9 @@ def compute_snapshot(mentees: list[dict], config: dict, cutoff_date: str | None 
         },
         "monthly": monthly,
         "awards": awards,
+        "awards_overall": awards_overall,
+        "awards_2025_origin": awards_2025_origin,
+        "wrapped": wrapped,
         "seniority": {
             "2025": b25["seniority"],
             "2026": seniority_2026,
@@ -285,7 +318,7 @@ def compute_snapshot(mentees: list[dict], config: dict, cutoff_date: str | None 
             "n_2026": total_mentees,
             "rows": themes_rows,
         },
-        "reviews": config["adplist_reviews"],
+        "reviews": reviews,
     }
 
 
@@ -307,6 +340,9 @@ def main() -> None:
         "config": {
             "benchmarks_2025": config["benchmarks_2025"],
             "awards_2026": config["awards_2026"],
+            "awards_overall_2026": config.get("awards_overall_2026"),
+            "awards_2025_origin": config.get("awards_2025_origin"),
+            "adplist_wrapped_2026": config.get("adplist_wrapped_2026"),
             "transcripts_summary": config["transcripts_summary"],
             "adplist_reviews": config["adplist_reviews"],
             "post_2025_impact": config["post_2025_impact"],

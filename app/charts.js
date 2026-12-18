@@ -176,6 +176,17 @@
     });
 
     const senPct = snap.seniority["2026"]["Senior & Lead"].pct;
+    const wrapped = snap.wrapped;
+    const overall = snap.awards_overall;
+    const col2Footer = wrapped
+      ? `First ADPList mentor to ${wrapped.first_mentor_count} designers`
+      : `${snap.pareto.single_count} focused single-session calls`;
+    const col4Sub = overall
+      ? `Top ${wrapped?.top_pct || 2}% overall · ${t.top1_awards_count}× Top 1%`
+      : `Top 1% ${countWord(t.top1_awards_count)}`;
+    const col4Footer = wrapped
+      ? `2026 Wrapped Gold · ${wrapped.sessions_2026} bookings · ${wrapped.hours_2026} hrs`
+      : `Community Recognition in 2026`;
 
     return svgShell(w, h, `
       <!-- Eyebrow -->
@@ -191,7 +202,7 @@
 
       <!-- Hero Subtitle -->
       <text x="385" y="264" fill="${PALETTE.sand}" font-size="18.5" font-weight="500">Notes, ${t.transcripts} session transcripts &amp; ADPList reviews</text>
-      <text x="385" y="288" fill="${PALETTE.muted}" font-size="17" font-weight="400">analyzed year-over-year against 2025</text>
+      <text x="385" y="288" fill="${PALETTE.muted}" font-size="17" font-weight="400">analyzed year-over-year against 2025${wrapped ? " · + 2026 ADPList Wrapped" : ""}</text>
 
       <!-- Horizontal divider -->
       <line x1="72" y1="362" x2="1128" y2="362" stroke="${PALETTE.rule}" stroke-width="1"/>
@@ -218,7 +229,7 @@
       ${dotSvg}
       <circle cx="366" cy="566" r="3.6" fill="${PALETTE.ivory}"/>
       <text x="376" y="570" fill="${PALETTE.sand}" font-size="11">${snap.pareto.multi_mentees} repeat (${snap.pareto.multi_sessions_pct}% of sessions)</text>
-      <text x="362" y="603" fill="${PALETTE.muted}" font-size="11.5">${snap.pareto.single_count} focused single-session calls</text>
+      <text x="362" y="603" fill="${wrapped ? PALETTE.terracotta : PALETTE.muted}" font-size="11.5" font-weight="${wrapped ? "600" : "400"}">${esc(col2Footer)}</text>
 
       <!-- Col 3: Countries -->
       <text x="626" y="425" fill="${PALETTE.ivory}" font-size="50" font-weight="700" letter-spacing="-1.8">${t.countries_confirmed}+</text>
@@ -238,9 +249,9 @@
       <!-- Col 4: ADPList Awards -->
       <text x="890" y="425" fill="${PALETTE.terracotta}" font-size="50" font-weight="700" letter-spacing="-1.8">${t.awards_count}</text>
       <text x="928" y="408" fill="${PALETTE.ivory}" font-size="15.5" font-weight="600">ADPList awards</text>
-      <text x="928" y="426" fill="${PALETTE.muted}" font-size="12">Top 1% ${countWord(t.top1_awards_count)}</text>
+      <text x="928" y="426" fill="${overall ? PALETTE.gold : PALETTE.muted}" font-size="11.5" font-weight="${overall ? "600" : "400"}">${esc(col4Sub)}</text>
       ${awSvg}
-      <text x="890" y="603" fill="${PALETTE.muted}" font-size="11.5">Community Recognition in 2026</text>
+      <text x="890" y="603" fill="${PALETTE.muted}" font-size="11.5">${esc(col4Footer)}</text>
     `);
   }
 
@@ -423,61 +434,250 @@
      3. ADPLIST COMMUNITY RECOGNITION AWARDS (chart_adplist_awards)
      ------------------------------------------------------------------------ */
   function renderAwardsTimeline(snap) {
-    const w = 1500, h = 600;
+    const w = 1500;
     const awards = snap.awards;
+    const overall = snap.awards_overall;
+    const origin = snap.awards_2025_origin;
+    const hasOverall = Boolean(overall);
+    const h = hasOverall ? 650 : 600;
+
     const prePause = awards.filter((a) => a.month <= 6);
     const postPause = awards.filter((a) => a.month >= 10);
 
-    const slots = [...prePause.map((a) => ({ type: "award", data: a })), { type: "pause" }, ...postPause.map((a) => ({ type: "award", data: a }))];
-    const dense = slots.length >= 7;
-    const startX = dense ? 162 : 195;
-    const endX = dense ? 1338 : 1305;
+    const slots = [
+      ...prePause.map((a) => ({ type: "award", data: a })),
+      { type: "pause" },
+      ...postPause.map((a) => ({ type: "award", data: a })),
+    ];
+    const dense = slots.length >= 7 || hasOverall;
+    const startX = hasOverall ? 132 : dense ? 162 : 195;
+    const endX = hasOverall ? 1084 : dense ? 1338 : 1305;
     const step = slots.length > 1 ? (endX - startX) / (slots.length - 1) : 0;
-    const cy = 330;
+    const cy = 326;
 
-    let itemsSvg = `<line class="anim-draw" style="--dash-len:1340;--dur:0.95s;--delay:0.05s;" x1="88" y1="${cy}" x2="${w - 88}" y2="${cy}" stroke="${PALETTE.rule}" stroke-width="1.5"/>`;
+    const lineEnd = hasOverall ? 1152 : w - 88;
+    let itemsSvg = `<line class="anim-draw" style="--dash-len:1340;--dur:0.95s;--delay:0.05s;" x1="88" y1="${cy}" x2="${lineEnd}" y2="${cy}" stroke="${PALETTE.rule}" stroke-width="1.5"/>`;
 
     slots.forEach((slot, idx) => {
       const cx = startX + idx * step;
       const delay = (0.14 + idx * 0.08).toFixed(2);
       if (slot.type === "pause") {
-        const pw = dense ? 162 : 186, ph = 270;
+        const pw = hasOverall ? 132 : dense ? 162 : 186;
+        const ph = hasOverall ? 248 : 270;
         itemsSvg += `<g class="anim-fade-up" style="--delay:${delay}s;">
           <rect x="${(cx - pw / 2).toFixed(1)}" y="${cy - ph / 2}" width="${pw}" height="${ph}" rx="18" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.2"/>
-          <text x="${cx.toFixed(1)}" y="${cy - 10}" text-anchor="middle" fill="${PALETTE.sand}" font-size="18" font-weight="600">Summer</text>
-          <text x="${cx.toFixed(1)}" y="${cy + 14}" text-anchor="middle" fill="${PALETTE.sand}" font-size="18" font-weight="600">pause</text>
-          <text x="${cx.toFixed(1)}" y="${cy + 46}" text-anchor="middle" fill="${PALETTE.muted}" font-size="15.5">Jul – Sep</text>
+          <text x="${cx.toFixed(1)}" y="${cy - 10}" text-anchor="middle" fill="${PALETTE.sand}" font-size="${hasOverall ? 16.5 : 18}" font-weight="600">Summer</text>
+          <text x="${cx.toFixed(1)}" y="${cy + 14}" text-anchor="middle" fill="${PALETTE.sand}" font-size="${hasOverall ? 16.5 : 18}" font-weight="600">pause</text>
+          <text x="${cx.toFixed(1)}" y="${cy + 44}" text-anchor="middle" fill="${PALETTE.muted}" font-size="${hasOverall ? 14 : 15.5}">Jul – Sep</text>
         </g>`;
         return;
       }
       const a = slot.data;
       const isTop1 = a.tier === "top1";
       const isTop10 = a.tier === "top10";
-      const r = dense
-        ? (isTop1 ? 62 : isTop10 ? 56 : 52)
-        : (isTop1 ? 70 : isTop10 ? 62 : 58);
+      const r = hasOverall
+        ? (isTop1 ? 54 : isTop10 ? 49 : 46)
+        : dense
+          ? (isTop1 ? 62 : isTop10 ? 56 : 52)
+          : (isTop1 ? 70 : isTop10 ? 62 : 58);
       const fill = isTop1 ? PALETTE.terracotta : isTop10 ? PALETTE.gold : PALETTE.slateFill;
       const stroke = isTop1 ? "none" : isTop10 ? "none" : PALETTE.slate;
       const innerRing = isTop1 ? "#b8684b" : isTop10 ? "#c09342" : PALETTE.slate;
       const txtCol = isTop1 || isTop10 ? PALETTE.darkInk : PALETTE.ivory;
+      const scopeSub = a.cadence && a.category ? `${a.cadence} · ${a.category}` : "";
+      const ttSub = scopeSub
+        ? `${scopeSub} · ${a.month_label}`
+        : `ADPList Community Recognition · ${a.month_label}`;
 
       itemsSvg += `<g class="anim-pop" style="--delay:${delay}s;">`;
-      itemsSvg += `<g class="svg-interactive focus-lift" data-tt-title="${esc(a.title)}" data-tt-sub="ADPList Community Recognition · ${esc(a.month_label)}">`;
+      itemsSvg += `<g class="svg-interactive focus-lift" data-tt-title="${esc(a.title)}" data-tt-sub="${esc(ttSub)}">`;
       if (isTop1) {
-        itemsSvg += `<circle class="orbit-ring" cx="${cx.toFixed(1)}" cy="${cy}" r="${r + (dense ? 18 : 22)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8"/>`;
+        itemsSvg += `<circle class="orbit-ring" cx="${cx.toFixed(1)}" cy="${cy}" r="${r + (hasOverall ? 15 : dense ? 18 : 22)}" fill="none" stroke="${PALETTE.terracotta}" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.8"/>`;
       }
-      itemsSvg += `<path d="${scallopPath(cx, cy, r, 14, 4.5)}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
-      itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r - 14}" fill="none" stroke="${innerRing}" stroke-width="1.2" opacity="0.75"/>`;
-      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 11}" text-anchor="middle" fill="${txtCol}" font-size="${isTop1 ? (dense ? 34 : 38) : (dense ? 29 : 32)}" font-weight="800" pointer-events="none">${esc(a.badge)}</text>`;
-      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 122}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${dense ? 19.5 : 21}" font-weight="700">${esc(a.title)}</text>`;
-      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 150}" text-anchor="middle" fill="${PALETTE.muted}" font-size="18">${esc(a.month_label)}</text>`;
+      itemsSvg += `<path d="${scallopPath(cx, cy, r, 14, hasOverall ? 3.8 : 4.5)}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+      itemsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r - 12}" fill="none" stroke="${innerRing}" stroke-width="1.2" opacity="0.75"/>`;
+      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 10}" text-anchor="middle" fill="${txtCol}" font-size="${isTop1 ? (hasOverall ? 30 : dense ? 34 : 38) : (hasOverall ? 26 : dense ? 29 : 32)}" font-weight="800" pointer-events="none">${esc(a.badge)}</text>`;
+      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + (hasOverall ? 116 : 122)}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="${hasOverall ? 17.5 : dense ? 19.5 : 21}" font-weight="700">${esc(a.title)}</text>`;
+      itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + (hasOverall ? 142 : 150)}" text-anchor="middle" fill="${PALETTE.sand}" font-size="${hasOverall ? 15.5 : 18}">${esc(a.month_label)}</text>`;
+      if (scopeSub && hasOverall) {
+        itemsSvg += `<text x="${cx.toFixed(1)}" y="${cy + 164}" text-anchor="middle" fill="${PALETTE.muted}" font-size="13">${esc(scopeSub)}</text>`;
+      }
       itemsSvg += `</g></g>`;
     });
 
+    // Right Capstone: 2026 Overall Top 2% Gold Seal (ADPList Wrapped)
+    let capstoneSvg = "";
+    if (hasOverall) {
+      const capX = 1316;
+      const capR = 64;
+      const wrapped = snap.wrapped;
+      const sessionsNote = wrapped ? `${wrapped.sessions_2026} sessions · ${wrapped.minutes_2026.toLocaleString()} min` : "Full-year platform ranking";
+      capstoneSvg = `
+        <line x1="1182" y1="168" x2="1182" y2="534" stroke="${PALETTE.rule}" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <text x="${capX}" y="196" text-anchor="middle" fill="${PALETTE.gold}" font-size="13" font-weight="700" letter-spacing="2">2026 WRAPPED · GOLD</text>
+        <g class="anim-pop" style="--delay:0.74s;">
+          <g class="svg-interactive focus-lift" data-tt-title="${esc(overall.title)} (Gold)" data-tt-sub="${esc(overall.description)}">
+            <circle class="orbit-ring" cx="${capX}" cy="${cy}" r="${capR + 20}" fill="none" stroke="${PALETTE.gold}" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.88"/>
+            <circle cx="${capX}" cy="${cy}" r="${capR + 10}" fill="none" stroke="${PALETTE.gold}" stroke-width="1" opacity="0.35"/>
+            <path d="${scallopPath(capX, cy, capR, 16, 4.4)}" fill="${PALETTE.gold}" stroke="none"/>
+            <circle cx="${capX}" cy="${cy}" r="${capR - 13}" fill="none" stroke="#9e7426" stroke-width="1.4" opacity="0.85"/>
+            <text x="${capX}" y="${cy - 14}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="13" font-weight="800" letter-spacing="1.6" pointer-events="none">TOP</text>
+            <text x="${capX}" y="${cy + 22}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="38" font-weight="800" pointer-events="none">${esc(overall.badge)}</text>
+            <text x="${capX}" y="${cy + 118}" text-anchor="middle" fill="${PALETTE.gold}" font-size="21" font-weight="800">${esc(overall.title)}</text>
+            <text x="${capX}" y="${cy + 144}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="15.5" font-weight="600">More than ${wrapped?.percentile_beat_pct || 98}% of mentors</text>
+            <text x="${capX}" y="${cy + 167}" text-anchor="middle" fill="${PALETTE.muted}" font-size="13.5">${esc(sessionsNote)}</text>
+          </g>
+        </g>
+      `;
+    }
+
+    const originFooter = hasOverall && origin
+      ? `
+        <line x1="68" y1="566" x2="${w - 68}" y2="566" stroke="${PALETTE.rule}" stroke-width="1" opacity="0.7"/>
+        <text x="68" y="608" fill="${PALETTE.muted}" font-size="16">
+          <tspan fill="${PALETTE.sand}" font-weight="600">2025 origin milestone:</tspan> ${esc(origin.title)} in ${esc(origin.category)} (${esc(origin.month_label)}, ${esc(origin.cadence)}) · 2026: 4× monthly Top 1% in Design + 2× quarterly UX Design → <tspan fill="${PALETTE.gold}" font-weight="600">Top 2% overall</tspan>
+        </text>
+      `
+      : "";
+
     const top1Count = snap.totals.top1_awards_count;
+    const headline = hasOverall
+      ? `${awards.length} awards in 2026 — Top 1% ${countWord(top1Count)} & Top 2% overall`
+      : `${awards.length} ADPList Community Recognition awards in 2026 — Top 1% ${countWord(top1Count)}`;
+
     return svgShell(w, h, `
-      ${headerTitle(w, `${awards.length} ADPList Community Recognition awards in 2026 — Top 1% ${countWord(top1Count)}`)}
+      ${headerTitle(w, headline)}
       ${itemsSvg}
+      ${capstoneSvg}
+      ${originFooter}
+    `);
+  }
+
+  /* ------------------------------------------------------------------------
+     3b. 2026 ADPLIST WRAPPED HIGHLIGHTS (chart_adplist_wrapped)
+     ------------------------------------------------------------------------ */
+  function renderWrappedHighlights(snap) {
+    const w = 1500, h = 780;
+    const wr = snap.wrapped;
+
+    if (!wr) {
+      return svgShell(w, h, `
+        ${headerTitle(w, "2026 ADPList Wrapped — released December 2026")}
+        <rect x="68" y="168" width="1364" height="496" rx="22" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.2"/>
+        <text x="750" y="392" text-anchor="middle" fill="${PALETTE.ivory}" font-size="28" font-weight="700">Not yet published in the Nov 20 Draft snapshot</text>
+        <text x="750" y="434" text-anchor="middle" fill="${PALETTE.sand}" font-size="19">Switch back to Live Data above to explore Elizabeth’s 2026 Gold Wrapped — including Top 2% overall &amp; 7 first-time mentees.</text>
+      `);
+    }
+
+    // Left Zone: 41-mentee grid with 7 highlighted "First Mentor" beacons
+    const totalGrid = wr.mentees_2026 || 41;
+    const firstN = wr.first_mentor_count || 7;
+    const cols = 11;
+    let gridSvg = "";
+    for (let i = 0; i < totalGrid; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cx = 92 + col * 64;
+      const cy = 348 + row * 48;
+      const isFirst = i < firstN;
+      const delay = (0.08 + (col + row) * 0.022).toFixed(2);
+      if (isFirst) {
+        gridSvg += `<g class="anim-pop" style="--delay:${delay}s;">
+          <g class="svg-interactive bubble-lift" data-tt-title="First-Time ADPList Mentee #${i + 1}" data-tt-sub="Elizabeth was their very first mentor on ADPList in 2026">
+            <circle class="orbit-ring" cx="${cx}" cy="${cy}" r="21" fill="none" stroke="${PALETTE.gold}" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.85"/>
+            <circle cx="${cx}" cy="${cy}" r="15.5" fill="${PALETTE.terracotta}" stroke="${PALETTE.darkInk}" stroke-width="1.5"/>
+            <text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="13" font-weight="800" pointer-events="none">1st</text>
+          </g>
+        </g>`;
+      } else {
+        gridSvg += `<circle class="svg-interactive anim-dot" style="--delay:${delay}s;" data-tt-title="2026 Grid Mentee #${i + 1}" data-tt-sub="1 of ${totalGrid} mentees across ${wr.countries_2026} countries in 2026" cx="${cx}" cy="${cy}" r="13.5" fill="${PALETTE.surface2}" stroke="${PALETTE.sage}" stroke-opacity="0.45" stroke-width="1.4"/>`;
+      }
+    }
+
+    // 2-Season Career Minutes Bar (2025 vs 2026)
+    const min25 = wr.minutes_2025 || 2100;
+    const min26 = wr.minutes_2026 || 3060;
+    const minTot = wr.career_minutes_total || (min25 + min26);
+    const yoyMinPct = Math.round((100 * (min26 - min25)) / Math.max(1, min25));
+    const barX = 92, barY = 618, barTotalW = 676, barH = 30;
+    const gap = 6;
+    const w25 = Math.round(((min25 / minTot) * (barTotalW - gap)));
+    const w26 = barTotalW - gap - w25;
+
+    return svgShell(w, h, `
+      ${headerTitle(w, `ADPList Wrapped 2026: Top ${wr.top_pct}% overall — and ${firstN} mentees’ first-ever mentor`)}
+
+      <!-- Left Column: Stewards' Note — 7 People's First Mentor -->
+      <text x="68" y="160" fill="${PALETTE.terracotta}" font-size="14" font-weight="700" letter-spacing="2.2">STEWARDS’ NOTE · FIRST MENTOR</text>
+
+      <text x="64" y="274" fill="${PALETTE.terracotta}" font-size="118" font-weight="800" letter-spacing="-4">${firstN}</text>
+      <text x="158" y="220" fill="${PALETTE.ivory}" font-size="29" font-weight="700" letter-spacing="-0.4">people’s first ADPList mentor</text>
+      <text x="158" y="254" fill="${PALETTE.sand}" font-size="18.5" font-weight="500">${wr.first_mentor_pct}% of the ${totalGrid} designers on my 2026 grid</text>
+      <text x="158" y="284" fill="${PALETTE.gold}" font-size="16.5" font-weight="500">“${esc(wr.first_mentor_note)}”</text>
+
+      ${gridSvg}
+
+      <!-- Grid Legend -->
+      <circle cx="80" cy="536" r="7.5" fill="${PALETTE.terracotta}" stroke="${PALETTE.gold}" stroke-width="1.5"/>
+      <text x="98" y="542" fill="${PALETTE.ivory}" font-size="15.5" font-weight="600">First ADPList mentor (${firstN} · ${wr.first_mentor_pct}%)</text>
+      <circle cx="378" cy="536" r="7" fill="${PALETTE.surface2}" stroke="${PALETTE.sage}" stroke-opacity="0.6" stroke-width="1.4"/>
+      <text x="396" y="542" fill="${PALETTE.sand}" font-size="15.5">Other 2026 mentees (${totalGrid - firstN})</text>
+
+      <!-- 2-Season Career Arc Box -->
+      <g class="anim-fade-up" style="--delay:0.32s;">
+        <rect x="68" y="566" width="724" height="134" rx="16" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1.1"/>
+        <text x="92" y="598" fill="${PALETTE.muted}" font-size="13" font-weight="700" letter-spacing="1.6">${wr.career_seasons} SEASONS (${esc(wr.career_span.toUpperCase())})</text>
+        <text x="768" y="598" text-anchor="end" fill="${PALETTE.ivory}" font-size="16" font-weight="700">${wr.career_sessions_total} sessions · ${minTot.toLocaleString()} min (${wr.career_hours_total} hrs)</text>
+
+        <rect class="svg-interactive anim-bar-right" style="--delay:0.38s;" data-tt-title="2025 Season" data-tt-sub="${min25.toLocaleString()} minutes (${wr.hours_2025} hours) mentored on ADPList" x="${barX}" y="${barY}" width="${w25}" height="${barH}" rx="7" fill="${PALETTE.slateFill}" stroke="${PALETTE.slate}" stroke-width="1"/>
+        <text x="${barX + w25 / 2}" y="${barY + 20}" text-anchor="middle" fill="${PALETTE.ivory}" font-size="13.5" font-weight="600" pointer-events="none">2025 · ${wr.hours_2025} hrs (${min25.toLocaleString()} min)</text>
+
+        <rect class="svg-interactive anim-bar-right" style="--delay:0.46s;" data-tt-title="2026 Season (Gold)" data-tt-sub="${min26.toLocaleString()} minutes (${wr.hours_2026} hours) across ${wr.sessions_2026} ADPList sessions (+${yoyMinPct}% YoY)" x="${barX + w25 + gap}" y="${barY}" width="${w26}" height="${barH}" rx="7" fill="${PALETTE.terracotta}"/>
+        <text x="${barX + w25 + gap + w26 / 2}" y="${barY + 20}" text-anchor="middle" fill="${PALETTE.darkInk}" font-size="14" font-weight="800" pointer-events="none">2026 · ${wr.hours_2026} hrs (${min26.toLocaleString()} min)</text>
+
+        <text x="92" y="678" fill="${PALETTE.sand}" font-size="14.5"><tspan fill="${PALETTE.terracotta}" font-weight="700">+${yoyMinPct}%</tspan> more minutes given in 2026 — from session one in Jan 2025 to ${wr.career_sessions_total} and counting</text>
+      </g>
+
+      <!-- Vertical Divider -->
+      <line x1="840" y1="152" x2="840" y2="700" stroke="${PALETTE.rule}" stroke-width="1"/>
+
+      <!-- Right Column: Official 2026 Season Pack Highlights -->
+      <text x="880" y="160" fill="${PALETTE.gold}" font-size="14" font-weight="700" letter-spacing="2">${esc(wr.season.toUpperCase())} · ${esc(wr.tier.toUpperCase())} (OVR ${wr.ovr_rating})</text>
+
+      <!-- Block 1: Race Classification -->
+      <g class="anim-fade-up" style="--delay:0.22s;">
+        <text x="880" y="256" fill="${PALETTE.gold}" font-size="48" font-weight="800" letter-spacing="-1.5">Top ${wr.top_pct}%</text>
+        <text x="1076" y="226" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">Overall 2026 mentor rank</text>
+        <text x="1076" y="253" fill="${PALETTE.sand}" font-size="15.5">${wr.sessions_2026} sessions · ${min26.toLocaleString()} min (${wr.hours_2026} hrs)</text>
+        <text x="1076" y="277" fill="${PALETTE.sand}" font-size="15.5">More than ${wr.percentile_beat_pct}% of mentors on ADPList</text>
+        <text x="1076" y="301" fill="${PALETTE.muted}" font-size="14.5">across ${totalGrid} mentees in ${wr.countries_2026} countries</text>
+      </g>
+      <line x1="880" y1="330" x2="1432" y2="330" stroke="${PALETTE.rule}" stroke-width="1"/>
+
+      <!-- Block 2: Unofficial Promotion & Superpower -->
+      <g class="anim-fade-up" style="--delay:0.34s;">
+        <text x="880" y="366" fill="${PALETTE.muted}" font-size="12.5" font-weight="700" letter-spacing="1.6">DRIVER OF THE DAY · FASTEST LAP</text>
+        <text x="880" y="414" fill="${PALETTE.terracotta}" font-size="34" font-weight="800" letter-spacing="-0.8">“${esc(wr.persona_title)}”</text>
+        <text x="880" y="448" fill="${PALETTE.ivory}" font-size="17" font-weight="600">Superpower: ${esc(wr.superpower_headline)}</text>
+        <text x="880" y="476" fill="${PALETTE.sand}" font-size="15.5">“${esc(wr.superpower_sub)}”</text>
+      </g>
+      <line x1="880" y1="506" x2="1432" y2="506" stroke="${PALETTE.rule}" stroke-width="1"/>
+
+      <!-- Block 3: Deepest Arc & Team Radio -->
+      <g class="anim-fade-up" style="--delay:0.46s;">
+        <text x="880" y="578" fill="${PALETTE.ivory}" font-size="52" font-weight="800" letter-spacing="-1.5">${wr.top_repeat_sessions}×</text>
+        <text x="984" y="556" fill="${PALETTE.ivory}" font-size="19.5" font-weight="700">Deepest single-mentee arc</text>
+        <text x="984" y="582" fill="${PALETTE.sand}" font-size="15.5">One designer kept showing up (${esc(wr.top_repeat_window)})</text>
+
+        <rect x="880" y="610" width="552" height="90" rx="12" fill="${PALETTE.surface}" stroke="${PALETTE.rule}" stroke-width="1"/>
+        <rect x="880" y="610" width="4" height="90" rx="2" fill="${PALETTE.sage}"/>
+        <text x="902" y="636" fill="${PALETTE.sage}" font-size="11.5" font-weight="700" letter-spacing="1.5">TEAM RADIO PICK · DECEMBER REVIEW</text>
+        <text x="902" y="661" fill="${PALETTE.ivory}" font-size="14.5" font-weight="500">“Specific, structured feedback on my portfolio case study, with concrete</text>
+        <text x="902" y="683" fill="${PALETTE.ivory}" font-size="14.5" font-weight="500">examples, clearly prioritized improvements, and relevant resources.”</text>
+      </g>
+
+      <!-- Footer -->
+      <text x="68" y="746" fill="${PALETTE.muted}" font-size="15.5">Source: Official 2026 ADPList Wrapped (${wr.sessions_2026} platform bookings · ${totalGrid} mentees · ${wr.countries_2026} countries) · Deep qualitative breakdown below reflects ${snap.totals.sessions} documented Drive session notes</text>
     `);
   }
 
@@ -1264,10 +1464,27 @@
 
     const cons25 = Math.round((100 * (r25.badges["Constructive"] || 0)) / Math.max(1, r25.n));
     const cons26 = Math.round((100 * (r26.badges["Constructive"] || 0)) / Math.max(1, r26.n));
+    const prof25 = Math.round((100 * (r25.badges["Professional"] || 0)) / Math.max(1, r25.n));
+    const prof26 = Math.round((100 * (r26.badges["Professional"] || 0)) / Math.max(1, r26.n));
+    const profMult = prof25 > 0 ? prof26 / prof25 : 2;
     const consMult = cons25 > 0 ? Math.round(cons26 / cons25) : 2;
+    const profLed = profMult >= 2.0 && cons26 < cons25 * 1.9;
+
+    const headline = profLed
+      ? `“Professional” more than doubled & “Constructive” rose ${cons25}% → ${cons26}%`
+      : `“Constructive” doubled in 2026 as mentees sought honest, direct candor`;
+
+    const c1Num = profLed ? `${profMult.toFixed(1)}×` : `${consMult}×`;
+    const c1Title = profLed ? "“Professional” surged" : "“Constructive” doubled";
+    const c1Line1 = profLed
+      ? `${prof25}% → ${prof26}%, while “Constructive”`
+      : `${cons25}% → ${cons26}% as senior mentees`;
+    const c1Line2 = profLed
+      ? `climbed ${cons25}% → ${cons26}% (+${cons26 - cons25} pts)`
+      : `sought direct structural critique`;
 
     return svgShell(w, h, `
-      ${headerTitle(w, `“Constructive” doubled in 2026 as mentees sought honest, direct candor`)}
+      ${headerTitle(w, headline)}
 
       <circle cx="${x0 + 10}" cy="160" r="7" fill="${PALETTE.bg}" stroke="${PALETTE.sand}" stroke-width="2.2"/>
       <text x="${x0 + 26}" y="166" fill="${PALETTE.sand}" font-size="17">2025 (n = ${r25.n})</text>
@@ -1289,10 +1506,10 @@
       <text x="1062" y="210" fill="${PALETTE.muted}" font-size="15" font-weight="700" letter-spacing="2">IN WRITTEN REVIEWS</text>
 
       <g class="anim-fade-up" style="--delay:0.25s;">
-        <text x="1062" y="282" fill="${PALETTE.terracotta}" font-size="46" font-weight="800">${consMult}×</text>
-        <text x="1196" y="264" fill="${PALETTE.ivory}" font-size="19" font-weight="700">“Constructive” doubled</text>
-        <text x="1196" y="290" fill="${PALETTE.sand}" font-size="15.5">${cons25}% → ${cons26}% as senior mentees</text>
-        <text x="1196" y="313" fill="${PALETTE.sand}" font-size="15.5">sought direct structural critique</text>
+        <text x="1062" y="282" fill="${PALETTE.terracotta}" font-size="44" font-weight="800">${c1Num}</text>
+        <text x="1196" y="264" fill="${PALETTE.ivory}" font-size="19" font-weight="700">${esc(c1Title)}</text>
+        <text x="1196" y="290" fill="${PALETTE.sand}" font-size="15.5">${esc(c1Line1)}</text>
+        <text x="1196" y="313" fill="${PALETTE.sand}" font-size="15.5">${esc(c1Line2)}</text>
       </g>
       <line x1="1062" y1="354" x2="1434" y2="354" stroke="${PALETTE.rule}" stroke-width="1"/>
 
@@ -1300,7 +1517,7 @@
         <text x="1062" y="440" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.honest_candor_pct}%</text>
         <text x="1196" y="424" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Honest, open candor</text>
         <text x="1196" y="450" fill="${PALETTE.sand}" font-size="15.5">Up from ${r25.honest_candor_pct}% in 2025 —</text>
-        <text x="1196" y="473" fill="${PALETTE.sand}" font-size="15.5">practical, jargon-free conversations</text>
+        <text x="1196" y="473" fill="${PALETTE.sand}" font-size="15.5">practical, structured conversations</text>
       </g>
       <line x1="1062" y1="518" x2="1434" y2="518" stroke="${PALETTE.rule}" stroke-width="1"/>
 
@@ -1308,7 +1525,7 @@
         <text x="1062" y="604" fill="${PALETTE.ivory}" font-size="42" font-weight="800">${r26.senior_lead_reviewers_pct}%</text>
         <text x="1196" y="588" fill="${PALETTE.ivory}" font-size="19" font-weight="700">Senior &amp; Lead reviewers</text>
         <text x="1196" y="614" fill="${PALETTE.sand}" font-size="15.5">More than doubled from ${r25.senior_lead_reviewers_pct}%,</text>
-        <text x="1196" y="637" fill="${PALETTE.sand}" font-size="15.5">praising live shared notes &amp; toolkit</text>
+        <text x="1196" y="637" fill="${PALETTE.sand}" font-size="15.5">praising live notes &amp; action lists</text>
       </g>
     `, "has-hover-focus");
   }
@@ -1321,6 +1538,7 @@
     render2025Impact,
     renderMonthlyCadence,
     renderAwardsTimeline,
+    renderWrappedHighlights,
     renderSeniorityFlip,
     animateSeniorityFlip,
     renderIndustriesVoronoi,

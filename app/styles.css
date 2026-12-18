@@ -389,6 +389,23 @@ body.mode-screens .prose-block {
   gap: 12px;
 }
 
+.quote-card.quote-featured {
+  border-color: rgba(224, 176, 91, 0.35);
+  background: linear-gradient(180deg, rgba(224, 176, 91, 0.05) 0%, var(--bg-canvas) 100%);
+}
+
+.quote-tag {
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  background: var(--fill-gold);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
 .quote-card blockquote {
   margin: 0;
   color: #e4dcd0;
@@ -465,6 +482,11 @@ body.mode-screens .screen-section {
 }
 
 .screen-badge.playbook {
+  color: var(--accent-gold);
+}
+
+.screen-badge.gold {
+  background: var(--fill-gold);
   color: var(--accent-gold);
 }
 

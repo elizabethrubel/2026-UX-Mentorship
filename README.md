@@ -5,7 +5,7 @@ An interactive, live-data prototype and repeatable Google Drive data pipeline ma
 ## What's Inside
 
 - **`app/`** — Zero-build interactive web prototype (HTML + Vanilla CSS + SVG/JS) featuring:
-  - **All 11 live data-driven screens** (`header_2026_mentorship`, `chart_2025_impact`, `chart_monthly_cadence`, `chart_adplist_awards`, `gif01_seniority_flip`, `chart_industries_voronoi`, `chart_global_reach`, `chart_repeat_pareto`, `gif02_ai_waffle_surge`, `chart_2026_shifts`, `chart_adplist_reviews`)
+  - **All 12 live data-driven screens** (`header_2026_mentorship`, `chart_2025_impact`, `chart_monthly_cadence`, `chart_adplist_awards`, `chart_adplist_wrapped`, `gif01_seniority_flip`, `chart_industries_voronoi`, `chart_global_reach`, `chart_repeat_pareto`, `gif02_ai_waffle_surge`, `chart_2026_shifts`, `chart_adplist_reviews`)
   - **All 9 Q&A Playbook screens** (`qa01` – `qa09`) in the same warm charcoal editorial design system
   - **Blog Post View vs. Screens Only Gallery** toggle with live-interpolated blog stats
   - **Nov 20 Draft vs. Live Drive Data** toggle to see exact deltas as new December sessions arrive

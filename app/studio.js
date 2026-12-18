@@ -237,6 +237,7 @@
         countries_confirmed: Math.max(12, countries.size),
         awards_count: awards.length,
         top1_awards_count: awards.filter((a) => a.tier === "top1").length,
+        has_overall_award: Boolean(config.awards_overall_2026),
         h1_sessions: h1Sess,
         h2_sessions: h2Sess,
         non_ux_origin_pct: pct(nonUx, totalMentees),
@@ -244,6 +245,9 @@
       },
       monthly,
       awards,
+      awards_overall: config.awards_overall_2026 || null,
+      awards_2025_origin: config.awards_2025_origin || null,
+      wrapped: config.adplist_wrapped_2026 || null,
       seniority: { 2025: b25.seniority, 2026: seniority26 },
       industries: { known_n: indKnown, unknown_n: indC.Unknown || 0, items: indItems },
       global_reach: {
@@ -285,7 +289,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Render all 20 screens + update live blog prose numbers
+     Render all 21 screens + update live blog prose numbers
      ------------------------------------------------------------------------ */
   function renderAll() {
     const snap = buildLiveSnapshot();
@@ -298,6 +302,7 @@
       "screen-2025-impact": MC.render2025Impact(baseData.post_2025_impact),
       "screen-cadence": MC.renderMonthlyCadence(snap),
       "screen-awards": MC.renderAwardsTimeline(snap),
+      "screen-wrapped": MC.renderWrappedHighlights(snap),
       "screen-seniority": MC.renderSeniorityFlip(snap, state.seniorityYear),
       "screen-industries": MC.renderIndustriesVoronoi(snap),
       "screen-global": MC.renderGlobalReach(snap),
@@ -321,11 +326,30 @@
       if (el) el.innerHTML = svg;
     });
 
+    renderQuoteGrid(snap);
     updateLiveProse(snap);
     updateDeltaStrip(snap, base);
     updateTopbarLabels(snap, base);
     attachTooltips();
     renderSandboxList();
+  }
+
+  function renderQuoteGrid(snap) {
+    const grid = document.getElementById("reviews-quote-grid");
+    const quotes = snap.reviews?.featured_quotes;
+    if (!grid || !Array.isArray(quotes) || !quotes.length) return;
+    grid.innerHTML = quotes
+      .map((q) => {
+        const tagHtml = q.tag ? `<span class="quote-tag">${q.tag}</span>` : "";
+        return `
+          <div class="quote-card${q.tag?.includes("Wrapped") ? " quote-featured" : ""}">
+            ${tagHtml}
+            <blockquote>“${q.quote}”</blockquote>
+            <cite>${q.attribution}</cite>
+          </div>
+        `;
+      })
+      .join("");
   }
 
   function updateLiveProse(snap) {
@@ -339,6 +363,9 @@
     const r25 = snap.reviews["2025"];
     const cons26 = pct(r26.badges.Constructive || 0, r26.n);
     const cons25 = pct(r25.badges.Constructive || 0, r25.n);
+    const prof26 = pct(r26.badges.Professional || 0, r26.n);
+    const prof25 = pct(r25.badges.Professional || 0, r25.n);
+    const wr = snap.wrapped || baseData.config?.adplist_wrapped_2026;
 
     const fullMonthNames = { 10: "October", 11: "November", 12: "December" };
     const postPauseMonths = snap.awards
@@ -358,6 +385,15 @@
       latest_date: snap.latest_session_label,
       awards_count: t.awards_count,
       post_pause_awards: postPauseLabel,
+      wrapped_sessions: wr?.sessions_2026 || 94,
+      wrapped_mentees: wr?.mentees_2026 || 41,
+      wrapped_minutes: (wr?.minutes_2026 || 3060).toLocaleString(),
+      wrapped_hours: wr?.hours_2026 || 51,
+      wrapped_first_mentor: wr?.first_mentor_count || 7,
+      wrapped_first_pct: `${wr?.first_mentor_pct || 17}%`,
+      wrapped_career_sessions: wr?.career_sessions_total || 164,
+      wrapped_career_minutes: (wr?.career_minutes_total || 5160).toLocaleString(),
+      wrapped_career_hours: wr?.career_hours_total || 86,
       senior_pct: `${s26["Senior & Lead"].pct}%`,
       mid_pct: `${s26["Mid-level"].pct}%`,
       junior_pct: `${s26["Junior & Student"].pct}%`,
@@ -383,13 +419,17 @@
       h2_ai_pct: `${snap.ai_surge.h2_pct}%`,
       h2_ai_ratio: `${snap.ai_surge.h2_ai_count} of ${snap.ai_surge.h2_total}`,
       notes_ai_pct: `${snap.ai_surge.notes_ai_pct}%`,
-      agents_pct: `${th.agents?.pct_2026 || 26}%`,
-      side_pct: `${th.side_projects?.pct_2026 || 44}%`,
-      anxiety_notes_pct: `${th.career_anxiety?.pct_2026 || 31}%`,
+      agents_pct: `${th.agents?.pct_2026 || 27}%`,
+      side_pct: `${th.side_projects?.pct_2026 || 41}%`,
+      anxiety_notes_pct: `${th.career_anxiety?.pct_2026 || 29}%`,
       anxiety_h2_pct: `${snap.ai_surge.h2_anxiety_pct}%`,
       reviews_total: r25.n + r26.n,
       reviews_2026_n: r26.n,
       cons_shift: `${cons25}% → ${cons26}%`,
+      prof_shift: `${prof25}% → ${prof26}%`,
+      reviews_lead_phrase: prof26 >= prof25 * 2 && cons26 < cons25 * 1.9
+        ? `Professional more than doubled (${prof25}% → ${prof26}%) and Constructive climbed sharply (${cons25}% → ${cons26}%)`
+        : `Constructive doubled (${cons25}% → ${cons26}%)`,
     };
 
     document.querySelectorAll("[data-live]").forEach((el) => {
@@ -421,6 +461,7 @@
           <span class="delta-pill"><strong>82</strong> sessions</span>
           <span class="delta-pill"><strong>39</strong> designers</span>
           <span class="delta-pill"><strong>67</strong> transcripts</span>
+          <span class="delta-pill"><strong>12</strong> reviews</span>
         </div>
       `;
       return;
@@ -428,18 +469,23 @@
     const ds = snap.totals.sessions - base.totals.sessions;
     const dm = snap.totals.mentees - base.totals.mentees;
     const dt = snap.totals.transcripts - base.totals.transcripts;
+    const dr = snap.reviews["2026"].n - base.reviews["2026"].n;
     const extraCount = state.sandboxSessions.length + state.sandboxAwards.length + state.sandboxReviews.length;
-    const tag = extraCount > 0 ? `LIVE + ${extraCount} SANDBOX EDIT${extraCount > 1 ? "S" : ""}` : "LIVE GOOGLE DRIVE DATA";
+    const tag = extraCount > 0 ? `LIVE + ${extraCount} SANDBOX EDIT${extraCount > 1 ? "S" : ""}` : "LIVE DATA + 2026 ADPLIST WRAPPED";
+    const wrappedPill = snap.wrapped
+      ? `<span class="delta-pill">Wrapped: <strong>Top ${snap.wrapped.top_pct}% Gold</strong> · <strong>${snap.wrapped.first_mentor_count}</strong> 1st-time mentees</span>`
+      : "";
     strip.innerHTML = `
       <div class="delta-strip-left">
         <span class="delta-tag">${tag}</span>
         <span>Updated through <strong>${snap.latest_session_label}</strong> vs. Nov 20 draft:</span>
       </div>
       <div class="delta-pills">
-        <span class="delta-pill"><strong>${snap.totals.sessions}</strong> sessions ${ds > 0 ? `<span class="delta-up">(+${ds})</span>` : ""}</span>
+        <span class="delta-pill"><strong>${snap.totals.sessions}</strong> notes ${ds > 0 ? `<span class="delta-up">(+${ds})</span>` : ""}</span>
         <span class="delta-pill"><strong>${snap.totals.mentees}</strong> designers ${dm > 0 ? `<span class="delta-up">(+${dm})</span>` : ""}</span>
         <span class="delta-pill"><strong>${snap.totals.transcripts}</strong> transcripts ${dt > 0 ? `<span class="delta-up">(+${dt})</span>` : ""}</span>
-        <span class="delta-pill">Senior+ <strong>${snap.seniority["2026"]["Senior & Lead"].pct}%</strong></span>
+        <span class="delta-pill"><strong>${snap.reviews["2026"].n}</strong> reviews ${dr > 0 ? `<span class="delta-up">(+${dr})</span>` : ""}</span>
+        ${wrappedPill}
       </div>
     `;
   }
@@ -546,14 +592,19 @@
     const lInd = Object.fromEntries(live.industries.items.map((x) => [x.name, x]));
     const bTh = Object.fromEntries(base.themes.rows.map((x) => [x.key, x]));
     const lTh = Object.fromEntries(live.themes.rows.map((x) => [x.key, x]));
+    const wr = live.wrapped;
 
     const rows = [
-      ["Total 2026 sessions", `${base.totals.sessions} (+${base.totals.sessions_yoy_pct}%)`, `${live.totals.sessions} (+${live.totals.sessions_yoy_pct}%)`],
+      ["Documented 2026 Drive sessions", `${base.totals.sessions} (+${base.totals.sessions_yoy_pct}%)`, `${live.totals.sessions} (+${live.totals.sessions_yoy_pct}%)`],
+      ["Official ADPList 2026 Wrapped", "—", wr ? `${wr.sessions_2026} sessions · ${wr.minutes_2026.toLocaleString()} min (${wr.hours_2026} hrs)` : "—"],
+      ["ADPList 2026 Overall Rank", "—", wr ? `Top ${wr.top_pct}% (${wr.tier} · OVR ${wr.ovr_rating})` : "—"],
+      ["First-time ADPList mentees", "—", wr ? `${wr.first_mentor_count} of ${wr.mentees_2026} (${wr.first_mentor_pct}%)` : "—"],
+      ["2-season career total (2025–2026)", "—", wr ? `${wr.career_sessions_total} sessions · ${wr.career_minutes_total.toLocaleString()} min (${wr.career_hours_total} hrs)` : "—"],
       ["Unique designers mentored", base.totals.mentees, live.totals.mentees],
       ["Recorded transcripts (H1 + H2)", `${base.totals.transcripts} (${base.totals.h1_transcripts} + ${base.totals.h2_transcripts})`, `${live.totals.transcripts} (${live.totals.h1_transcripts} + ${live.totals.h2_transcripts})`],
       ["Latest session date", base.latest_session_label, live.latest_session_label],
       ["H2 return sessions (Oct–Dec)", base.totals.h2_sessions, live.totals.h2_sessions],
-      ["ADPList awards", `${base.totals.awards_count} (Top 1% × ${base.totals.top1_awards_count})`, `${live.totals.awards_count} (Top 1% × ${live.totals.top1_awards_count})`],
+      ["ADPList awards", `${base.totals.awards_count} (Top 1% × ${base.totals.top1_awards_count})`, `${live.totals.awards_count} (Top 1% × ${live.totals.top1_awards_count}) + Top 2% Overall`],
       ["Senior & Lead share (known)", `${base.seniority["2026"]["Senior & Lead"].pct}%`, `${live.seniority["2026"]["Senior & Lead"].pct}%`],
       ["Mid-level share (known)", `${base.seniority["2026"]["Mid-level"].pct}%`, `${live.seniority["2026"]["Mid-level"].pct}%`],
       ["Junior & Student share (known)", `${base.seniority["2026"]["Junior & Student"].pct}%`, `${live.seniority["2026"]["Junior & Student"].pct}%`],
@@ -564,7 +615,7 @@
       ["H2 calls mentioning career anxiety", `${base.ai_surge.h2_anxiety_pct}% (${base.ai_surge.h2_anxiety_count}/${base.ai_surge.h2_total})`, `${live.ai_surge.h2_anxiety_pct}% (${live.ai_surge.h2_anxiety_count}/${live.ai_surge.h2_total})`],
       ["Notes: Senior leveling & scope", `${bTh.senior_leveling.pct_2026}%`, `${lTh.senior_leveling.pct_2026}%`],
       ["Notes: Designing for agents", `${bTh.agents.pct_2026}%`, `${lTh.agents.pct_2026}%`],
-      ["2026 ADPList reviews", base.reviews["2026"].n, live.reviews["2026"].n],
+      ["2026 ADPList reviews", `${base.reviews["2026"].n} (${base.reviews["2025"].n + base.reviews["2026"].n} total)`, `${live.reviews["2026"].n} (${live.reviews["2025"].n + live.reviews["2026"].n} total)`],
     ];
 
     const tbody = document.getElementById("stats-modal-tbody");
